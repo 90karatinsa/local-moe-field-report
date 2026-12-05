@@ -23,10 +23,12 @@ Yayınlıyorum çünkü saha raporları, küçük bir açık model çabasının 
 |---|---|---|---|---|
 | **Signal-2 büyük** | Signal-2 (Qwen3.8-Flash-Next ince ayarı), Gyro-M | TQ2_0 | 35 GiB | uzmanlar 29,9 GiB, VRAM'in %44,8'i |
 | **Signal-2 küçük** | Signal-2, Gyro-S | TQ1_0 | 28,6 GiB | uzmanlar 24,0 GiB, ret vektörü açık |
-| **Gyro-S v3** | Signal-2, Gyro-S v3 | TQ1_0 | 27,6 GiB | ret vektörü açık |
+| **Gyro-S v3** | Qwen3.8-Flash-Next (taban model, Signal-2 değil), Gyro-S | TQ1_0 | 27,6 GiB | ret vektörü açık |
 | **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22,5 GB | llama.cpp, MTP açık |
 
 Dördü de aynı Windows dizüstünde, tek RTX 3090 (24 GB) üzerinde yüklendi. Makinedeki dahili RTX 4060 karşılaştırmaya dahil edilmedi. Bağlam: Signal-2 yapılarında 131.072 jeton, Qwen4'te 131K.
+
+Gyro-S v3 satırı, [Qwen3.8-Flash-Next Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) yapısıdır; Signal-2 değil. Tablonun önceki hali "Signal-2, Gyro-S v3" diyordu, modelin yazarı düzeltti. Kendisine teşekkürler.
 
 Bellek hilesini de yazalım: iki Signal-2 yapısı da 24 GB VRAM'e sığmıyor. Çalışıyorlar çünkü motor uzmanların çoğunu RAM'de tutup GPU önbelleğine aktarıyor — 35 GiB ve 28,6 GiB modeller, 22,4 GB VRAM kullanımı. Bu raporun konusu 48 GB'lık bir kart değil, 24 GB kart + sistem RAM'i. Ağırlıklar: [agentionai/Signal-2-Flash-Next-Gyro-GGUF](https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF).
 

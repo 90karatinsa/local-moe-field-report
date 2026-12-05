@@ -23,10 +23,12 @@ I am publishing it because field reports are one of the few things a small open-
 |---|---|---|---|---|
 | **Signal-2 large** | Signal-2 (Qwen3.8-Flash-Next fine-tune), Gyro-M | TQ2_0 | 35 GiB | experts 29.9 GiB, 44.8% of VRAM |
 | **Signal-2 small** | Signal-2, Gyro-S | TQ1_0 | 28.6 GiB | experts 24.0 GiB, retrieval vector ON |
-| **Gyro-S v3** | Signal-2, Gyro-S v3 | TQ1_0 | 27.6 GiB | retrieval vector ON |
+| **Gyro-S v3** | Qwen3.8-Flash-Next (base model, not Signal-2), Gyro-S | TQ1_0 | 27.6 GiB | retrieval vector ON |
 | **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22.5 GB | llama.cpp, MTP on |
 
 All four ran on the same Windows laptop, on a single RTX 3090 (24 GB). The laptop's internal RTX 4060 was present but left out of the comparison. Context window: 131,072 tokens for the Signal-2 builds, 131K for Qwen4.
+
+The Gyro-S v3 row is the plain [Qwen3.8-Flash-Next Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) build, not a Signal-2 build; an earlier version of this table said "Signal-2, Gyro-S v3" and the model's author corrected it. Thanks for the catch.
 
 Note the memory trick: neither Signal-2 build fits in 24 GB of VRAM. They run because the engine keeps most experts in RAM and streams them into the GPU cache — 35 GiB and 28.6 GiB models, 22.4 GB of VRAM in use. That is the setup this report is about: a 24 GB card plus system RAM, not a 48 GB card. Weights: [agentionai/Signal-2-Flash-Next-Gyro-GGUF](https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF).
 
