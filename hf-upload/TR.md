@@ -2,8 +2,8 @@
 ### Tek GPU'da dört açık ağırlıklı MoE yapısını günlük kodlama ajanı olarak kullanma notları
 
 **Tarih:** 4 Aralık 2026 · **Donanım:** tek RTX 3090 (24 GB), Windows · **Motorlar:** Strata 0.1.70, llama.cpp b12974
-**Yazan:** Bora (agentionai). Fon yok.
-**Açıklama:** Signal-2 GGUF yapılarını [agentionai](https://huggingface.co/agentionai) altında ben yayınlıyorum — yani bu, kendi nicelemelerim üzerine bir **öz-rapor**, bağımsız bir değerlendirme değil. Qwen4-35B-A3B unsloth'un nicelemesi, benim değil. Yabancı birinin raporu nasıl yazılmasını isterdim diye düşünerek yazdım.
+**Yazan:** Bora, tek kişilik homelab kullanıcısı. Fon yok, model yazarlarıyla bağ yok.
+**Açıklama:** Bu modelleri ne eğittim ne niceledim. Signal-2'yi [agentionai](https://huggingface.co/agentionai) yayınlıyor; Qwen4-35B-A3B unsloth'un nicelemesi. Kendi makineme kurdum, çalıştırdım ve olanları yazdım — resmî bir değerlendirme değil, tek kullanıcının raporu.
 
 ---
 
@@ -11,7 +11,7 @@
 
 Açık ağırlıklı MoE modellerini her gün yerelde, gerçek iş için kullanıyoruz: kodlama, araştırma, Türkçe ofis işi. Birkaç gün boyunca dört ayrı yapıyı aynı makinede karşılaştırdık ve not tuttuk. Bu, o not defterinin temizlenmiş hali.
 
-Yayınlıyorum çünkü saha raporları, küçük bir açık model çabasının "bu modeller işe yarıyor, dolayısıyla desteklenmeye değer" diyebilmesi için elindeki en somut kanıtlardan biri. Üreticinin tablosu pazarlamadır; çekinceleri içinde bırakılmış dağınık bir tek GPU günlüğü en azından kanıttır. Bu bir öz-rapor, yabancı birinin raporundan zayıf — o yüzden ham günlükler açık ve isteyen herkes hücreleri yeniden koşabilir.
+Yayınlıyorum çünkü saha raporları, küçük bir açık model çabasının "bu modeller işe yarıyor, dolayısıyla desteklenmeye değer" diyebilmesi için elindeki en somut kanıtlardan biri. Üreticinin tablosu pazarlamadır; çekinceleri içinde bırakılmış dağınık bir tek GPU günlüğü en azından kanıttır. Bu, tek makinadan tek kullanıcının raporu; kontrollü bir çalışmadan zayıf — o yüzden ham günlükler açık ve isteyen herkes hücreleri yeniden koşabilir.
 
 **Bu bir benchmark makalesi değil.** Aşağıdaki her hücre n=1. Ölçüm değil, yön okuyun.
 
@@ -138,6 +138,8 @@ Depo gerçekte koşturduğumuzu içeriyor: `scripts/speed.py`, `scripts/PROTOCOL
 Önerilen kullanım: *yöntemi* alın (saatte çözülen görev + araç adımı + gerçek bir araştırma görevi), bizim sayılarımızı değil.
 
 **Lisans:** metin CC BY 4.0; betikler MIT. **Düzeltmeler memnuniyetle** — özellikle herhangi bir hücreyi daha çok örnekle yeniden koşabilirseniz.
+
+**Ayna:** aynı paket (günlükler + kart) Hugging Face'te: [bottleneckmaxxer/local-moe-bench-logs](https://huggingface.co/datasets/bottleneckmaxxer/local-moe-bench-logs).
 
 ---
 

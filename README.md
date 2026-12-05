@@ -2,8 +2,8 @@
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
 **Date:** 2026-12-04 · **Hardware:** one RTX 3090 (24 GB), Windows · **Engines:** Strata 0.1.70, llama.cpp b12974
-**Author:** Bora (agentionai). No funding.
-**Disclosure:** I publish the Signal-2 GGUF builds under [agentionai](https://huggingface.co/agentionai) — so this is a **self-report on my own quants**, not an independent evaluation. Qwen4-35B-A3B is unsloth's quant, not mine. I have tried to write it the way I would want a stranger's report written.
+**Author:** Bora, a solo homelab user. No funding, no affiliation with the model authors.
+**Disclosure:** I did not train or quantize these models. Signal-2 is published by [agentionai](https://huggingface.co/agentionai); Qwen4-35B-A3B is unsloth's quant. I installed them on my own machine, ran them, and wrote down what happened — one user's report, not an official evaluation.
 
 ---
 
@@ -11,7 +11,7 @@
 
 We run open-weight MoE models locally, every day, for real work: coding tasks, research, and Turkish-language office work. Over a few days we compared four builds on the same box and kept notes. This is that notebook, cleaned up.
 
-I am publishing it because field reports are one of the few things a small open-model effort can point to when it argues that its models are useful — and worth funding. A vendor table is marketing; a messy single-GPU log with the caveats left in is at least evidence. This one is a self-report, which is weaker than a stranger's — so the raw logs are included and anyone can rerun the cells.
+I am publishing it because field reports are one of the few things a small open-model effort can point to when it argues that its models are useful — and worth funding. A vendor table is marketing; a messy single-GPU log with the caveats left in is at least evidence. This one is one user's report from one machine, which is weaker than a controlled study — so the raw logs are included and anyone can rerun the cells.
 
 **It is not a benchmark paper.** Every cell below is n=1. Read it as a direction, not a measurement.
 

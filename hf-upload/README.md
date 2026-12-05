@@ -22,7 +22,7 @@ Raw run log, per-task results, and the method behind **"Tasks per hour, not toke
 - **Rapor (Türkçe):** [TR.md](./TR.md)
 - **GitHub mirror:** https://github.com/90karatinsa/local-moe-field-report
 
-**Disclosure:** the author publishes the Signal-2 GGUF builds under [agentionai](https://huggingface.co/agentionai), so this is a self-report on those quants, not an independent evaluation. Qwen4-35B-A3B is unsloth's quant.
+**Disclosure:** the author is not affiliated with the model authors. Signal-2 is published by [agentionai](https://huggingface.co/agentionai); Qwen4-35B-A3B is unsloth's quant. This is one homelab user's report, not an official evaluation.
 
 ## What is in here
 

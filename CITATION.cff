@@ -4,8 +4,8 @@ title: "Tasks per hour, not tokens per second: a single-GPU field report on four
 version: 1.0.0
 date-released: 2026-12-04
 authors:
-  - name: "Bora / agentionai"
+  - name: "Bora (homelab user)"
 type: report
 license: CC-BY-4.0
-url: "https://github.com/bottleneckmaxxer/local-moe-field-report"
+url: "https://github.com/90karatinsa/local-moe-field-report"
 abstract: "Four open-weight MoE builds compared as daily coding agents on a single RTX 3090: speed, a five-question hard set, seven agentic coding tasks, and one real web-research task. Small variant matched ~99% of the large variant's score in 2.3x less wall clock. n=1 per cell."
