@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this report or its numbers, please cite it as below."
+title: "Tasks per hour, not tokens per second: a single-GPU field report on four open-weight MoE models"
+version: 1.0.0
+date-released: 2026-12-04
+authors:
+  - name: "Bora / agentionai"
+type: report
+license: CC-BY-4.0
+url: "https://github.com/bottleneckmaxxer/local-moe-field-report"
+abstract: "Four open-weight MoE builds compared as daily coding agents on a single RTX 3090: speed, a five-question hard set, seven agentic coding tasks, and one real web-research task. Small variant matched ~99% of the large variant's score in 2.3x less wall clock. n=1 per cell."
