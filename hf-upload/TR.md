@@ -134,7 +134,7 @@ Bu koşudan çıkan dört not — ikisi model, ikisi motor geliştirenler için.
 1. **Küçük kardeşin kalitesi.** Küçük yapı, büyüğün ajan puanının ~%99'unu (6,91/7,00) 2,3 kat hızda tuttu. Yol haritanızda "küçük varyant" satırı varsa bu, oyuncak olmadığının kanıtı — insanların çoğunun gerçekte koşturacağı model o.
 2. **Düşünme bütçesi varsayılanları.** 32K jeton harcayıp boş cevap dönen "yüksek efor" varsayılanı kötü bir varsayılan. Göreve duyarlı bir bütçe kestirimi Qwen4'ün puanını burada değiştirirdi.
 3. **Türkçe.** İki model, hiçbir İngilizce testin yakalamayacağı Türkçe kayıplar verdi. Küçük bir Türkçe değerlendirme seti (muhasebe, ofis metni, günlük soru-cevap) bunu erkenden görünür kılar.
-4. **Windows'ta MTP taslak sözlüğü.** Tanımlı `mtp/rt/draft_vocab.bin` genel sözlük (SHA256 B1E1D3…, 425 KB); Latin taslağı (`data/draft_vocab_latin.bin`, 248 KB) varsayılanda bağlı değil. `--mtp-draft-vocab <latin>` ile çalışıyor. Tavan, karışık ajan işinde yüzde birkaç — küçük ama bedava.
+4. **Windows'ta MTP taslak sözlüğü.** Tanımlı `mtp/rt/draft_vocab.bin` genel sözlük (SHA256 B1E1D3…, 425 KB); Latin taslağı (`data/draft_vocab_latin.bin`, 248 KB) izlediğimiz kurulum adımında bağlanmıyor. Motorda `--mtp-draft-vocab FILE` geçersiz kılması var; bu koşuda kullanılmadı, farkı ölçmedik. Beklenen tavan, karışık ajan işinde yüzde birkaç — test edecekseniz küçük ama bedava. Yukarı akışa bildirildi: [Strata #8169](https://github.com/Niko1221/Strata/issues/8169).
 
 ---
 

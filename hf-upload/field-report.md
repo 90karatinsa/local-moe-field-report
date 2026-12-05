@@ -134,7 +134,7 @@ Four notes — two for model builders, two for engine builders — that came out
 1. **Small-sibling quality.** The small build kept ~99% of the large build's agentic score (6.91/7.00) at 2.3× the speed. If your roadmap has a "small variant" line, this is evidence it is not a toy — it is the model most people will actually run.
 2. **Thinking-budget defaults.** A high-effort default that returns an empty answer after 32K tokens is a bad default. A per-task or per-prompt budget heuristic would have changed Qwen4's score here.
 3. **Turkish.** Two models lost points on Turkish output that no English benchmark would catch. A small Turkish eval set (accounting, office text, everyday Q&A) would make this visible earlier.
-4. **MTP draft vocabulary on Windows.** The configured `mtp/rt/draft_vocab.bin` is the general vocabulary (SHA256 B1E1D3…, 425 KB); the Latin draft file (`data/draft_vocab_latin.bin`, 248 KB) is not wired in by default. Passing `--mtp-draft-vocab <latin>` works. The ceiling is a few percent on mixed agent work — small, but free.
+4. **MTP draft vocabulary on Windows.** The configured `mtp/rt/draft_vocab.bin` is the general vocabulary (SHA256 B1E1D3…, 425 KB); the Latin draft file (`data/draft_vocab_latin.bin`, 248 KB) is not wired in by the setup step we followed. The engine has a `--mtp-draft-vocab FILE` override, which this run did not use — we have not measured the delta. Expected ceiling: a few percent on mixed agent work — small, but free if you are going to test it. Reported upstream: [Strata #8169](https://github.com/Niko1221/Strata/issues/8169).
 
 ---
 
