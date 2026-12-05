@@ -98,6 +98,24 @@ Both Signal-2 variants found the same core numbers (hole 113 mm, outer ring 204.
 
 ---
 
+## Failure ledger — what broke, where
+
+If you are the one maintaining one of these models or engines, this is the short version. Everything below is in the logs.
+
+| Model | Test | What failed | Evidence |
+|---|---|---|---|
+| Signal-2 large | Agentic: d1_parca, d2_duzelt | hit the 1800 s cap twice; artifacts were complete enough to score 1.0, but it took 145 min where the small one took 62 | `results/agentic-run.log`, `results/run-notes-tr.md` |
+| Signal-2 large | Research task | 121 tool calls, critic stopped it twice; one wrong part match had to be redone | `results/research-escort-large.md` |
+| Signal-2 small | Hard-5, S1 | its code answer crashed with IndexError | same log |
+| Signal-2 small | Agentic: k2_ozellik | 0.91 — v2 missed a required sub-detail (returned None) | `results/run-notes-tr.md` |
+| Gyro-S v3 | Hard-5, S5 | missed a plain Turkish accounting question | same log |
+| Gyro-S v3 | Agentic: d3_egpu | 1800 s timeout after 56 tool steps | `results/agentic-run.log` |
+| Qwen4-35B-A3B | Hard-5, S1–S3 | burned the full 32K thinking budget and returned empty content | `results/research-escort-qwen4.md`, `results/run-notes-tr.md` |
+| Qwen4-35B-A3B | Agentic: k4_algo | 0.0 — gave up on the task | `results/run-notes-tr.md` |
+| Qwen4-35B-A3B | Research task | missed all four key measurements; Turkish output misspelled ("zigre", "yanıcı") | `results/research-escort-qwen4.md` |
+
+The four things we would fix first are in [Notes for the people building these models](#notes-for-the-people-building-these-models).
+
 ## Six things we did not expect
 
 1. **The fastest model was the worst agent.** Gyro-S v3 had the best tok/s (109) and the worst Hard-5 (1/5) — it also timed out on a long task the others finished. Picking by tok/s would have picked the wrong model.

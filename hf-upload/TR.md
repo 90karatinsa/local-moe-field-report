@@ -98,6 +98,24 @@ Qwen4 bunların 6'sını koştu: **5,00 · 53 dk**; k4_algo'da pes etti (0,0).
 
 ---
 
+## Arıza defteri — ne, nerede bozuldu
+
+Bu modellerden ya da motorlardan birini geliştiriyorsan kısa hali bu. Aşağıdakilerin hepsi günlüklerde var.
+
+| Model | Test | Ne bozuldu | Kanıt |
+|---|---|---|---|
+| Signal-2 büyük | Ajan: d1_parca, d2_duzelt | iki kez 1800 sn sınırına takıldı; ürün tamam olduğu için 1,0 aldı ama 145 dk sürdü (küçük 62 dk) | `results/agentic-run.log`, `results/run-notes-tr.md` |
+| Signal-2 büyük | Araştırma görevi | 121 araç çağrısı, denetçi iki kez durdurdu; bir yanlış parça eşleşmesi yeniden yapıldı | `results/research-escort-large.md` |
+| Signal-2 küçük | Zor-5, S1 | kod cevabı IndexError ile çöktü | aynı günlük |
+| Signal-2 küçük | Ajan: k2_ozellik | 0,91 — v2 zorunlu bir alt ayrıntıyı kaçırdı (None döndü) | `results/run-notes-tr.md` |
+| Gyro-S v3 | Zor-5, S5 | basit bir Türkçe muhasebe sorusunu kaçırdı | aynı günlük |
+| Gyro-S v3 | Ajan: d3_egpu | 56 araç adımından sonra 1800 sn süre aşımı | `results/agentic-run.log` |
+| Qwen4-35B-A3B | Zor-5, S1–S3 | 32K düşünme bütçesini bitirdi, boş cevap döndü | `results/research-escort-qwen4.md`, `results/run-notes-tr.md` |
+| Qwen4-35B-A3B | Ajan: k4_algo | 0,0 — görevde pes etti | `results/run-notes-tr.md` |
+| Qwen4-35B-A3B | Araştırma görevi | dört ana ölçünün hepsini kaçırdı; Türkçede yazım hatası ("zigre", "yanıcı") | `results/research-escort-qwen4.md` |
+
+Önce düzeltilecek dört şey [Modeli geliştirenlere notlar](#modeli-geliştirenlere-notlar) bölümünde.
+
 ## Beklemediğimiz altı şey
 
 1. **En hızlı model en kötü ajan çıktı.** Gyro-S v3 en yüksek jeton hızına (109) ve en düşük Zor-5 puanına (1/5) sahipti; diğerlerinin bitirdiği uzun bir görevde de süre aşımına düştü. Jeton hızına bakan yanlış modeli seçerdi.
