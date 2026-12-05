@@ -139,6 +139,8 @@ Depo gerçekte koşturduğumuzu içeriyor: `scripts/speed.py`, `scripts/PROTOCOL
 
 **Lisans:** metin CC BY 4.0; betikler MIT. **Düzeltmeler memnuniyetle** — özellikle herhangi bir hücreyi daha çok örnekle yeniden koşabilirseniz.
 
+**Ayna:** aynı paket (günlükler + kart) Hugging Face'te: [bottleneckmaxxer/local-moe-bench-logs](https://huggingface.co/datasets/bottleneckmaxxer/local-moe-bench-logs).
+
 ---
 
 *Atıf için: “Saatte çözülen görev, saniyedeki jeton değil — tek GPU'da MoE saha raporu, Aralık 2026.”*

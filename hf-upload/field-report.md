@@ -1,0 +1,144 @@
+# Tasks per hour, not tokens per second
+### A single-GPU field report on four open-weight MoE builds used as daily coding agents
+
+**Date:** 2026-12-04 · **Hardware:** one RTX 3090 (24 GB), Windows · **Engines:** Strata 0.1.70, llama.cpp b12974
+**Author:** Bora (agentionai). No funding.
+**Disclosure:** I publish the Signal-2 GGUF builds under [agentionai](https://huggingface.co/agentionai) — so this is a **self-report on my own quants**, not an independent evaluation. Qwen4-35B-A3B is unsloth's quant, not mine. I have tried to write it the way I would want a stranger's report written.
+
+---
+
+## Why this exists
+
+We run open-weight MoE models locally, every day, for real work: coding tasks, research, and Turkish-language office work. Over a few days we compared four builds on the same box and kept notes. This is that notebook, cleaned up.
+
+I am publishing it because field reports are one of the few things a small open-model effort can point to when it argues that its models are useful — and worth funding. A vendor table is marketing; a messy single-GPU log with the caveats left in is at least evidence. This one is a self-report, which is weaker than a stranger's — so the raw logs are included and anyone can rerun the cells.
+
+**It is not a benchmark paper.** Every cell below is n=1. Read it as a direction, not a measurement.
+
+---
+
+## What we ran
+
+| Alias | Base / build | Quant | On disk | Notes |
+|---|---|---|---|---|
+| **Signal-2 large** | Signal-2 (Qwen3.8-Flash-Next fine-tune), Gyro-M | TQ2_0 | 35 GiB | experts 29.9 GiB, 44.8% of VRAM |
+| **Signal-2 small** | Signal-2, Gyro-S | TQ1_0 | 28.6 GiB | experts 24.0 GiB, retrieval vector ON |
+| **Gyro-S v3** | Signal-2, Gyro-S v3 | TQ1_0 | 27.6 GiB | retrieval vector ON |
+| **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22.5 GB | llama.cpp, MTP on |
+
+All four ran on the same Windows laptop, on a single RTX 3090 (24 GB). The laptop's internal RTX 4060 was present but left out of the comparison. Context window: 131,072 tokens for the Signal-2 builds, 131K for Qwen4.
+
+Note the memory trick: neither Signal-2 build fits in 24 GB of VRAM. They run because the engine keeps most experts in RAM and streams them into the GPU cache — 35 GiB and 28.6 GiB models, 22.4 GB of VRAM in use. That is the setup this report is about: a 24 GB card plus system RAM, not a 48 GB card. Weights: [agentionai/Signal-2-Flash-Next-Gyro-GGUF](https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF).
+
+Two engines were used, and this matters: the first three ran on Strata 0.1.70, Qwen4 on llama.cpp b12974. **Cross-engine speed numbers are indicative only**; cross-model quality numbers are more comparable because the prompts, scoring and time limits were identical.
+
+---
+
+## How we measured
+
+Four different tests, because "is this model good" is four different questions:
+
+1. **Speed** — a 700-token prompt, identical request, cold and warm, measured in tok/s.
+2. **Hard-5** — five adversarial reasoning/coding questions, 32K thinking budget. Scored pass/fail per question.
+3. **Agentic coding** — nine small real tasks: three code tasks (a warehouse-billing bug, a partial-refund feature, removing a legacy pager channel), three parametric CAD tasks (a ribbed wall bracket, a box with a screw joint, a card tray for an eGPU stand), two electronics tasks (repairing a four-connector control board, a USB-C 3.3 V clock generator) and one algorithm task (instant reservations along a corridor). Driven by a CLI agent harness with a 1800 s cap each, scored 0–1.0 by an automated checker plus a reviewing model.
+4. **A real research task** — find the correct speaker-adapter dimensions for a 1999 Ford Escort front door, with live web access, through a Claude Code → local-gateway path with a critique hook that can reject the answer.
+
+**Limits, stated plainly:**
+- n=1 per cell. No repeats, no confidence intervals, no significance testing.
+- The large Signal-2's Hard-5 and agentic results were collected on **Dec 2**, the small one's on **Dec 4** — same exam, same 1800 s cap, different night. The speed numbers were re-measured on the same script the same night.
+- Scores are not pure pass/fail: some runs hit the time cap but still produced complete artifacts and were scored 1.0; one 0.91 is a missing sub-detail, not a wrong answer.
+- The 0–1 scoring, the task set and the harness are ours, not MMLU or SWE-bench. Someone else's harness will produce different numbers.
+
+---
+
+## Results
+
+### Speed (warm, tok/s)
+
+| Model | Cold | Warm |
+|---|---:|---:|
+| Signal-2 large | 57.4 | 64.9 |
+| Signal-2 small | 70.6 | 93.9 |
+| Gyro-S v3 | 81.6 | 109.1 |
+| Qwen4-35B-A3B | — | 110–136 (from logs) |
+
+### Hard-5 (32K thinking budget)
+
+| Model | Score | Time | Failure pattern |
+|---|---:|---:|---|
+| Signal-2 large | 3/5 | 31 min | mixed |
+| Signal-2 small | 2/5 | 22 min | code answer crashed with IndexError (S1) |
+| Gyro-S v3 | 1/5 | 19 min | missed the Turkish question (S5) |
+| Qwen4-35B-A3B | 1/5 | 17 min | burned the whole 32K budget on S1–S3, empty answer; weak Turkish |
+
+### Agentic coding, 7 common tasks (score · wall clock · tool steps)
+
+| Task | Signal-2 large | Signal-2 small | Gyro-S v3 |
+|---|---|---|---:|
+| p2_devre | 1.0 · 288 s · 17 | 1.0 · 67 s · 4 | 1.0 · 216 s · 12 |
+| d3_egpu | 1.0 · 1292 s · 37 | 1.0 · 287 s · 13 | 1.0 · 1800 s timeout · 56 |
+| k2_ozellik | 1.0 · 748 s · 40 | 0.91 · 251 s · 12 | 0.91 · 268 s · 19 |
+| p1_pcb | 1.0 · 1344 s · 28 | 1.0 · 213 s · 10 | 1.0 · 253 s · 18 |
+| d2_duzelt | 1.0 · 1800 s timeout · 66 | 1.0 · 144 s · 6 | — |
+| d1_parca | 1.0 · 1800 s timeout · 73 | 1.0 · 1729 s · 83 | — |
+| k4_algo | 1.0 · 1426 s · 48 | 1.0 · 1010 s · 53 | — |
+| **Total** | **7.00 · 145 min · 2 timeouts** | **6.91 · 62 min · 0 timeouts** | (4 tasks) 3.91 · 42 min |
+
+Qwen4 ran 6 of these: **5.00 · 53 min**, and gave up on k4_algo (0.0).
+
+### The real research task
+
+| Model | Time | Tool calls | Critique gate |
+|---|---:|---:|---|
+| Signal-2 small | 10.2 min | 82 | passed first pass |
+| Signal-2 large | ~60 min | 121 | stopped twice, had to redo a wrong part match |
+| Qwen4 | 13 min | — | 2 objections; missed the key measurements, misspelled Turkish |
+
+Both Signal-2 variants found the same core numbers (hole 113 mm, outer ring 204.5 mm, height 40 mm); the small one was ~6× faster on a genuinely real task.
+
+---
+
+## Six things we did not expect
+
+1. **The fastest model was the worst agent.** Gyro-S v3 had the best tok/s (109) and the worst Hard-5 (1/5) — it also timed out on a long task the others finished. Picking by tok/s would have picked the wrong model.
+2. **The gap between the big and small variant is mostly tool steps, not quality.** Same 7 tasks: 7.00 vs 6.91 points, but 145 vs 62 minutes. On p2_devre the large model took 17 steps where the small one took 4. The small one is not smarter; it wanders less.
+3. **A thinking budget can eat the answer.** Qwen4 at "high" effort spent all 32K tokens thinking on three of five questions and returned nothing. Same model, lower effort, might have scored better. Budget defaults deserve to be task-aware.
+4. **Turkish is a separate skill, and it is not measured by the usual benchmarks.** Two of four models failed a plain Turkish accounting question or produced misspelled Turkish. If you serve Turkish users, test Turkish.
+5. **A timed-out run is not a failed run.** The large model hit the 1800 s cap twice but had already written complete artifacts; both scored 1.0. Throughput, timeouts and quality are three different columns and all three matter.
+6. **Small variants are the right daily driver here.** We moved our default to the small one and kept the big one for the hardest one-shot problems. It is not a downgrade; it is the same score in 2.3× less wall clock.
+
+---
+
+## Notes for the people building these models
+
+Four notes — two for model builders, two for engine builders — that came out of this run. Take the ones that are yours and ignore the rest:
+
+1. **Small-sibling quality.** The small build kept ~99% of the large build's agentic score (6.91/7.00) at 2.3× the speed. If your roadmap has a "small variant" line, this is evidence it is not a toy — it is the model most people will actually run.
+2. **Thinking-budget defaults.** A high-effort default that returns an empty answer after 32K tokens is a bad default. A per-task or per-prompt budget heuristic would have changed Qwen4's score here.
+3. **Turkish.** Two models lost points on Turkish output that no English benchmark would catch. A small Turkish eval set (accounting, office text, everyday Q&A) would make this visible earlier.
+4. **MTP draft vocabulary on Windows.** The configured `mtp/rt/draft_vocab.bin` is the general vocabulary (SHA256 B1E1D3…, 425 KB); the Latin draft file (`data/draft_vocab_latin.bin`, 248 KB) is not wired in by default. Passing `--mtp-draft-vocab <latin>` works. The ceiling is a few percent on mixed agent work — small, but free.
+
+---
+
+## What we did NOT test
+
+- Repeated runs, multiple seeds, or any statistical treatment.
+- 262K / 128K context effects on answer quality (we ran 131K, we did not stress it).
+- The retrieval exam on the small model (2 minutes, skipped).
+- Two tasks (the pager-removal task and the warehouse-billing debug task) because the night ran out.
+- Power draw, thermals, or long-run stability.
+- Any model that is not in the table above.
+
+---
+
+## Reproduce / reuse
+
+This repository ships what we actually ran: `scripts/speed.py`, `scripts/PROTOCOL.md` (the harness loop, task list and scoring rules in enough detail to rebuild it), and `results/` (raw logs, the detailed run note, and the three research reports). The task definitions themselves are not included — they are tied to our private harness — but the protocol, limits and scoring rules are described above and in `scripts/PROTOCOL.md`.
+
+Suggested reuse: take the *method* (tasks/hour + tool steps + a real research task), not our numbers.
+
+**License:** text CC BY 4.0; scripts MIT. **Corrections welcome** — especially if you can rerun any cell with more samples.
+
+---
+
+*If you want to cite this: “Tasks per hour, not tokens per second — a single-GPU MoE field report, Dec 2026.”*

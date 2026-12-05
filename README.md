@@ -139,6 +139,8 @@ Suggested reuse: take the *method* (tasks/hour + tool steps + a real research ta
 
 **License:** text CC BY 4.0; scripts MIT. **Corrections welcome** — especially if you can rerun any cell with more samples.
 
+**Mirror:** the same package (logs + card) is on Hugging Face: [bottleneckmaxxer/local-moe-bench-logs](https://huggingface.co/datasets/bottleneckmaxxer/local-moe-bench-logs).
+
 ---
 
 *If you want to cite this: “Tasks per hour, not tokens per second — a single-GPU MoE field report, Dec 2026.”*
