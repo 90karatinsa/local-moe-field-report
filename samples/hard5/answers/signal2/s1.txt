@@ -1,0 +1,340 @@
+```python
+# Rezervasyon şeritleri sayacı
+#
+# Zaman karmaşıklığı: O(k * n * log n)
+# Bellek karmaşıklığı: O(n)
+#
+# Her aralık için DP, önceki aralığın bitiş noktasından gelen ağırlıkları
+# kaydırma penceresi + Fenwick ağacı ile toplar. Fenwick ağaçları,
+# prefix toplam değerine göre ve imza + t[l] kaydırmasına göre 3 ağaç kullanır.
+
+import bisect
+
+MOD = 1_000_000_007
+
+
+def _fenwick_add(tree, idx, val, mod=MOD):
+    n = len(tree)
+    while idx < n:
+        x = tree[idx] + val
+        if x >= mod:
+            x -= mod
+        tree[idx] = x
+        idx += idx & -idx
+
+
+def _fenwick_sub(tree, idx, val, mod=MOD):
+    n = len(tree)
+    while idx < n:
+        x = tree[idx] - val
+        if x < 0:
+            x += mod
+        tree[idx] = x
+        idx += idx & -idx
+
+
+def _fenwick_pref(tree, idx, mod=MOD):
+    res = 0
+    while idx:
+        res += tree[idx]
+        if res >= mod:
+            res -= mod
+        idx -= idx & -idx
+    return res
+
+
+def _fenwick_range(tree, left, right, mod=MOD):
+    res = _fenwick_pref(tree, right, mod) - _fenwick_pref(tree, left, mod)
+    if res < 0:
+        res += mod
+    return res
+
+
+def rezervasyon_say(a, t, k, kurallar, g_min, g_max, hedef):
+    n = len(a)
+
+    # Prefix toplamları: P[i] = a[0] + ... + a[i-1]
+    P = [0] * (n + 1)
+    acc = 0
+    for i, x in enumerate(a):
+        acc += x
+        P[i + 1] = acc
+
+    # Sadece olası başlangıç prefix değerleri P[0..n-1] sıkıştırılır.
+    vals = sorted(set(P[:n]))
+    m = len(vals)
+    idx_map = {v: i + 1 for i, v in enumerate(vals)}
+    idxP = [idx_map[v] for v in P[:n]]
+
+    # Her kural çifti için sorgu aralıkları ve uzunluk penceresi giriş/çıkışları.
+    q_lefts = []
+    q_rights = []
+    adds = []
+    rems = []
+
+    bl = bisect.bisect_left
+    br = bisect.bisect_right
+
+    for ri in (0, 1):
+        d_min, d_max, s_min, s_max = kurallar[ri]
+
+        ql = [0] * (n + 1)
+        qr = [0] * (n + 1)
+        ad = [-1] * (n + 1)
+        rm = [-1] * (n + 1)
+
+        for r in range(1, n + 1):
+            lo = P[r] - s_max
+            hi = P[r] - s_min
+            ql[r] = bl(vals, lo)
+            qr[r] = br(vals, hi)
+
+            l = r - d_min
+            if 0 <= l < n:
+                ad[r] = l
+
+            l = r - d_max - 1
+            if 0 <= l < n:
+                rm[r] = l
+
+        q_lefts.append(ql)
+        q_rights.append(qr)
+        adds.append(ad)
+        rems.append(rm)
+
+    # Son hücrenin imza katkısı: 2 * t[r-1] mod 3
+    contrib_base = [0] * (n + 1)
+    for r in range(1, n + 1):
+        contrib_base[r] = (2 * t[r - 1]) % 3
+
+    def run_step(ri, W0, W1, W2):
+        """
+        W_sig[l]: l başlangıcına kadar gelen önceki dizilerin imza sig sayıları.
+        Bu fonksiyon ri kuralına uygun aralıkları ekleyerek yeni DP üretir.
+        """
+        ql = q_lefts[ri]
+        qr = q_rights[ri]
+        ad = adds[ri]
+        rm = rems[ri]
+
+        bit = [[0] * (m + 1) for _ in range(3)]
+        cur = [[0] * (n + 1) for _ in range(3)]
+
+        mod = MOD
+        t_local = t
+        idx_local = idxP
+        cb = contrib_base
+
+        add = _fenwick_add
+        sub = _fenwick_sub
+        rng = _fenwick_range
+
+        for r in range(1, n + 1):
+            l = ad[r]
+            if l != -1:
+                idx = idx_local[l]
+                tm = t_local[l]
+
+                v = W0[l]
+                if v:
+                    add(bit[tm], idx, v)
+
+                v = W1[l]
+                if v:
+                    off = tm + 1
+                    if off == 3:
+                        off = 0
+                    add(bit[off], idx, v)
+
+                v = W2[l]
+                if v:
+                    off = tm + 2
+                    if off >= 3:
+                        off -= 3
+                    add(bit[off], idx, v)
+
+            l = rm[r]
+            if l != -1:
+                idx = idx_local[l]
+                tm = t_local[l]
+
+                v = W0[l]
+                if v:
+                    sub(bit[tm], idx, v)
+
+                v = W1[l]
+                if v:
+                    off = tm + 1
+                    if off == 3:
+                        off = 0
+                    sub(bit[off], idx, v)
+
+                v = W2[l]
+                if v:
+                    off = tm + 2
+                    if off >= 3:
+                        off -= 3
+                    sub(bit[off], idx, v)
+
+            left = ql[r]
+            right = qr[r]
+            if left < right:
+                q0 = rng(bit[0], left, right)
+                q1 = rng(bit[1], left, right)
+                q2 = rng(bit[2], left, right)
+
+                base = cb[r]
+
+                if q0:
+                    dest = base
+                    arr = cur[dest]
+                    x = arr[r] + q0
+                    if x >= mod:
+                        x -= mod
+                    arr[r] = x
+
+                if q1:
+                    dest = base + 1
+                    if dest == 3:
+                        dest = 0
+                    arr = cur[dest]
+                    x = arr[r] + q1
+                    if x >= mod:
+                        x -= mod
+                    arr[r] = x
+
+                if q2:
+                    dest = base + 2
+                    if dest >= 3:
+                        dest -= 3
+                    arr = cur[dest]
+                    x = arr[r] + q2
+                    if x >= mod:
+                        x -= mod
+                    arr[r] = x
+
+        return cur[0], cur[1], cur[2]
+
+    def compute_W(dp0, dp1, dp2, j):
+        """
+        j. aralığın başlangıcı l için, önceki aralığın bitiş noktası p
+        koşullarını sağlayan DP toplamlarını üretir.
+        """
+        W0 = [0] * n
+        W1 = [0] * n
+        W2 = [0] * n
+
+        mod = MOD
+        gm = g_min
+        gx = g_max
+
+        e0 = e1 = e2 = 0
+        o0 = o1 = o2 = 0
+
+        for l in range(n):
+            # Üst sınır p = l - g_min eklenebilir.
+            p = l - gm
+            if p >= 0:
+                v = dp0[p]
+                if v:
+                    if p & 1:
+                        o0 += v
+                        if o0 >= mod:
+                            o0 -= mod
+                    else:
+                        e0 += v
+                        if e0 >= mod:
+                            e0 -= mod
+
+                v = dp1[p]
+                if v:
+                    if p & 1:
+                        o1 += v
+                        if o1 >= mod:
+                            o1 -= mod
+                    else:
+                        e1 += v
+                        if e1 >= mod:
+                            e1 -= mod
+
+                v = dp2[p]
+                if v:
+                    if p & 1:
+                        o2 += v
+                        if o2 >= mod:
+                            o2 -= mod
+                    else:
+                        e2 += v
+                        if e2 >= mod:
+                            e2 -= mod
+
+            # Alt sınırın hemen altındaki p = l - g_max - 1 çıkarılır.
+            p = l - gx - 1
+            if p >= 0:
+                v = dp0[p]
+                if v:
+                    if p & 1:
+                        o0 -= v
+                        if o0 < 0:
+                            o0 += mod
+                    else:
+                        e0 -= v
+                        if e0 < 0:
+                            e0 += mod
+
+                v = dp1[p]
+                if v:
+                    if p & 1:
+                        o1 -= v
+                        if o1 < 0:
+                            o1 += mod
+                    else:
+                        e1 -= v
+                        if e1 < 0:
+                            e1 += mod
+
+                v = dp2[p]
+                if v:
+                    if p & 1:
+                        o2 -= v
+                        if o2 < 0:
+                            o2 += mod
+                    else:
+                        e2 -= v
+                        if e2 < 0:
+                            e2 += mod
+
+            # b = l - p, b % 2 == j % 2 => p % 2 == (l - j) % 2
+            if (l - j) & 1:
+                W0[l] = o0
+                W1[l] = o1
+                W2[l] = o2
+            else:
+                W0[l] = e0
+                W1[l] = e1
+                W2[l] = e2
+
+        return W0, W1, W2
+
+    # İlk aralık: önceki hiçbir şey yok, her başlangıç ağırlığı 1.
+    W0 = [1] * n
+    W1 = [0] * n
+    W2 = [0] * n
+
+    dp0, dp1, dp2 = run_step(0, W0, W1, W2)
+
+    for j in range(2, k + 1):
+        W0, W1, W2 = compute_W(dp0, dp1, dp2, j)
+        dp0, dp1, dp2 = run_step((j - 1) & 1, W0, W1, W2)
+
+    if hedef == 0:
+        ans = sum(dp0) % MOD
+    elif hedef == 1:
+        ans = sum(dp1) % MOD
+    else:
+        ans = sum(dp2) % MOD
+
+    return ans
+```
+
+CEVAP: KOD

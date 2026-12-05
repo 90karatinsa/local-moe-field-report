@@ -1,0 +1,298 @@
+```python
+# Zaman: O(k n log n), Bellek: O(n)
+def rezervasyon_say(a, t, k, kurallar, g_min, g_max, hedef):
+    MOD = 1_000_000_007
+    n = len(a)
+
+    # prefix sums
+    P = [0] * (n + 1)
+    for i, x in enumerate(a):
+        P[i + 1] = P[i] + x
+
+    # Sadece başlangıç hücreleri l = 0..n-1 kullanılır.
+    minP = min(P[:n])
+    maxP = max(P[:n])
+
+    # l hücrelerini prefix değeri ile sırala.
+    order = sorted(range(n), key=lambda l: P[l])
+
+    # Fenwick ağacında her düğümde 9 değer tutulacak:
+    # index = t[l] * 3 + prev_sig
+    bases = [i * 9 for i in range(n + 1)]
+
+    # c = 2*t[r-1] mod 3 için 9 kombinasyondan hedef imzasına geçiş.
+    maps = [
+        [0, 1, 2, 1, 2, 0, 2, 0, 1],
+        [1, 2, 0, 2, 0, 1, 0, 1, 2],
+        [2, 0, 1, 0, 1, 2, 1, 2, 0],
+    ]
+
+    c_end = [0] * (n + 1)
+    for r in range(1, n + 1):
+        c_end[r] = (t[r - 1] * 2) % 3
+
+    dp_prev = None
+
+    for step in range(1, k + 1):
+        d_min, d_max, s_min, s_max = kurallar[(step - 1) % 2]
+
+        # V_l[prev_sig]: bu aralığın başlangıcından önceki durumların sayısı.
+        if step == 1:
+            V0 = [1] * n
+            V1 = [0] * n
+            V2 = [0] * n
+        else:
+            q = step & 1  # gap parity: b % 2 == step % 2
+            pe0 = [0] * (n + 1)
+            pe1 = [0] * (n + 1)
+            pe2 = [0] * (n + 1)
+            po0 = [0] * (n + 1)
+            po1 = [0] * (n + 1)
+            po2 = [0] * (n + 1)
+
+            ce0 = ce1 = ce2 = 0
+            co0 = co1 = co2 = 0
+            dp0, dp1, dp2 = dp_prev
+
+            for p in range(n + 1):
+                v0 = dp0[p]
+                v1 = dp1[p]
+                v2 = dp2[p]
+                if p & 1:
+                    co0 += v0
+                    co1 += v1
+                    co2 += v2
+                else:
+                    ce0 += v0
+                    ce1 += v1
+                    ce2 += v2
+                pe0[p] = ce0
+                pe1[p] = ce1
+                pe2[p] = ce2
+                po0[p] = co0
+                po1[p] = co1
+                po2[p] = co2
+
+            V0 = [0] * n
+            V1 = [0] * n
+            V2 = [0] * n
+
+            for l in range(n):
+                hi = l - g_min
+                if hi < 0:
+                    continue
+                lo = l - g_max
+                if lo < 0:
+                    lo = 0
+                if hi > n:
+                    hi = n
+                if hi < lo:
+                    continue
+
+                if (l - q) & 1:
+                    base = lo - 1
+                    if base >= 0:
+                        v0 = po0[hi] - po0[base]
+                        v1 = po1[hi] - po1[base]
+                        v2 = po2[hi] - po2[base]
+                    else:
+                        v0 = po0[hi]
+                        v1 = po1[hi]
+                        v2 = po2[hi]
+                else:
+                    base = lo - 1
+                    if base >= 0:
+                        v0 = pe0[hi] - pe0[base]
+                        v1 = pe1[hi] - pe1[base]
+                        v2 = pe2[hi] - pe2[base]
+                    else:
+                        v0 = pe0[hi]
+                        v1 = pe1[hi]
+                        v2 = pe2[hi]
+
+                V0[l] = v0 % MOD
+                V1[l] = v1 % MOD
+                V2[l] = v2 % MOD
+
+        # Her r için dikdörtgen sorgular:
+        # l in [r-d_max, r-d_min], P[l] in [P[r]-s_max, P[r]-s_min]
+        events = []
+        for r in range(1, n + 1):
+            Lmax = r - d_min
+            if Lmax < 0:
+                continue
+            Lmin = r - d_max
+            if Lmin < 0:
+                Lmin = 0
+            if Lmin > Lmax:
+                continue
+
+            Pmin = P[r] - s_max
+            Pmax = P[r] - s_min
+
+            if Pmax < minP or Pmin > maxP:
+                continue
+
+            events.append((Pmax, r, 1))
+            if Pmin > minP:
+                events.append((Pmin - 1, r, -1))
+
+        events.sort(key=lambda e: e[0])
+
+        bit = [0] * ((n + 1) * 9)
+        dp0 = [0] * (n + 1)
+        dp1 = [0] * (n + 1)
+        dp2 = [0] * (n + 1)
+
+        ptr = 0
+        tloc = t
+        Ploc = P
+        orderloc = order
+        basesloc = bases
+        bitloc = bit
+        V0loc = V0
+        V1loc = V1
+        V2loc = V2
+        nloc = n
+
+        for threshold, r, sign in events:
+            # P[l] <= threshold olan noktaları Fenwick ağacına ekle.
+            while ptr < nloc and Ploc[orderloc[ptr]] <= threshold:
+                l = orderloc[ptr]
+                w0 = V0loc[l]
+                w1 = V1loc[l]
+                w2 = V2loc[l]
+                if w0 or w1 or w2:
+                    off = tloc[l] * 3
+                    idx = l + 1
+                    while idx <= nloc:
+                        b = basesloc[idx]
+                        bitloc[b] += w0
+                        bitloc[b + 1] += w1
+                        bitloc[b + 2] += w2
+                        idx += idx & -idx
+                ptr += 1
+
+            hi = r - d_min + 1
+            lo = r - d_max
+            if lo < 0:
+                lo = 0
+
+            # prefix(hi)
+            a0 = a1 = a2 = a3 = a4 = a5 = a6 = a7 = a8 = 0
+            idx = hi
+            while idx > 0:
+                b = basesloc[idx]
+                a0 += bitloc[b]
+                a1 += bitloc[b + 1]
+                a2 += bitloc[b + 2]
+                a3 += bitloc[b + 3]
+                a4 += bitloc[b + 4]
+                a5 += bitloc[b + 5]
+                a6 += bitloc[b + 6]
+                a7 += bitloc[b + 7]
+                a8 += bitloc[b + 8]
+                idx -= idx & -idx
+
+            # prefix(lo)
+            b0 = b1 = b2 = b3 = b4 = b5 = b6 = b7 = b8 = 0
+            idx = lo
+            while idx > 0:
+                b = basesloc[idx]
+                b0 += bitloc[b]
+                b1 += bitloc[b + 1]
+                b2 += bitloc[b + 2]
+                b3 += bitloc[b + 3]
+                b4 += bitloc[b + 4]
+                b5 += bitloc[b + 5]
+                b6 += bitloc[b + 6]
+                b7 += bitloc[b + 7]
+                b8 += bitloc[b + 8]
+                idx -= idx & -idx
+
+            m0 = a0 - b0
+            m1 = a1 - b1
+            m2 = a2 - b2
+            m3 = a3 - b3
+            m4 = a4 - b4
+            m5 = a5 - b5
+            m6 = a6 - b6
+            m7 = a7 - b7
+            m8 = a8 - b8
+
+            c = c_end[r]
+
+            if sign == 1:
+                if c == 0:
+                    dp0[r] += m0
+                    dp1[r] += m1
+                    dp2[r] += m2
+                    dp1[r] += m3
+                    dp2[r] += m4
+                    dp0[r] += m5
+                    dp2[r] += m6
+                    dp0[r] += m7
+                    dp1[r] += m8
+                elif c == 1:
+                    dp1[r] += m0
+                    dp2[r] += m1
+                    dp0[r] += m2
+                    dp2[r] += m3
+                    dp0[r] += m4
+                    dp1[r] += m5
+                    dp0[r] += m6
+                    dp1[r] += m7
+                    dp2[r] += m8
+                else:
+                    dp2[r] += m0
+                    dp0[r] += m1
+                    dp1[r] += m2
+                    dp0[r] += m3
+                    dp1[r] += m4
+                    dp2[r] += m5
+                    dp1[r] += m6
+                    dp2[r] += m7
+                    dp0[r] += m8
+            else:
+                if c == 0:
+                    dp0[r] -= m0
+                    dp1[r] -= m1
+                    dp2[r] -= m2
+                    dp1[r] -= m3
+                    dp2[r] -= m4
+                    dp0[r] -= m5
+                    dp2[r] -= m6
+                    dp0[r] -= m7
+                    dp1[r] -= m8
+                elif c == 1:
+                    dp1[r] -= m0
+                    dp2[r] -= m1
+                    dp0[r] -= m2
+                    dp2[r] -= m3
+                    dp0[r] -= m4
+                    dp1[r] -= m5
+                    dp0[r] -= m6
+                    dp1[r] -= m7
+                    dp2[r] -= m8
+                else:
+                    dp2[r] -= m0
+                    dp0[r] -= m1
+                    dp1[r] -= m2
+                    dp0[r] -= m3
+                    dp1[r] -= m4
+                    dp2[r] -= m5
+                    dp1[r] -= m6
+                    dp2[r] -= m7
+                    dp0[r] -= m8
+
+        for i in range(1, n + 1):
+            dp0[i] %= MOD
+            dp1[i] %= MOD
+            dp2[i] %= MOD
+
+        dp_prev = [dp0, dp1, dp2]
+
+    return sum(dp_prev[hedef]) % MOD
+```
+
+CEVAP: KOD

@@ -1,0 +1,40 @@
+Kapanış: yerel 21 Haz 00:00 = UTC 20 Haz 21:00. Kesim anındaki veya sonrası kayıtlar dışarıda.
+
+**Etkin Mavi Hat dosyaları**
+- **A14**: M7 → N2, 18 Haz 23:40 yerel, N2 hâlâ Mavi Hat → aktif, rota **R2**
+- **C08**: R4, 20 Haz 00:00 yerel, R4 tam bu anda Mavi Hat → aktif, rota **R7**
+- **E73**: M7 → N2 değil; 20 Haz 20:10 UTC düzeltmesi S9’a, kesimden önce → aktif, rota **R9**
+
+Dışarıda: B20, D11, F26.
+
+**Dahil banka hareketleri ve dosya netleri**
+
+**A14 (R2, kırılgan)**
+- T11: 475,10 EUR × 36,9825 = 17.570,39 TL
+- T12: -53,00 EUR × 36,7350 = -1.946,96 TL
+- T13: -6,48 EUR × 36,9825 = -239,65 TL  
+Net: **15.383,78 TL**
+
+**C08 (R7, kırılgan)**
+- T21: 475,45 USD × 34,4175 = 16.363,80 TL
+- T22: kesimden önce son sürüm hükümsüz → tüm referans atıldı
+- T23: -45,44 USD × 34,4175 = -1.563,93 TL  
+Net: **14.799,87 TL**
+
+**E73 (R9, standart)**
+- T31: +12.621,91 TL
+- T32: -1.143,65 TL
+- T33: giriş anı kesim anı → dışarıda  
+Net: **11.478,26 TL**
+
+**Sınıf toplamları**
+- Kırılgan toplam: 15.383,78 + 14.799,87 = **30.183,65 TL**
+- Standart toplam: **11.478,26 TL**
+
+**Bloke tutarları**
+- Kırılgan: 25.000 × %7 + 5.183,65 × %11 = 1.750 + 570,2015 = 2.320,2015 TL → **2.320,20 TL = 232.020 kuruş**
+- Standart: 11.478,26 × %4 = 459,1304 TL → **459,13 TL = 45.913 kuruş**
+
+Toplam: 232.020 + 45.913 = **277.933 kuruş**
+
+CEVAP: 277933

@@ -1,0 +1,36 @@
+Oturumları 1–4 olarak numaralandırırız:  
+1 = Pazartesi sabahı, 2 = Pazartesi öğleden sonra, 3 = Salı sabahı, 4 = Salı öğleden sonra.
+
+1 ve 2 numaralı kurallar Harita–Gravür–Damga blokunu zorunlu kılar:  
+- Ya H-G-D = 1-2-3  
+- Ya H-G-D = 2-3-4  
+
+Ayrıca 8 numaralı kuralla Harita Gravür’den önce olduğu için Etiket Kuzey’dedir.
+
+**1-2-3 dalı elenir:**  
+Harita 1, Gravür 2, Damga 3.  
+5 numaralı kuralla Etiket ya 1 ya 4 olmalıdır.  
+Etiket 4 olursa Cilt’ten daha sonra bir oturum kalmadığı için 4 numaralı kural bozulur.  
+Etiket 1 olursa Harita Güney, Etiket Kuzey olur. Damga-Etiket farklı günlerde olduğundan Baskı Kuzey’dir. Gravür öğleden sonra olduğu için 9 numaralı kural Baskı’yı sabah yapar; oturum 1 dolu olduğundan Baskı oturum 3’e gelir. Ancak 3 numaralı kural Damga’yı Kuzey yapar ve oturum 3’te Baskı ile Damga aynı salonda çakışır. Bu dal elenir.
+
+**2-3-4 dalı incelenir:**  
+Harita 2, Gravür 3, Damga 4.  
+5 numaralı kuralla Etiket ya 2 ya 3 olmalıdır.  
+
+- Etiket 2 olursa Harita Güney olur. Damga-Etiket farklı günlerde olduğundan Baskı Kuzey’dir. Gravür sabah olduğu için 9 numaralı kural Baskı’yı öğleden sonra yapar; oturum 2 dolu olduğundan Baskı oturum 4’e gelir. 3 numaralı kural Damga’yı Kuzey yapar, ama oturum 4’te Baskı ve Damga Kuzey çakışır. Elendi.
+
+- Etiket 3 olursa Gravür Güney olur. Damga-Etiket aynı günde olduğundan Baskı Güney’dir.  
+  Baskı oturum 2’de olursa oturum 2’de Harita Kuzey olmak zorundadır, ama 9 numaralı kural Harita’yı Güney yapar; çelişki.  
+  Baskı oturum 4’de olursa Cilt’ten sonra bir oturum kalmadığı için 4 numaralı kural bozulur.  
+  Dolayısıyla Baskı oturum 1’de Güney olmak zorundadır.  
+  Bu durumda 9 numaralı kural Harita’yı Kuzey yapar; 3 numaralı kural Damga’yı Kuzey yapar. Cilt, Etiket’ten sonra olmak zorunda olduğundan oturum 4’te Güney’dir.  
+  Kalan Arşiv ve Folyo için 6 numaralı kural kullanılır: Baskı Güney olduğuna göre, Folyo Gravür’den önce ise Arşiv de Güney olmalıdır. Oturum 4 dolu olduğundan Folyo Gravür’den sonra olamaz; bu yüzden Folyo oturum 1 Kuzey, Arşiv oturum 2 Güney olur.
+
+Çizelge:
+
+Pazartesi sabahı: Kuzey Folyo, Güney Baskı  
+Pazartesi öğleden sonra: Kuzey Harita, Güney Arşiv  
+Salı sabahı: Kuzey Etiket, Güney Gravür  
+Salı öğleden sonra: Kuzey Damga, Güney Cilt
+
+CEVAP: Folyo, Baskı, Harita, Arşiv, Etiket, Gravür, Damga, Cilt

@@ -44,7 +44,7 @@ This is the test we trust most, because the task has a real answer that can be w
 
 ## 5. What is deliberately missing
 
-- Task definitions and the checker code (tied to private directories).
+- The checker code (the task prompts are in `tasks/`).
 - The prompt templates for the critic.
 - Any seed control: temperature 0.6 for speed runs, provider defaults elsewhere.
 

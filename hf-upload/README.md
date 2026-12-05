@@ -30,6 +30,9 @@ Raw run log, per-task results, and the method behind **"Tasks per hour, not toke
 |---|---|
 | `field-report.md` | The full report: setup, method, four result tables, caveats, lessons |
 | `TR.md` | Turkish version |
+| `tasks/` | The nine agentic task prompts, verbatim |
+| `samples/hard5/` | Five hard questions, every model's answer, expected answers, per-answer verdicts |
+| `samples/agentic-failures.md` | Every non-perfect agentic cell with the checker's reason |
 | `results/agentic-run.log` | Run log (machine-management lines removed, paths replaced) |
 | `results/run-notes-tr.md` | Detailed Turkish run note with per-task numbers |
 | `results/research-escort-*.md` | The three web-research outputs (the real task) |

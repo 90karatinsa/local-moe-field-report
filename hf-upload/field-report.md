@@ -116,6 +116,14 @@ If you are the one maintaining one of these models or engines, this is the short
 
 The four things we would fix first are in [Notes for the people building these models](#notes-for-the-people-building-these-models).
 
+## What was actually asked, and what came back
+
+Scores are not enough to improve a model, so the raw material is in the repo:
+
+- [samples/hard5/](samples/hard5/) — the five hard questions, every model's full answer, the expected answer, and the per-answer verdict with the reason (wrong number, empty answer, IndexError).
+- [tasks/](tasks/) — the nine agentic prompts, verbatim.
+- [samples/agentic-failures.md](samples/agentic-failures.md) — every non-perfect agentic cell, with the checker's reason and what the model said it had done.
+
 ## Six things we did not expect
 
 1. **The fastest model was the worst agent.** Gyro-S v3 had the best tok/s (109) and the worst Hard-5 (1/5) — it also timed out on a long task the others finished. Picking by tok/s would have picked the wrong model.
@@ -151,7 +159,7 @@ Four notes — two for model builders, two for engine builders — that came out
 
 ## Reproduce / reuse
 
-This repository ships what we actually ran: `scripts/speed.py`, `scripts/PROTOCOL.md` (the harness loop, task list and scoring rules in enough detail to rebuild it), and `results/` (raw logs, the detailed run note, and the three research reports). The task definitions themselves are not included — they are tied to our private harness — but the protocol, limits and scoring rules are described above and in `scripts/PROTOCOL.md`.
+This repository ships what we actually ran: `scripts/speed.py`, `scripts/PROTOCOL.md` (the harness loop and scoring rules), `results/` (raw logs, the detailed run note, the three research reports), `tasks/` (the nine prompts verbatim) and `samples/` (every hard-5 answer, the expected answers, and the rejection reasons). The checker code is the one thing not included.
 
 Suggested reuse: take the *method* (tasks/hour + tool steps + a real research task), not our numbers.
 

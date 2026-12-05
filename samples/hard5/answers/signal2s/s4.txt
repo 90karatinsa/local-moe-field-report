@@ -1,0 +1,27 @@
+Önce gravür–harita–damga zinciri ele alınır:
+
+- 1 ve 2 numaralı koşullardan Harita, Gravür, Damga ardışık oturumlarda olmalıdır.
+- Bu yüzden yalnızca iki ana dal vardır:
+  - **Dal A:** Harita 1, Gravür 2, Damga 3
+  - **Dal B:** Harita 2, Gravür 3, Damga 4
+
+8. koşul “Harita, Gravür’den önceyse Etiket Kuzey’de” der; Harita zaten Gravür’den önce olduğu için **Etiket Kuzey** olmalıdır.
+
+5. koşul Etiket’in yerini daraltır. Dal B’de Etiket ya 2. ya da 3. oturumda olabilir. 2. oturum seçilirse 7, 9 ve 3. koşullar çelişki üretir. Bu dal elenir.
+
+Dal B’de Etiket 3. oturumda Kuzey’de olmalıdır. Bu durumda:
+
+- 7. koşul: Damga ile Etiket aynı gün olduğundan Baskı Güney’dir.
+- 9. koşul: Baskı ile Gravür aynı saat diliminde olduğundan Harita Kuzey’dir.
+- 3. koşul: Baskı ile Harita aynı gün olduğundan Harita ile Damga aynı salonda olmalıdır; bu da Damga’nın Kuzey’de olmasını gerektirir.
+- 4. koşul: Cilt, Etiket’ten sonra olmalıdır; Etiket 3. oturumda olduğundan Cilt 4. oturumda olmalıdır.
+- 6. koşul: Folyo’nun Gravür’den önce olması ile Baskı’nın Arşiv’le aynı salonda olması birlikte gerçekleşir. Baskı Güney’de olduğundan Arşiv de Güney’de olmalıdır; Folyo da Gravür’den önce olmalıdır. Bu, Folyo’nun 1. oturumda Kuzey’de olmasını ve Arşiv’in 2. oturumda Güney’de olmasını verir.
+
+Kalan boşluklar doldurulur:
+
+- 1. oturum: Kuzey Folyo, Güney Baskı
+- 2. oturum: Kuzey Harita, Güney Arşiv
+- 3. oturum: Kuzey Etiket, Güney Gravür
+- 4. oturum: Kuzey Damga, Güney Cilt
+
+CEVAP: Folyo, Baskı, Harita, Arşiv, Etiket, Gravür, Damga, Cilt

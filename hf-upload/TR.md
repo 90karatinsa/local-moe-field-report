@@ -116,6 +116,14 @@ Bu modellerden ya da motorlardan birini geliştiriyorsan kısa hali bu. Aşağı
 
 Önce düzeltilecek dört şey [Modeli geliştirenlere notlar](#modeli-geliştirenlere-notlar) bölümünde.
 
+## Tam olarak ne soruldu, ne geldi
+
+Puan tek başına modeli iyileştirmeye yetmez; ham malzeme depoda:
+
+- [samples/hard5/](samples/hard5/) — beş zor soru, her modelin tam cevabı, beklenen cevap ve cevap başına gerekçeli karar (yanlış sayı, boş cevap, IndexError).
+- [tasks/](tasks/) — dokuz ajan görevinin istemleri, birebir.
+- [samples/agentic-failures.md](samples/agentic-failures.md) — tam olmayan her ajan hücresi, denetleyicinin gerekçesi ve modelin ne yaptığını söylediği mesaj.
+
 ## Beklemediğimiz altı şey
 
 1. **En hızlı model en kötü ajan çıktı.** Gyro-S v3 en yüksek jeton hızına (109) ve en düşük Zor-5 puanına (1/5) sahipti; diğerlerinin bitirdiği uzun bir görevde de süre aşımına düştü. Jeton hızına bakan yanlış modeli seçerdi.
@@ -151,7 +159,7 @@ Bu koşudan çıkan dört not — ikisi model, ikisi motor geliştirenler için.
 
 ## Yeniden üret / kullan
 
-Depo gerçekte koşturduğumuzu içeriyor: `scripts/speed.py`, `scripts/PROTOCOL.md` (koşum döngüsü, görev listesi ve puanlama kuralları, yeniden kurulabilecek kadar ayrıntılı) ve `results/` (ham günlükler, ayrıntılı koşu notu, üç araştırma raporu). Görev tanımlarının kendisi yok — özel koşum takımımıza bağlı — ama protokol, sınırlar ve puanlama kuralları yukarıda ve `scripts/PROTOCOL.md` içinde.
+Depo gerçekte koşturduğumuzu içeriyor: `scripts/speed.py`, `scripts/PROTOCOL.md` (koşum döngüsü ve puanlama kuralları), `results/` (ham günlükler, ayrıntılı koşu notu, üç araştırma raporu), `tasks/` (dokuz istemin birebir hali) ve `samples/` (beş zor sorunun cevapları, beklenen cevaplar ve ret gerekçeleri). Yalnız denetleyici kodu yok.
 
 Önerilen kullanım: *yöntemi* alın (saatte çözülen görev + araç adımı + gerçek bir araştırma görevi), bizim sayılarımızı değil.
 

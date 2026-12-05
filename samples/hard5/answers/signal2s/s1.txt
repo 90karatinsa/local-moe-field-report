@@ -1,0 +1,247 @@
+Çözüm, dinamik programlama + kayan pencere + Fenwick (BIT) kullanır.
+
+- `DP_j[y][s]`: ilk `j` aralığın son aralığı `y` ile bitirdiği ve imzası `s` olan yerleşim sayısı.
+- Bir sonraki aralık için başlangıç `l` ve bitiş `y` seçilir.
+- Uzunluk ve toplam kısıtları, `l` için bir konum aralığı ve `P[l]` için bir prefix-sum aralığına dönüşür.
+- Önceki bitiş `x` kısıtı ise `x` için konum aralığı ve parity kısıtıdır. Bu, `DP_{j-1}` üzerinden prefix toplamlarıyla `W[l][s]` olarak hesaplanır.
+- Sonraki adım için `l` noktasının katkısı `s + t[l]` olarak birleştirilir; bitiş etiketi `2*t[y-1]` ile kaydırılır. Böylece yalnızca 3 Fenwick ağacı gerekir.
+- `l` penceresi `y` arttıkça kayan pencere olarak güncellenir; `P[l]` kısıtı koordinat sıkıştırmasıyla sorgulanır.
+
+Zaman: `O(k n log n)`, bellek: `O(n)`.
+
+```python
+from bisect import bisect_left, bisect_right
+
+MOD = 1_000_000_007
+
+def rezervasyon_say(a, t, k, kurallar, g_min, g_max, hedef):
+    n = len(a)
+
+    # Prefix sums P[i] = a[0] + ... + a[i-1]
+    P = [0] * (n + 1)
+    for i, x in enumerate(a):
+        P[i + 1] = P[i] + x
+
+    # Coordinate compression for P[l], l = 0..n-1
+    vals = sorted(set(P[:n]))
+    idx_map = {v: i + 1 for i, v in enumerate(vals)}
+    pos = [idx_map[P[l]] for l in range(n)]
+    M = len(vals)
+
+    # DP arrays for current number of intervals
+    dp0 = [0] * (n + 1)
+    dp1 = [0] * (n + 1)
+    dp2 = [0] * (n + 1)
+
+    def bit_add(bit, i, v, M=M, MOD=MOD):
+        while i <= M:
+            bit[i] += v
+            if bit[i] >= MOD:
+                bit[i] -= MOD
+            i += i & -i
+
+    def bit_sum(bit, i, MOD=MOD):
+        s = 0
+        while i:
+            s += bit[i]
+            if s >= MOD:
+                s -= MOD
+            i -= i & -i
+        return s
+
+    # Precompute label-dependent shifts
+    to0 = t[:]
+    to1 = [(x + 1) % 3 for x in t]
+    to2 = [(x + 2) % 3 for x in t]
+    end_shift = [(x << 1) % 3 for x in t]
+
+    for j in range(1, k + 1):
+        dmin, dmax, smin, smax = kurallar[(j - 1) % 2]
+
+        # W[l][s] = number of ways to choose previous end x such that
+        # gap condition holds and previous signature is s.
+        if j == 1:
+            W0 = [1] * n
+            W1 = [0] * n
+            W2 = [0] * n
+        else:
+            # prefix sums of dp by parity of x
+            pref = [[0] * (n + 1) for _ in range(6)]
+            for p in (0, 1):
+                acc0 = acc1 = acc2 = 0
+                b0 = pref[p * 3]
+                b1 = pref[p * 3 + 1]
+                b2 = pref[p * 3 + 2]
+                for x in range(n + 1):
+                    if (x & 1) == p:
+                        acc0 += dp0[x]
+                        if acc0 >= MOD:
+                            acc0 -= MOD
+                        acc1 += dp1[x]
+                        if acc1 >= MOD:
+                            acc1 -= MOD
+                        acc2 += dp2[x]
+                        if acc2 >= MOD:
+                            acc2 -= MOD
+                    b0[x + 1] = acc0
+                    b1[x + 1] = acc1
+                    b2[x + 1] = acc2
+
+            W0 = [0] * n
+            W1 = [0] * n
+            W2 = [0] * n
+
+            for l in range(n):
+                A = l - g_max
+                if A < 0:
+                    A = 0
+                B = l - g_min
+                if B > n:
+                    B = n
+
+                if A <= B:
+                    p = (l - j) & 1
+                    base = p * 3
+                    Bp = B + 1
+
+                    w0 = pref[base][Bp] - pref[base][A]
+                    w1 = pref[base + 1][Bp] - pref[base + 1][A]
+                    w2 = pref[base + 2][Bp] - pref[base + 2][A]
+
+                    if w0 < 0:
+                        w0 += MOD
+                    if w1 < 0:
+                        w1 += MOD
+                    if w2 < 0:
+                        w2 += MOD
+
+                    W0[l] = w0
+                    W1[l] = w1
+                    W2[l] = w2
+
+        # Sliding window over start positions l for current end y.
+        bit0 = [0] * (M + 1)
+        bit1 = [0] * (M + 1)
+        bit2 = [0] * (M + 1)
+        bits = [bit0, bit1, bit2]
+
+        ndp0 = [0] * (n + 1)
+        ndp1 = [0] * (n + 1)
+        ndp2 = [0] * (n + 1)
+
+        left = 0
+        right = -1
+
+        W0l = W0
+        W1l = W1
+        W2l = W2
+        to0l = to0
+        to1l = to1
+        to2l = to2
+        end_shift_l = end_shift
+        pos_l = pos
+        P_l = P
+        vals_l = vals
+        bits_l = bits
+        bl = bisect_left
+        br = bisect_right
+
+        for y in range(1, n + 1):
+            newL = y - dmax
+            if newL < 0:
+                newL = 0
+            newR = y - dmin
+            if newR > n - 1:
+                newR = n - 1
+
+            # Remove starts that are too far left.
+            while left <= right and left < newL:
+                l = left
+                idx = pos_l[l]
+                b0 = bits_l[to0l[l]]
+                b1 = bits_l[to1l[l]]
+                b2 = bits_l[to2l[l]]
+
+                w0 = W0l[l]
+                if w0:
+                    bit_add(b0, idx, MOD - w0)
+                w1 = W1l[l]
+                if w1:
+                    bit_add(b1, idx, MOD - w1)
+                w2 = W2l[l]
+                if w2:
+                    bit_add(b2, idx, MOD - w2)
+
+                left += 1
+
+            if left > right:
+                left = newL
+
+            # Add newly valid starts.
+            start = right + 1
+            if start < left:
+                start = left
+
+            for l in range(start, newR + 1):
+                idx = pos_l[l]
+                b0 = bits_l[to0l[l]]
+                b1 = bits_l[to1l[l]]
+                b2 = bits_l[to2l[l]]
+
+                w0 = W0l[l]
+                if w0:
+                    bit_add(b0, idx, w0)
+                w1 = W1l[l]
+                if w1:
+                    bit_add(b1, idx, w1)
+                w2 = W2l[l]
+                if w2:
+                    bit_add(b2, idx, w2)
+
+            right = newR
+
+            # Sum over l with P[l] in [P[y] - smax, P[y] - smin].
+            low = P_l[y] - smax
+            high = P_l[y] - smin
+            li = bl(vals_l, low)
+            ri = br(vals_l, high)
+
+            q0 = bit_sum(bit0, ri) - bit_sum(bit0, li)
+            if q0 < 0:
+                q0 += MOD
+            q1 = bit_sum(bit1, ri) - bit_sum(bit1, li)
+            if q1 < 0:
+                q1 += MOD
+            q2 = bit_sum(bit2, ri) - bit_sum(bit2, li)
+            if q2 < 0:
+                q2 += MOD
+
+            # Add endpoint contribution 2*t[y-1].
+            e = end_shift_l[y - 1]
+            if e == 0:
+                ndp0[y] = q0
+                ndp1[y] = q1
+                ndp2[y] = q2
+            elif e == 1:
+                ndp0[y] = q2
+                ndp1[y] = q0
+                ndp2[y] = q1
+            else:
+                ndp0[y] = q1
+                ndp1[y] = q2
+                ndp2[y] = q0
+
+        dp0, dp1, dp2 = ndp0, ndp1, ndp2
+
+        # If everything is zero modulo MOD, final answer is zero.
+        if sum(dp0) + sum(dp1) + sum(dp2) == 0:
+            return 0
+
+    if hedef == 0:
+        return sum(dp0) % MOD
+    elif hedef == 1:
+        return sum(dp1) % MOD
+    return sum(dp2) % MOD
+```
+
+CEVAP: KOD

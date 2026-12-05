@@ -1,0 +1,23 @@
+Kesim: **21 Haziran 00.00 yerel = 20 Haziran 21.00 UTC**. Kesim anındaki kayıtlar dahil edilmez.
+
+**Dahil dosyalar**
+- **A14**: Kabul 18 Haz 23.40 yerel; M7, N2 adı altındayken Mavi Hat’e bağlı. Rota **R2**.
+- **C08**: Kabul 20 Haz 00.00 yerel; R4 bu saatte Mavi Hat’e geçiyor. Rota **R7**.
+- **E73**: Kabulde M7/N2 Mavi Hat değil; ancak 20 Haz 20.10 UTC’deki S9 düzeltmesi kesim öncesi. Rota **R9**.
+
+Hariç: **B20** düzeltmesi 21 Haz 00.03 yerelde, **D11** R4 Mavi Hat’e geçmeden önce, **F26** ise iptali kesim öncesi; yeniden açma kaydı tam kesim anında.
+
+**Dahil banka hareketleri ve dosya netleri**
+- A14: T11 475,10 EUR, T12 −53,00 EUR, T13 −6,48 EUR → **15.383,78 TL**
+- C08: T21 475,45 USD, T23 −45,44 USD; T22’nin son sürümü hükümsüz → **14.554,55 TL**
+- E73: T31 12.621,91 TL, T32 −1.143,65 TL; T33 kesim anında → **11.478,26 TL**
+
+Kırılgan sınıf: 15.383,78 + 14.554,55 = **29.938,33 TL**  
+Bloke: 25.000 × %7 + 4.938,33 × %11 = 2.293,2163 → **2.293,22 TL**
+
+Standart sınıf: **11.478,26 TL**  
+Bloke: 11.478,26 × %4 = 459,1304 → **459,13 TL**
+
+Toplam: 2.293,22 + 459,13 = **2.752,35 TL**
+
+CEVAP: 275235

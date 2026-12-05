@@ -1,0 +1,44 @@
+Oturumları 1 = Pazartesi sabahı, 2 = Pazartesi öğleden sonra, 3 = Salı sabahı, 4 = Salı öğleden sonra olarak numaralandırırım.
+
+1 ve 2. kurallar birlikte şunu verir:
+
+- Harita → Gravür → Damga ardışık oturumlarda olmalıdır.
+- Bu yüzden Harita ya 1. ya da 2. oturumdadır.
+
+8. kural: Harita, Gravür’den hemen önceki oturumda olduğu için her zaman Harita Gravür’den önceki oturumdadır. Bu nedenle Etiket kesin olarak Kuzey’dedir.
+
+## Harita 1. oturumda olursa
+
+Bu durumda Gravür 2., Damga 3. oturumdadır.
+
+- Baskı 1. oturumda olursa: 9. kural Harita’yı Güney’e koyar; 3. kural Damga’yı da Güney’e koyar; 7. kural Etiket’i Pazartesi’ye zorlar. Etiket Kuzey olacağı için Etiket 2. oturumda Kuzey olur. Ama bu, 5. kuralı bozar: Etiket hem Harita’yla aynı gündür hem de Gravür’le aynı saat dilimindedir.
+- Baskı 2. oturumda olursa: 9. kural Harita’yı Kuzey’e koyar; 3. kural Damga’yı Kuzey’e koyar; 7. kural Etiket’i Salı’ya zorlar. Etiket Kuzey olacağı için 3. oturum Kuzey’de Damga olduğundan Etiket 4. oturumda Kuzey olur. Ama Cilt, Etiket’ten sonra olmalı ve 4. oturumdan sonra oturum yok.
+- Baskı 3. oturumda olursa: benzer şekilde Etiket 4. oturuma düşer ve Cilt sonrasına yerleşemez.
+- Baskı 4. oturumda olursa: 5. kural Etiket’i yine 4. oturuma zorlar; Cilt sonrasına yerleşemez.
+
+Dolayısıyla Harita 1. oturumda olamaz.
+
+## Harita 2. oturumda olursa
+
+Bu durumda Gravür 3., Damga 4. oturumdadır.
+
+- Baskı 2. oturumda olursa: 9. kural Harita’yı Güney’e koyar; 3. kural Damga’yı Güney’e koyar; 7. kural Etiket’i Pazartesi’ye zorlar. Etiket 1. oturumda Kuzey olur; bu da 5. kuralı bozar.
+- Baskı 3. oturumda olursa: 9. kural Harita’yı Kuzey’e koyar; 3. kural Damga’yı Güney’e koyar. Etiket Kuzey olmalı, ama 5. kuralın istediği tam-bir-koşul sağlanamaz.
+- Baskı 4. oturumda olursa: 9. kural Harita’yı Güney’e koyar; 3. kural Damga’yı Kuzey’e koyar; 7. kural Etiket’i Salı’ya zorlar. Etiket 3. oturumda Kuzey olur, ama Cilt sonrasına yerleşemez.
+- Baskı 1. oturumda olursa:  
+  - 9. kural: Baskı sabah olduğundan Harita Kuzey’dir.  
+  - 3. kural: Baskı ile Harita aynı gündedir, bu yüzden Damga da Kuzey’dir.  
+  - 5. kural: Etiket Kuzey olmalı ve tam-bir-koşul için Etiket 3. oturumda Kuzey olmalıdır.  
+  - 7. kural: Damga ile Etiket aynı gündedir, bu yüzden Baskı Güney’dir.  
+  - Kalan boşluklar: 1. oturum Kuzey, 2. oturum Güney, 3. oturum Güney, 4. oturum Güney.  
+  - Cilt, Etiket’ten sonra olacağı için 4. oturum Güney’e yerleşir.  
+  - 6. kural: Folyo, Gravür’den önce olmalı ve Baskı ile Arşiv aynı salonda olmalı. Baskı Güney’de olduğundan Arşiv de Güney’de olmalı; bu 2. oturum Güney’dir. Folyo da 1. oturum Kuzey’e yerleşir.
+
+Bu tek geçerli çizelgedir.
+
+Pazartesi sabahı: Kuzey Folyo, Güney Baskı  
+Pazartesi öğleden sonra: Kuzey Harita, Güney Arşiv  
+Salı sabahı: Kuzey Etiket, Güney Gravür  
+Salı öğleden sonra: Kuzey Damga, Güney Cilt
+
+CEVAP: Folyo, Baskı, Harita, Arşiv, Etiket, Gravür, Damga, Cilt

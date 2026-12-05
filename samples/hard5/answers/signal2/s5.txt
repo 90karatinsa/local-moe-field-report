@@ -1,0 +1,78 @@
+Kapanış: yerel 21 Haziran 00.00 = UTC 20 Haziran 21.00.  
+Dosya kabul saatleri UTC’dir; hat belirlemesi için yerel saate çevrilir.
+
+## 1) Dosya durumları ve Mavi Hat kontrolü
+
+- **A14**: kabul UTC 18 Haz 20.40 → yerel 18 Haz 23.40. Yazılı hesap **M7**; 18 Haz 12.00’den sonra M7 = N2. N2, yerel 19 Haz 00.00’a kadar Mavi Hat’tadır. Bu saatte Mavi Hat’tadır. **Dahil**. Rota **R2** → kırılgan.
+- **B20**: kabul UTC 18 Haz 21.05 → yerel 19 Haz 00.05. Yazılı hesap **N2**; N2 artık Mavi Hat’ta değil. **Hariç**.
+- **C08**: kabul UTC 19 Haz 21.00 → yerel 20 Haz 00.00. Yazılı hesap **R4**; R4, yerel 20 Haz 00.00’dan itibaren Mavi Hat’tadır. **Dahil**. Rota **R7** → kırılgan.
+- **D11**: kabul UTC 19 Haz 20.59 → yerel 19 Haz 23.59. Yazılı hesap **R4**; henüz Mavi Hat’ta değil. **Hariç**.
+- **E73**: kabul UTC 20 Haz 18.00 → yerel 20 Haz 21.00. Kesim öncesi düzeltme UTC 20 Haz 20.10’da hesabı **S9** yapar; düzeltme ilk kabul anından itibaren geçerlidir. S9 her zaman Mavi Hat’tadır. **Dahil**. Rota **R9** → standart.
+- **F26**: kabul UTC 20 Haz 19.15 → yerel 20 Haz 22.15. S9 Mavi Hat’tadır, ancak UTC 20 Haz 20.58’de iptal edilir. UTC 20 Haz 21.00’deki yeniden açma kesim anında olduğu için girmez. Son etkin durum: **iptal**. **Hariç**.
+
+## 2) Geçerli banka hareketleri
+
+Aynı referans için kesimden önce sisteme giren en son sürüm geçerlidir; hükümsüzse referans tamamen atılır.
+
+### A14 — L4
+- **T11**: Kesimden önceki son geçerli sürüm UTC 20 Haz 18.00 girişli `475,10 EUR`.  
+  İşlem zamanı UTC 18 Haz 21.02 → yerel 19 Haz 00.02. 19 Haz EUR kuru: `36,9825`.  
+  `475,10 × 36,9825 = 17.570,38575` → **+17.570,39 TL**
+- **T12**: `-53,00 EUR`, işlem yerel 18 Haz, EUR kuru `36,7350`.  
+  `53,00 × 36,7350 = 1.946,955` → **-1.946,96 TL**
+- **T13**: `-6,48 EUR`, işlem yerel 20 Haz; 20 Haz EUR ilanı yok, önceki en son EUR ilanı 19 Haz `36,9825`.  
+  `6,48 × 36,9825 = 239,6466` → **-239,65 TL**
+
+A14 net:  
+`17.570,39 - 1.946,96 - 239,65 = 15.383,78 TL`
+
+### C08 — N6
+- **T21**: `475,45 USD`, işlem UTC 19 Haz 21.10 → yerel 20 Haz 00.10. 20 Haz USD kuru: `34,4175`.  
+  `475,45 × 34,4175 = 16.363,800375` → **+16.363,80 TL**
+- **T22**: Son sürüm UTC 20 Haz 20.56’da **hükümsüz**, bu yüzden T22 tamamen atılır.
+- **T23**: `-45,44 USD`, işlem yerel 20 Haz, USD kuru `34,4175`.  
+  `45,44 × 34,4175 = 1.563,9312` → **-1.563,93 TL**
+
+C08 net:  
+`16.363,80 - 1.563,93 = 14.799,87 TL`
+
+### E73 — K2
+- **T31**: `12.621,91 TL` → **+12.621,91 TL**
+- **T32**: `-1.143,65 TL` → **-1.143,65 TL**
+- **T33**: sisteme giriş UTC 20 Haz 21.00, kesim anı; girmez.
+
+E73 net:  
+`12.621,91 - 1.143,65 = 11.478,26 TL`
+
+Hariç bırakılan ilgili hareketler: F26’ya ait **T41**, B20’ye ait **T42**, D11’e ait **T43**.
+
+## 3) Sınıf toplamları ve bloke tutarları
+
+### Kırılgan sınıf: R2 + R7
+`A14 + C08 = 15.383,78 + 14.799,87 = 30.183,65 TL`
+
+İlk 25.000 TL’nin %7’si:  
+`25.000 × 0,07 = 1.750,00 TL`
+
+Aşan tutar:  
+`30.183,65 - 25.000 = 5.183,65 TL`  
+`5.183,65 × 0,11 = 570,2015 TL`
+
+Kırılgan sınıf bloke:  
+`1.750,00 + 570,2015 = 2.320,2015 TL`  
+Kuruş yuvarlama: **2.320,20 TL**
+
+### Standart sınıf: R9
+`E73 = 11.478,26 TL`
+
+`11.478,26 × 0,04 = 459,1304 TL`  
+Kuruş yuvarlama: **459,13 TL**
+
+## 4) Toplam bloke tutar
+
+`2.320,20 + 459,13 = 2.779,33 TL`
+
+TL’yi kuruşa çevirirsek:  
+`2.779,33 TL = 277.933 kuruş`
+
+CEVAP: 277933

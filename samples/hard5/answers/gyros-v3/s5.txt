@@ -1,0 +1,29 @@
+Kesim: yerel 21 Haziran 00.00 = UTC 20 Haziran 21.00. Kesim anındaki veya sonrası kayıtlar dışarıda.
+
+**Dahil dosyalar:** A14, B20, C08, D11, E73  
+**Hariç dosya:** F26 — 20 Haz 20.58 UTC iptal, 20 Haz 21.00 UTC yeniden açma kesim anı olduğu için dahil değil; son kesim öncesi durum iptal.
+
+**Banka hareketleri:**
+- A14: T11 en son kesim öncesi sürüm 475.10 EUR; T12 -53 EUR; T13 -6.48 EUR  
+  TL karşılığı: +17.570.39, -1.946.96, -239.65 → **net 15.383.78 TL**
+- C08: T21 475.45 USD; T22 en son sürüm hükümsüz olduğu için tüm T22 atılır; T23 -45.44 USD  
+  TL karşılığı: +16.363.80, -1.563.93 → **net 14.799.87 TL**
+- D11: T43 583.81 USD  
+  TL karşılığı: +20.093.27 → **net 20.093.27 TL**
+- B20: T42 776.18 USD  
+  TL karşılığı: +26.271.36 → **net 26.271.36 TL**
+- E73: T31 +12.621.91 TL; T32 -1.143.65 TL; T33 kesim anında sisteme girdiği için dışarıda  
+  → **net 11.478.26 TL**
+
+**Sınıf toplamları:**
+- Kırılgan (R2/R7): 15.383.78 + 14.799.87 + 20.093.27 = **50.276.92 TL**
+- Standart (R9): 26.271.36 + 11.478.26 = **37.749.62 TL**
+
+**Bloke:**
+- Kırılgan: 25.000 TL × %7 = 1.750.00; kalan 25.276.92 TL × %11 = 2.780.4612  
+  Toplam: 4.530.4612 TL → en yakın kuruş: **4.530.46 TL**
+- Standart: 37.749.62 × %4 = 1.509.9848 TL → en yakın kuruş: **1.509.98 TL**
+
+Toplam: 4.530.46 + 1.509.98 = **6.040.44 TL** = **604044 kuruş**
+
+CEVAP: 604044
