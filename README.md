@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="Tasks per hour, not tokens per second — 24 GB Field Notes 001" width="100%"></p>
+
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
@@ -26,7 +28,7 @@ I am publishing it because field reports are one of the few things a small open-
 | **Gyro-S v3** | Qwen3.8-Flash-Next (base model, not Signal-2), Gyro-S | TQ1_0 | 27.6 GiB | retrieval vector ON |
 | **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22.5 GB | llama.cpp, MTP on |
 
-All four ran on the same Windows laptop, on a single RTX 3090 (24 GB). The laptop's internal RTX 4060 was present but left out of the comparison. Context window: 131,072 tokens for the Signal-2 builds, 131K for Qwen4.
+All four ran on the same Windows laptop, on a single RTX 3090 (24 GB). The laptop's internal RTX 4060 was present but left out of the comparison. Context window: 131,072 tokens for all four.
 
 The Gyro-S v3 row is the plain [Qwen3.8-Flash-Next Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) build, not a Signal-2 build; an earlier version of this table said "Signal-2, Gyro-S v3" and the model's author corrected it. Thanks for the catch.
 
@@ -75,18 +77,18 @@ Four different tests, because "is this model good" is four different questions:
 
 ### Agentic coding, 7 common tasks (score · wall clock · tool steps)
 
-| Task | Signal-2 large | Signal-2 small | Gyro-S v3 |
-|---|---|---|---:|
-| p2_devre | 1.0 · 288 s · 17 | 1.0 · 67 s · 4 | 1.0 · 216 s · 12 |
-| d3_egpu | 1.0 · 1292 s · 37 | 1.0 · 287 s · 13 | 1.0 · 1800 s timeout · 56 |
-| k2_ozellik | 1.0 · 748 s · 40 | 0.91 · 251 s · 12 | 0.91 · 268 s · 19 |
-| p1_pcb | 1.0 · 1344 s · 28 | 1.0 · 213 s · 10 | 1.0 · 253 s · 18 |
-| d2_duzelt | 1.0 · 1800 s timeout · 66 | 1.0 · 144 s · 6 | — |
-| d1_parca | 1.0 · 1800 s timeout · 73 | 1.0 · 1729 s · 83 | — |
-| k4_algo | 1.0 · 1426 s · 48 | 1.0 · 1010 s · 53 | — |
-| **Total** | **7.00 · 145 min · 2 timeouts** | **6.91 · 62 min · 0 timeouts** | (4 tasks) 3.91 · 42 min |
+| Task | Signal-2 large | Signal-2 small | Gyro-S v3 | Qwen4-35B-A3B |
+|---|---|---|---|---|
+| p2_devre | 1.0 · 288 s · 17 | 1.0 · 67 s · 4 | 1.0 · 216 s · 12 | 1.0 · 58 s · 3 |
+| d3_egpu | 1.0 · 1292 s · 37 | 1.0 · 287 s · 13 | 1.0 · 1800 s timeout · 56 | 1.0 · 1161 s · 69 |
+| k2_ozellik | 1.0 · 748 s · 40 | 0.91 · 251 s · 12 | 0.91 · 268 s · 19 | 1.0 · 225 s · 19 |
+| p1_pcb | 1.0 · 1344 s · 28 | 1.0 · 213 s · 10 | 1.0 · 253 s · 18 | 1.0 · 181 s · 9 |
+| d2_duzelt | 1.0 · 1800 s timeout · 66 | 1.0 · 144 s · 6 | — | 1.0 · 369 s · 22 |
+| d1_parca | 1.0 · 1800 s timeout · 73 | 1.0 · 1729 s · 83 | — | — (night ran out) |
+| k4_algo | 1.0 · 1426 s · 48 | 1.0 · 1010 s · 53 | — | **0.0** · 1212 s · 6 |
+| **Total** | **7.00 · 145 min · 2 timeouts** | **6.91 · 62 min · 0 timeouts** | (4 tasks) 3.91 · 42 min | (6 tasks) 5.00 · 53 min |
 
-Qwen4 ran 6 of these: **5.00 · 53 min**, and gave up on k4_algo (0.0).
+On k4_algo Qwen4 stopped after 6 steps without starting the work (0.0); it did not get to d1_parca before the night ran out.
 
 ### The real research task
 
@@ -156,6 +158,26 @@ Four notes — two for model builders, two for engine builders — that came out
 - Two tasks (the pager-removal task and the warehouse-billing debug task) because the night ran out.
 - Power draw, thermals, or long-run stability.
 - Any model that is not in the table above.
+
+---
+
+## Support the people in this report
+
+Everything above ran on work that other people gave away. If this report saved you a weekend, send some of that value back to them, not to us.
+
+| Who | What we used | How to support them |
+|---|---|---|
+| **AgentionAI** | The Signal-2 tune and the Gyro quants of Qwen3.8-Flash-Next: three of the four builds here | [GitHub Sponsors](https://github.com/sponsors/agentionai) · paid custom tunes and quants ([Work with AgentionAI](https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF#work-with-agentionai)) · [Marshall](https://marshall.agention.ai), their open coding agent |
+| **Strata** (Niko1221) | The engine that runs a 35 GiB MoE on a 24 GB card by keeping experts in RAM | [GitHub Sponsors](https://github.com/sponsors/Niko1221) · [Buy Me a Coffee](https://buymeacoffee.com/strataengine) · [issues](https://github.com/Niko1221/Strata/issues) with logs |
+| **llama.cpp** (ggml-org) | The engine for the Qwen4 run, and the GGUF format every build here ships in | [GitHub Sponsors](https://github.com/sponsors/ggml-org) |
+| **Unsloth** | The Qwen4-35B-A3B UD-IQ4_XS quant | Use their quants and credit them: [unsloth on Hugging Face](https://huggingface.co/unsloth) |
+| **Qwen team** | The base models under all four builds | Cite them when you publish results |
+
+**If you publish open weights and need evidence for a sponsor or a grant:** every number here is CC BY 4.0. Quote it, link it, keep the n=1 caveat. The small-variant result (6.91 of 7.00 at 2.3× the speed) is yours to use.
+
+**If you want your build run through the same tasks:** open an issue. We run what fits on one 24 GB card plus 64 GB of RAM, when the machine is free, and publish the result whether it is good or bad.
+
+**If you are a company running these models in production:** a monthly sponsorship to the engine and the quantizer at the bottom of your stack costs less than one hour of the GPU time they save you.
 
 ---
 

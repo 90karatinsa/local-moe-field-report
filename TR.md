@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="Saatte çözülen görev, saniyedeki jeton değil — 24 GB Saha Notları 001" width="100%"></p>
+
 # Saatte çözülen görev, saniyedeki jeton değil
 ### Tek GPU'da dört açık ağırlıklı MoE yapısını günlük kodlama ajanı olarak kullanma notları
 
@@ -26,7 +28,7 @@ Yayınlıyorum çünkü saha raporları, küçük bir açık model çabasının 
 | **Gyro-S v3** | Qwen3.8-Flash-Next (taban model, Signal-2 değil), Gyro-S | TQ1_0 | 27,6 GiB | ret vektörü açık |
 | **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22,5 GB | llama.cpp, MTP açık |
 
-Dördü de aynı Windows dizüstünde, tek RTX 3090 (24 GB) üzerinde yüklendi. Makinedeki dahili RTX 4060 karşılaştırmaya dahil edilmedi. Bağlam: Signal-2 yapılarında 131.072 jeton, Qwen4'te 131K.
+Dördü de aynı Windows dizüstünde, tek RTX 3090 (24 GB) üzerinde yüklendi. Makinedeki dahili RTX 4060 karşılaştırmaya dahil edilmedi. Bağlam: dördünde de 131.072 jeton.
 
 Gyro-S v3 satırı, [Qwen3.8-Flash-Next Gyro-S](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) yapısıdır; Signal-2 değil. Tablonun önceki hali "Signal-2, Gyro-S v3" diyordu, modelin yazarı düzeltti. Kendisine teşekkürler.
 
@@ -75,18 +77,18 @@ Dört ayrı test, çünkü "bu model iyi mi" dört ayrı sorudur:
 
 ### Ajanlı kodlama, 7 ortak görev (puan · süre · araç adımı)
 
-| Görev | Signal-2 büyük | Signal-2 küçük | Gyro-S v3 |
-|---|---|---|---:|
-| p2_devre | 1,0 · 288 sn · 17 | 1,0 · 67 sn · 4 | 1,0 · 216 sn · 12 |
-| d3_egpu | 1,0 · 1292 sn · 37 | 1,0 · 287 sn · 13 | 1,0 · 1800 sn süre aşımı · 56 |
-| k2_ozellik | 1,0 · 748 sn · 40 | 0,91 · 251 sn · 12 | 0,91 · 268 sn · 19 |
-| p1_pcb | 1,0 · 1344 sn · 28 | 1,0 · 213 sn · 10 | 1,0 · 253 sn · 18 |
-| d2_duzelt | 1,0 · 1800 sn süre aşımı · 66 | 1,0 · 144 sn · 6 | — |
-| d1_parca | 1,0 · 1800 sn süre aşımı · 73 | 1,0 · 1729 sn · 83 | — |
-| k4_algo | 1,0 · 1426 sn · 48 | 1,0 · 1010 sn · 53 | — |
-| **Toplam** | **7,00 · 145 dk · 2 süre aşımı** | **6,91 · 62 dk · süre aşımı yok** | (4 görev) 3,91 · 42 dk |
+| Görev | Signal-2 büyük | Signal-2 küçük | Gyro-S v3 | Qwen4-35B-A3B |
+|---|---|---|---|---|
+| p2_devre | 1,0 · 288 sn · 17 | 1,0 · 67 sn · 4 | 1,0 · 216 sn · 12 | 1,0 · 58 sn · 3 |
+| d3_egpu | 1,0 · 1292 sn · 37 | 1,0 · 287 sn · 13 | 1,0 · 1800 sn süre aşımı · 56 | 1,0 · 1161 sn · 69 |
+| k2_ozellik | 1,0 · 748 sn · 40 | 0,91 · 251 sn · 12 | 0,91 · 268 sn · 19 | 1,0 · 225 sn · 19 |
+| p1_pcb | 1,0 · 1344 sn · 28 | 1,0 · 213 sn · 10 | 1,0 · 253 sn · 18 | 1,0 · 181 sn · 9 |
+| d2_duzelt | 1,0 · 1800 sn süre aşımı · 66 | 1,0 · 144 sn · 6 | — | 1,0 · 369 sn · 22 |
+| d1_parca | 1,0 · 1800 sn süre aşımı · 73 | 1,0 · 1729 sn · 83 | — | — (gece yetmedi) |
+| k4_algo | 1,0 · 1426 sn · 48 | 1,0 · 1010 sn · 53 | — | **0,0** · 1212 sn · 6 |
+| **Toplam** | **7,00 · 145 dk · 2 süre aşımı** | **6,91 · 62 dk · süre aşımı yok** | (4 görev) 3,91 · 42 dk | (6 görev) 5,00 · 53 dk |
 
-Qwen4 bunların 6'sını koştu: **5,00 · 53 dk**; k4_algo'da pes etti (0,0).
+Qwen4 k4_algo'da işe başlamadan 6 adımda bıraktı (0,0); d1_parca'ya gece yetmedi.
 
 ### Gerçek araştırma görevi
 
@@ -156,6 +158,26 @@ Bu koşudan çıkan dört not — ikisi model, ikisi motor geliştirenler için.
 - Gece bittiği için iki görev (çağrı cihazı kanalını kaldırma ve depo tahsilat hatası).
 - Güç tüketimi, ısı, uzun koşu kararlılığı.
 - Tablodaki modeller dışında hiçbir model.
+
+---
+
+## Bu rapordaki insanları destekleyin
+
+Yukarıdaki her şey, başkalarının karşılıksız verdiği emek üzerinde çalıştı. Bu rapor size bir hafta sonu kazandırdıysa, o değerin bir kısmını bize değil onlara gönderin.
+
+| Kim | Ne kullandık | Nasıl desteklenir |
+|---|---|---|
+| **AgentionAI** | Signal-2 ince ayarı ve Qwen3.8-Flash-Next'in Gyro kuantları: buradaki dört yapının üçü | [GitHub Sponsors](https://github.com/sponsors/agentionai) · ücretli özel ince ayar ve kuant ([Work with AgentionAI](https://huggingface.co/agentionai/Signal-2-Flash-Next-Gyro-GGUF#work-with-agentionai)) · açık kodlama ajanları [Marshall](https://marshall.agention.ai) |
+| **Strata** (Niko1221) | Uzmanları RAM'de tutarak 35 GiB'lık MoE'yi 24 GB karta sığdıran motor | [GitHub Sponsors](https://github.com/sponsors/Niko1221) · [Buy Me a Coffee](https://buymeacoffee.com/strataengine) · günlüklü [issue](https://github.com/Niko1221/Strata/issues) |
+| **llama.cpp** (ggml-org) | Qwen4 koşusunun motoru ve buradaki her yapının GGUF biçimi | [GitHub Sponsors](https://github.com/sponsors/ggml-org) |
+| **Unsloth** | Qwen4-35B-A3B UD-IQ4_XS kuantı | Kuantlarını kullanın, adlarını anın: [Hugging Face'te unsloth](https://huggingface.co/unsloth) |
+| **Qwen ekibi** | Dört yapının da taban modeli | Sonuç yayınlarken atıf yapın |
+
+**Açık ağırlık yayınlıyorsanız ve bir sponsora ya da hibeye kanıt gerekiyorsa:** buradaki her sayı CC BY 4.0. Alıntılayın, bağlantı verin, n=1 uyarısını koruyun. Küçük varyant sonucu (7,00 üzerinden 6,91, 2,3 kat hızlı) sizin kullanmanız için burada.
+
+**Kendi yapınızın aynı görevlerden geçmesini istiyorsanız:** issue açın. Tek 24 GB kart ve 64 GB RAM'e sığanı, makine boş olduğunda koşturur, sonuç iyi de olsa kötü de olsa yayınlarız.
+
+**Bu modelleri üretimde kullanan bir şirketseniz:** yığınınızın en altındaki motora ve kuantlayıcıya aylık sponsorluk, size kazandırdıkları GPU saatinin bir saatinden ucuzdur.
 
 ---
 

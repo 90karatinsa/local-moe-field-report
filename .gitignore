@@ -4,3 +4,4 @@ hf/
 hf-upload/
 .hf/
 .tmp/
+.build_*.py
