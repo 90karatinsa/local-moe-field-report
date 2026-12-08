@@ -3,6 +3,8 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
+> **Note 003 (8 Dec 2026):** [The code passed. The intent didn't.](notes/003-gyro-l-agent-log.md) Gyro-L as an unattended coding agent on one RTX 3090: 16 real tasks, each reviewed; 8 accepted on the first review, 24 of 32 findings were design intent.
+>
 > **Note 002 (8 Dec 2026):** [50 GiB of weights, one 24 GB card](notes/002-gyro-l-3090-windows.md). Gyro-L on one RTX 3090 under Windows, 15 → 83 tok/s, one change at a time.
 
 **Date:** 2026-12-04 · **Hardware:** one RTX 3090 (24 GB), Windows · **Engines:** Strata 0.1.70, llama.cpp b12974
