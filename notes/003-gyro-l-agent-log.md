@@ -5,9 +5,11 @@
 
 *8 December 2026 · one codebase, one reviewer · A direction, not a measurement.*
 
+*Correction, 8 December 2026: the first version counted 32 findings. Two report findings were added for tasks 15 and 16 (the worker described images that never reached the model as images), so the total is now 34. The design-intent count (24) did not change. Details under "Describing images it cannot see".*
+
 **Result:**
 - 8 of 16 tasks were accepted on the first review, 5 of them with no findings at all.
-- 24 of the 32 review findings were design-intent misses that passing tests did not catch.
+- 24 of the 34 review findings were design-intent misses that passing tests did not catch.
 - 652 minutes of agent work, 1,343 model calls, 3,893 lines added, one RTX 3090.
 
 [Note 002](002-gyro-l-3090-windows.md) measured speed. This note measures work.
@@ -94,12 +96,12 @@ Notes on the table:
 | 12 | New feature | 31 | 72 | 144K / 162K | 24 | 21 | 1 | 397 | Fix round needed (1 design intent, 1 balance, 1 code, 1 instructions) |
 | 13 | Fix round | 15 | 48 | 79K / 90K | 14 | 9 | 0 | 146 | Partly accepted (1 code) |
 | 14 | Fix round | 13 | 57 | 107K / 118K | 11 | 16 | 0 | 123 | Accepted |
-| 15 | Visuals | 39 | 100 | 127K / 184K | 18 | 20 | 2 | 86 | Accepted (1 instructions note) |
-| 16 | New feature | 37 | 109 | 103K / 200K | 23 | 29 | 1 | 343 | Fix round needed (1 code, 1 design intent) |
+| 15 | Visuals | 39 | 100 | 127K / 184K | 18 | 20 | 2 | 86 | Accepted (1 instructions note, 1 report) |
+| 16 | New feature | 37 | 109 | 103K / 200K | 23 | 29 | 1 | 343 | Fix round needed (1 code, 1 design intent, 1 report) |
 
 ## What the reviewer found
 
-32 findings across 16 reviews, notes included:
+34 findings across 16 reviews, notes included:
 
 | Kind | Count | What it means |
 |---|---:|---|
@@ -107,13 +109,20 @@ Notes on the table:
 | Code | 3 | It does not work, or the test checks the wrong case. |
 | Balance | 2 | Works as written, but hands the player too much. |
 | Instructions | 2 | Protocol slips, for example the progress file written at the end instead of during the task. |
-| Report | 1 | A deviation from the task that the report did not mention. |
+| Report | 3 | A deviation the report did not mention (1), or an observation the worker could not have made (2, see below). |
 
 Examples, without game details:
 - An NPC type meant to move with its group and attack now and then stood still and attacked from one spot. Its tests passed.
 - A support NPC meant to lead its group to the players picked the building nearest to itself, which led the group away from them.
 - A mild status effect made the player immune to a dangerous one for a long stretch of game time.
 - A variant's main behaviour worked on free-roaming NPCs but not on scheduled spawns, because the test only covered the free-roaming case.
+
+**Describing images it cannot see.**
+- Two tasks with a visual part (15, 16) asked the worker to render its sprites and describe what the picture shows.
+- The model family ships a vision encoder, but our serving setup had image input off: the server ran without the projector, and the router marked the model text-only. So when the worker opened a PNG, it reached the model as text: about 120K tokens of noise for one image. This was our setup's fault, not the model's.
+- The worker wrote confident descriptions anyway, such as "the new shape reads at a glance in the crowd" (translated from Turkish).
+- The reviewer, who did look, found the visuals right. But the claim was not an observation, so we count it as a report finding.
+- The task text caused part of this. Visual tasks now say "run the drawing script and give the file path", and image reads are blocked in the worker's settings.
 
 **Our reading:**
 - **The mechanics held up.**
@@ -141,6 +150,7 @@ Examples, without game details:
 | Opened a subagent. It and the 159K main chat took turns, so every step re-read the whole prompt. | Task 5: 130 s per step, no edits for 30 min | Subagents banned; conversation cache raised from 2 to 4 GB | Mean model call 9–36 s per task afterwards |
 | After a compaction, re-discovered its own work | Task 8: 29 min without edits | A progress file after every sub-step, plus a project instruction file that survives compaction | Time from compaction to the next edit: median ~12 min over the 8 compactions before, ~5 min over the 7 after. Indicative only. |
 | Desktop-app tool definitions filled every prompt | Every prompt until 13:34 | A deny list in the project settings: 94 → 36 app tools | Tool definitions per prompt 51.7K → 19.8K tokens (app tools 35.4K → 10.8K, built-in 16.3K → 9K) |
+| Opened its own PNG renders while image input was off | Task 15 (and task 17, after this note's window) | Image reads denied in the project settings; visual tasks reworded | In task 17, one image took the context from 92K to 220K tokens, compaction failed, and the worker sat idle for 10 minutes. The Stop hook does not fire on API errors. |
 | Host disk full | 02:25 | Not the model | — |
 
 ## What this does NOT show
