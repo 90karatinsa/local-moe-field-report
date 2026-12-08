@@ -3,6 +3,8 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
+> **Note 002 (8 Dec 2026):** [50 GiB of weights, one 24 GB card](notes/002-gyro-l-3090-windows.md). Gyro-L on one RTX 3090 under Windows, 15 → 83 tok/s, one change at a time.
+
 **Date:** 2026-12-04 · **Hardware:** one RTX 3090 (24 GB), Windows · **Engines:** Strata 0.1.70, llama.cpp b12974
 **Author:** Bora, a solo homelab user. No funding, no affiliation with the model authors.
 **Disclosure:** I did not train or quantize these models. Signal-2 is published by [agentionai](https://huggingface.co/agentionai); Qwen4-35B-A3B is unsloth's quant. I installed them on my own machine, ran them, and wrote down what happened — one user's report, not an official evaluation.
