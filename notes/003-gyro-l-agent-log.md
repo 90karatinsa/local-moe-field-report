@@ -7,6 +7,8 @@
 
 *Correction, 8 December 2026: the first version counted 32 findings. Two report findings were added for tasks 15 and 16 (the worker described images that never reached the model as images), so the total is now 34. The design-intent count (24) did not change. Details under "Describing images it cannot see".*
 
+*Correction, 10 December 2026: the first-pass reviews behind this note were softer than blind reviews. On four tasks, a blind re-review of the same outputs found 28 issues where the first pass found 7, and two tasks accepted here came back as a fix round and a partial. Read "8 of 16 accepted" as an upper bound. Details in [Note 004](004-tinfield-compact-3090.md).*
+
 **Result:**
 - 8 of 16 tasks were accepted on the first review, 5 of them with no findings at all.
 - 24 of the 34 review findings were design-intent misses that passing tests did not catch.
