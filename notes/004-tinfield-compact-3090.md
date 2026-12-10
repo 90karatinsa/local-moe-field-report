@@ -5,8 +5,10 @@
 
 *10 December 2026 · small n, one codebase · A direction, not a measurement.*
 
+*Correction, 10 December 2026: the first version said the release has no MTP head. The Compact GGUF has none, but the BF16 release does, and its 31 MTP tensors match Flash-Next's byte for byte in our samples. Changed: the speed section, "What would help the model makers", item 10 and the caveats.*
+
 **Result:**
-- Decode median 107 tok/s over 957 requests during the agent runs, at up to 187K tokens of context, with a borrowed MTP head. Without it: about 85.
+- Decode median 107 tok/s over 957 requests during the agent runs, at up to 187K tokens of context, with an MTP head. Without it: about 85.
 - In 12 blind reviews against Gyro-L and Sonnet, the Tinfield version ranked above Gyro-L in 9 and above Sonnet in 2. The order moved between rounds, including for the same task.
 - Runs that ended early had five different causes. Two were ours (a dropped tunnel that our gateway mishandled, and our gateway's health probe), one was a model habit, one is rare and model-side, and one we could not explain.
 
@@ -42,7 +44,7 @@ The work is the same kind as in Note 003: tasks on an unreleased browser game, a
 
 ### Decode, MTP on and off (tail skip off, KV int8, 65K context)
 
-| Test | No MTP | MTP, borrowed head |
+| Test | No MTP | MTP, Flash-Next head |
 |---|---:|---:|
 | Short (700 tokens) | 80.5 | 111.5 |
 | Long, 3 × 2,500 tokens | 84.6 | 120.3 |
@@ -51,7 +53,7 @@ The work is the same kind as in Note 003: tasks on an unreleased browser game, a
 | Draft acceptance, ten prompts | 63.6 % (n-gram only) | 74.7 % |
 | Prefill, short prompt | 196.8 | 178.4 |
 
-- **The head is not Tinfield's.** It is the Flash-Next MTP head that Gyro-L uses. It loaded without a shape error and gave +37 % decode on the ten prompts (+40–44 % on the long runs). A head trained on Tinfield would probably accept more drafts. We did not test one.
+- **The head is Flash-Next's, and so is Tinfield's own.** The Compact GGUF has no MTP tensors, so we used the Flash-Next head that Gyro-L uses. The full BF16 release of Tinfield-1 does carry 31 `mtp.*` tensors. We compared them with Flash-Next's (small tensors whole, large ones in three 1 MB slices) and all 31 matched byte for byte, so the head was not retrained with the model. It loaded without a shape error and gave +37 % decode on the ten prompts (+40–44 % on the long runs). A head trained on Tinfield's own hidden states would probably accept more drafts. We did not test one.
 - Same-day reference: Gyro-L with MTP and tail skip 7 decoded 84.6 on the same kind of test, so Compact without MTP is about level with Gyro-L, and Compact with MTP is clearly above it.
 - Blind read of ten Turkish answers (Sonnet as reader, labels shuffled): MTP on gave 22 language errors against 21 with MTP off. Gyro-L gave 21. MTP did not visibly change quality.
 
@@ -163,7 +165,7 @@ We looked at the early endings first, because "it did not finish" was what hid t
 
 ## What would help the model makers
 
-- **Ship an MTP head with the model.** Borrowing the Flash-Next head worked (acceptance about 75 %, +37 % decode), but a matching head is the cheapest speed gain we know of for this family.
+- **Keep the MTP head in the GGUF builds, and retrain it with the model.** The BF16 release carries a head, but in our samples it is byte-identical to Flash-Next's, and the Compact GGUF drops it. Flash-Next's head still worked (acceptance about 75 %, +37 % decode). A head trained on the fine-tuned model is the cheapest speed gain we know of for this family.
 - **Ship an expert-usage profile.** The engine would not start the draft-less native pack without one. We used another model's, and the cache hit rate was a median 85.8 % with a long tail down to 61 %. How much a Tinfield profile adds, we have not measured.
 - **Say when the PLE table is unchanged from the base model.** In three sampled 2 MB ranges, the PLE table of the Q8_0 release was byte-identical to Flash-Next's Q8_0 table. If that holds for the whole table, the card could say so, and people who already hold the base table would not need to download 54 GB again. Three samples only.
 - **Endings without `</think>`.** Once in 373 requests, after a short system reminder. Easy to miss if the harness retries.
@@ -196,7 +198,7 @@ Each item below cost us hours or a rerun. Where we timed it, we say how long; wh
 
 **9. The PLE table may be the base model's.** In three sampled 2 MB ranges, the Q8_0 release's PLE table matched Flash-Next's byte for byte. Three samples are not proof, but they were enough for us to plan disk space around it. *Shortcut: before downloading a sibling model, hash a few regions of its big tables against the one you have.*
 
-**10. There is no MTP head in the release.** We borrowed Flash-Next's and extended the draft vocabulary with Turkish-letter tokens, as in Note 002. About 85 tok/s without it, 107 median with it under agent load. *Shortcut: try the sibling model's head before concluding speculative decoding does not pay.*
+**10. The Compact GGUF has no MTP head.** The BF16 release has one, identical to Flash-Next's in our samples, so using Flash-Next's head loses nothing. We extended the draft vocabulary with Turkish-letter tokens, as in Note 002. About 85 tok/s without it, 107 median with it under agent load. *Shortcut: before concluding a GGUF has no draft head, look for `mtp.*` in the BF16 index, and check whether it was retrained before expecting more from it.*
 
 **11. The model card reports BF16 only.** The authors say the quantized builds were not evaluated; Compact carries a KL of 0.287 against Q8_0. Nothing on the card tells you how the quant behaves as an agent. *Shortcut: treat card benchmarks as an upper bound and plan your own agent test.*
 
@@ -265,7 +267,7 @@ What we measured (llama.cpp, IQ4_XS, one 3090): 32.2 tok/s at 16.8K context, 24.
 - **A correction that applies to Note 003.** The first-pass reviews behind Note 003 were softer than blind reviews. On four tasks, the first pass found 7 issues in Gyro-L's work and the blind re-review of the same outputs found 28. Two tasks that were accepted in the first pass came back as a fix round and a partial. Read Note 003's "8 of 16 accepted" as an upper bound.
 - **Small n, repeated reviews.** The same Tinfield artifact appears in more than one review (rounds 1–2 and 3–4). Sonnet and Gyro-L runs also differ in setup: Sonnet started every task with a clean context, Gyro-L worked in one long chat, and some Tinfield runs were chained inside one session.
 - **The reviewer is also a model.** Opus subagents, blind to which model wrote which version, one codebase, tasks written in Turkish.
-- **We describe our setup, not the release.** The weights are 2.88-bit, the head and the expert profile are borrowed, and tail skip was 7 in the agent runs. All agent runs used a small control vector of our own on top of the release weights; we have not separated its effect. We did not measure the quality cost of tail skip on Tinfield.
+- **We describe our setup, not the release.** The weights are 2.88-bit, the MTP head is Flash-Next's (the same as the one in the BF16 release), the expert profile is borrowed, and tail skip was 7 in the agent runs. All agent runs used a small control vector of our own on top of the release weights; we have not separated its effect. We did not measure the quality cost of tail skip on Tinfield.
 - **Speed log is mixed** (agent requests, tests, instrumented runs). Per-task speed is not separated.
 - **Long-context accuracy was not measured.**
 - **Hard problems and the comprehension check are tiny.** Five problems; a 34-item check that both models nearly max out.
