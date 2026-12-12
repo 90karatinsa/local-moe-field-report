@@ -3,6 +3,8 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
+> **Note 005 (12 Dec 2026):** [Six local coding setups, and the bug Tinfield could see when asked](notes/005-six-coding-setups-one-battery.md). Six models on one coding battery: none beat Tinfield-1 Compact on both tasks, Tinfield's own artifacts scored 33, 36 and 39 on Task 03, and system-prompt rules did not visibly move it.
+>
 > **Note 004 (10 Dec 2026):** [107 tokens a second, and it still stopped halfway](notes/004-tinfield-compact-3090.md). Tinfield-1 Compact as a local coding agent on one RTX 3090: 107 tok/s median, 12 blind reviews, five reasons runs ended early.
 >
 > **Note 003 (8 Dec 2026):** [The code passed. The intent didn't.](notes/003-gyro-l-agent-log.md) Gyro-L as an unattended coding agent on one RTX 3090: 16 real tasks, each reviewed; 8 accepted on the first review, 24 of 34 findings were design intent.
