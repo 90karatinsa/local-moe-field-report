@@ -5,9 +5,11 @@
 
 *12 December 2026 · Measurements and experiments from 10–12 December · Small n, one codebase*
 
+*Correction, 13 December 2026: Tinfield's 23/25 on Task 10 came from a run with a stop hook that sends the agent back to work when its report or checklist is incomplete. Its run without the hook scored 20/25 (follow-on 7/10). The table and the first result line now show both. No other number changed.*
+
 **Result**
 
-- Three challengers completed both coding tasks. None scored above Tinfield Compact on both: Qwen4 matched its best Task 03 artifact at 39/42 and scored 19/25 on Task 10 against Tinfield's 23/25. The Sonnet reference scored 42/42 and 25/25.
+- Three challengers completed both coding tasks. None scored above Tinfield Compact on both: Qwen4 matched its best Task 03 artifact at 39/42 and scored 19/25 on Task 10 against Tinfield's 20/25 without a stop hook (23/25 with one). The Sonnet reference scored 42/42 and 25/25.
 - Several smaller models cleared the speed gate. In the fixed 48K completion test, GigaChat4's median was 160.35 tok/s on one RTX 3090. Its Task 03 failed to start cleanly, and the interrupted Task 10 artifact scored 12/25 against a starting score of 17/25.
 - Three archived Tinfield artifacts scored 33, 36 and 39 on Task 03. A fresh review improved one artifact's follow-on score from 8/16 to 9/16. Given the relevant code and a focused question, Tinfield identified the persistence bug in all 16 attempts under each of two inference profiles.
 
@@ -21,7 +23,7 @@ The Windows machine has an RTX 3090 24 GB over OCuLink, an RTX 4060 Laptop GPU a
 |---|---:|---:|---:|---:|
 | Starting code | 6 | 1 | 17 | 7 |
 | Sonnet (cloud reference) | 42 | 16 | 25 | 10 |
-| Tinfield-1 Compact, selected artifacts | 33 / 36 / 39 | 11 / 12 / 16 | 23 | 9 |
+| Tinfield-1 Compact, selected artifacts | 33 / 36 / 39 | 11 / 12 / 16 | 20 (no hook) / 23 (stop hook) | 7 / 9 |
 | Qwen4-35B-A3B, UD-Q4_K_XL | 39 | 14 | 19 | 7 |
 | ProgramGen-27B, Q4_K_M | 35 | 13 | 18 | 7 |
 | Qwen4 OMP v3, Q4_K_M + LoRA + MTP | 32 | 10 | 21 | 7 |
