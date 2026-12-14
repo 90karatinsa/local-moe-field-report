@@ -135,7 +135,7 @@ Examples, without game details:
 
 ## Speed under real agent load
 
-- **Per-request log** (tasks 1–3 and 16; 304 requests inside those tasks):
+- **Per-request log** (tasks 1–3 and 16; 304 requests with decode timing, out of the 361 model calls in the table):
   - Median decode per task 63.5–72.0 tok/s at 100–200K context.
   - MTP draft acceptance 73–79 %.
 - **Server counters, 11:13–17:47** (845 requests; this includes requests between tasks and task 17):

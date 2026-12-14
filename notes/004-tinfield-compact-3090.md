@@ -198,7 +198,7 @@ Each item below cost us hours or a rerun. Where we timed it, we say how long; wh
 
 **9. The PLE table may be the base model's.** In three sampled 2 MB ranges, the Q8_0 release's PLE table matched Flash-Next's byte for byte. Three samples are not proof, but they were enough for us to plan disk space around it. *Shortcut: before downloading a sibling model, hash a few regions of its big tables against the one you have.*
 
-**10. The Compact GGUF has no MTP head.** The BF16 release has one, identical to Flash-Next's in our samples, so using Flash-Next's head loses nothing. We extended the draft vocabulary with Turkish-letter tokens, as in Note 002. About 85 tok/s without it, 107 median with it under agent load. *Shortcut: before concluding a GGUF has no draft head, look for `mtp.*` in the BF16 index, and check whether it was retrained before expecting more from it.*
+**10. The Compact GGUF has no MTP head.** The BF16 release has one, identical to Flash-Next's in our samples, so using Flash-Next's head loses nothing. We extended the draft vocabulary with Turkish-letter tokens, as in Note 002. With tail skip off, 3 × 2,500 generated tokens: 84.6 tok/s without the head and 120.3 with it. Under agent load, with tail skip 7, the median was 107. *Shortcut: before concluding a GGUF has no draft head, look for `mtp.*` in the BF16 index, and check whether it was retrained before expecting more from it.*
 
 **11. The model card reports BF16 only.** The authors say the quantized builds were not evaluated; Compact carries a KL of 0.287 against Q8_0. Nothing on the card tells you how the quant behaves as an agent. *Shortcut: treat card benchmarks as an upper bound and plan your own agent test.*
 

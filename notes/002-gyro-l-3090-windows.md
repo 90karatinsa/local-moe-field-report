@@ -5,6 +5,8 @@
 
 *8 December 2026 · n=1 · A direction, not a measurement.*
 
+> **Update (14 Dec 2026):** [Note 006](006-gyro-l-three-settings.md) replaces our nine-worker CPU pool with three Xolotl settings: 65 → 81 tok/s on warm follow-ups at 48K context, with the plain Gyro-L file.
+
 The [Gyro-L card](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF) lists Gyro-L for 64 GB unified-memory machines and an RTX 5090. It lists nothing for a 24 GB card. On Windows, the user in [discussion #12](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF/discussions/12) got 20–30 tok/s and our first run gave 15. This note is the path from 15 to 83. It was also posted to the model's [discussion #17](https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF/discussions/17).
 
 ## Setup
@@ -49,7 +51,7 @@ Since 7 December it has worked as an unattended coding agent (Claude Code deskto
 ## What we did NOT test
 
 - Quality of the tail-skip profile on our task sets. The numbers above are speed and KL only.
-- Decode speed at 224K context. Only the long-prompt read was measured there.
+- Decode speed at 224K context. Only the long-prompt read was measured there. *Later measured in [Note 006](006-gyro-l-three-settings.md#long-prompts-when---kv-resident-costs-time): 73–93 tok/s after a 255K prompt, on our patched build.*
 - Any other card, OS or engine version.
 
 ## Support the people in this report

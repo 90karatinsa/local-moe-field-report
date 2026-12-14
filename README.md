@@ -3,6 +3,8 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
+> **Note 006 (14 Dec 2026):** [Gyro-L on one RTX 3090: 65 → 81 tok/s from three settings](notes/006-gyro-l-three-settings.md). We had capped Xolotl's CPU expert pool at nine workers. Three existing settings, no code changes, took warm follow-ups in a 48K-token conversation from 65 to 81 tok/s. With a 255K prompt, one of them made the total time longer.
+>
 > **Note 005 (12 Dec 2026):** [Six local coding setups, and the bug Tinfield could see when asked](notes/005-six-coding-setups-one-battery.md). Six models on one coding battery: none beat Tinfield-1 Compact on both tasks, Tinfield's own artifacts scored 33, 36 and 39 on Task 03, and system-prompt rules did not visibly move it.
 >
 > **Note 004 (10 Dec 2026):** [107 tokens a second, and it still stopped halfway](notes/004-tinfield-compact-3090.md). Tinfield-1 Compact as a local coding agent on one RTX 3090: 107 tok/s median, 12 blind reviews, five reasons runs ended early.
@@ -32,8 +34,8 @@ I am publishing it because field reports are one of the few things a small open-
 | Alias | Base / build | Quant | On disk | Notes |
 |---|---|---|---|---|
 | **Signal-2 large** | Signal-2 (Qwen3.8-Flash-Next fine-tune), Gyro-M | TQ2_0 | 35 GiB | experts 29.9 GiB, 44.8% of VRAM |
-| **Signal-2 small** | Signal-2, Gyro-S | TQ1_0 | 28.6 GiB | experts 24.0 GiB, retrieval vector ON |
-| **Gyro-S v3** | Qwen3.8-Flash-Next (base model, not Signal-2), Gyro-S | TQ1_0 | 27.6 GiB | retrieval vector ON |
+| **Signal-2 small** | Signal-2, Gyro-S | TQ1_0 | 28.6 GiB | experts 24.0 GiB, refusal-removal vector ON |
+| **Gyro-S v3** | Qwen3.8-Flash-Next (base model, not Signal-2), Gyro-S | TQ1_0 | 27.6 GiB | refusal-removal vector ON |
 | **Qwen4-35B-A3B** | Qwen4-35B-A3B, unsloth UD-IQ4_XS | IQ4_XS | 22.5 GB | llama.cpp, MTP on |
 
 All four ran on the same Windows laptop, on a single RTX 3090 (24 GB). The laptop's internal RTX 4060 was present but left out of the comparison. Context window: 131,072 tokens for all four.
@@ -50,7 +52,7 @@ Two engines were used, and this matters: the first three ran on Strata 0.1.70, Q
 
 Four different tests, because "is this model good" is four different questions:
 
-1. **Speed** — a 700-token prompt, identical request, cold and warm, measured in tok/s.
+1. **Speed** — the same short Turkish prompt with a 700-token output limit, sent twice (cold, then warm), decode tok/s.
 2. **Hard-5** — five adversarial reasoning/coding questions, 32K thinking budget. Scored pass/fail per question.
 3. **Agentic coding** — nine small real tasks: three code tasks (a warehouse-billing bug, a partial-refund feature, removing a legacy pager channel), three parametric CAD tasks (a ribbed wall bracket, a box with a screw joint, a card tray for an eGPU stand), two electronics tasks (repairing a four-connector control board, a USB-C 3.3 V clock generator) and one algorithm task (instant reservations along a corridor). Driven by a CLI agent harness with a 1800 s cap each, scored 0–1.0 by an automated checker plus a reviewing model.
 4. **A real research task** — find the correct speaker-adapter dimensions for a 1999 Ford Escort front door, with live web access, through a Claude Code → local-gateway path with a critique hook that can reject the answer.
@@ -138,7 +140,7 @@ Scores are not enough to improve a model, so the raw material is in the repo:
 
 ## Six things we did not expect
 
-1. **The fastest model was the worst agent.** Gyro-S v3 had the best tok/s (109) and the worst Hard-5 (1/5) — it also timed out on a long task the others finished. Picking by tok/s would have picked the wrong model.
+1. **The fastest Strata build was not the strongest.** Gyro-S v3 had the best warm tok/s of the three Strata builds (109) and, with Qwen4, the lowest Hard-5 (1/5). It ran only 4 of the 7 agentic tasks and hit the 1800 s cap on one of them. Picking by tok/s alone would have picked it.
 2. **The gap between the big and small variant is mostly tool steps, not quality.** Same 7 tasks: 7.00 vs 6.91 points, but 145 vs 62 minutes. On p2_devre the large model took 17 steps where the small one took 4. The small one is not smarter; it wanders less.
 3. **A thinking budget can eat the answer.** Qwen4 at "high" effort spent all 32K tokens thinking on three of five questions and returned nothing. Same model, lower effort, might have scored better. Budget defaults deserve to be task-aware.
 4. **Turkish is a separate skill, and it is not measured by the usual benchmarks.** Two of four models failed a plain Turkish accounting question or produced misspelled Turkish. If you serve Turkish users, test Turkish.
@@ -162,7 +164,7 @@ Four notes — two for model builders, two for engine builders — that came out
 
 - Repeated runs, multiple seeds, or any statistical treatment.
 - 262K / 128K context effects on answer quality (we ran 131K, we did not stress it).
-- The retrieval exam on the small model (2 minutes, skipped).
+- The refusal test on the small model at the time of writing. It ran the next morning: 5/5 with and without the refusal-removal vector, on a soft five-prompt set ([run notes](results/run-notes-tr.md)).
 - Two tasks (the pager-removal task and the warehouse-billing debug task) because the night ran out.
 - Power draw, thermals, or long-run stability.
 - Any model that is not in the table above.
