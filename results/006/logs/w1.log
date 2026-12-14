@@ -1,0 +1,142 @@
+[strata] 2026-12-14 18:53:39 engine started: C:\llm\Strata-data\tinfield-motor\engine\strata.exe --serve --pack C:\llm\Strata-data\packs\flashnext-gyrol --native C:\llm\modeller\flashnext\Qwen3.8-Flash-Next-Gyro-L-TQ3_0-noPLE.gguf --ple-gguf C:\llm\modeller\flashnext\Qwen3.8-Flash-Next-PLE-IQ4_NL-GyroS.gguf --expert-profile C:\llm\Strata\terminal\data\expert-profile.bin --expert-cache auto --prefill auto --spec 3 --max-context 229376 --kv int8 --mtp C:\llm\Strata-data\mtp\rt --spec-min-p 0.5 --mtp-draft-vocab C:\llm\Strata-data\tinfield-motor\draft_vocab_latin_tr.bin --mtp-q4 head --adapt-async 1 --native-dense-gguf C:\llm\modeller\flashnext\Qwen3.8-Flash-Next-Gyro-L-TQ3_0-noPLE.gguf --vram-reserve-mib 100 --conversation-cache-park-gain 16384 --conversation-cache-mib 4096 --pool-cores 2,4,6,8,10,12,13,14,15,16,17,18,19 --pool-tasks 90 --kv-resident 65536 --conversation-cache-min-tokens 1024
+strata: sm_86 (Ampere): 9 exact speed switches on by default (STRATA_SM86_PERF=0 turns them off; a switch you set is kept): ADAPT_NOWAIT ADAPT_LAG CPU_IQ_ALL_EXACT1 SIDE_MIXER ATTN_DAILY GR_UP75 GU_SWIGLU QSA_ROWS B6_MMVQ_ROWS
+strata generate: memory guard: limit 63.7 GiB (source: meminfo), current 11.4 GiB, reclaimable cache credited 0.0 GiB; available 52.3 GiB (MemAvailable 52.3 GiB), floor 2560 MiB
+strata generate: APR pack: Hadamard-folded experts (block 128)
+strata generate: PCIe probe: 6.6 GB/s host->device (best of 6.6 6.6 6.6 6.6) -> pcie_frac 0.18 (default 0.55)
+strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+strata generate: native pack: C:\llm\Strata-data\packs\flashnext-gyrol experts (largest blob 2.23 MB), token embedding Q8_0 in mapped host memory (644 MiB, 0.5 s)
+strata generate: 1416 MiB of weights loaded from C:\llm\Strata-data\packs\flashnext-gyrol in 0.6 s (303 canonical tensors skipped: served natively)
+strata generate: 301 native projection matrices, 2975.00 MiB of weights, in 3.0 s
+strata generate: PLE direct read probe: 176198 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: profile C:\llm\Strata\terminal\data\expert-profile.bin: 24576 ranked pairs, built for 24576 slots
+strata generate: KV streaming: 65536 of 229376 cells per QSA layer in VRAM, the K/V in 2.71 GiB of pinned RAM
+strata generate: PLE on, table 320001536 rows of C:\llm\modeller\flashnext\Qwen3.8-Flash-Next-PLE-IQ4_NL-GyroS.gguf
+strata mtp: draft layer loaded, 835 MiB of VRAM (experts 675, dense 111), files read in 0.46 s (1724 MiB/s)
+strata generate: experimental native Q5_K head, 675430400 bytes, in 0.4 s
+strata generate: GPU 0: NVIDIA GeForce RTX 3090, compute capability 8.6
+strata: pinned-memory headroom: holding 800 MiB for the buffers allocated after the expert arena (released after it: 640 MiB; kept until needed: 160 MiB; STRATA_PIN_RESERVE_MIB changes it)
+strata generate: expert arena read unbuffered (0 of 16 probe reads from the file cache; 0.5 GiB available, 50.2 GiB of files)
+strata: pinned-memory headroom: 640 MiB handed back after the expert arena
+strata generate: expert arena: locked 4352 MiB via working-set minimum + VirtualLock; cudaHostRegister of the whole arena FAILED (out of memory); 44 slices pinned (40 GiB); large pages refused for 48448405504 B (GetLargePageMinimum=2097152, VirtualAlloc error 1450); using 4 KB pages
+strata generate: loaded 45.12 GiB at 5.57 GiB/s
+strata generate: CPU pool tasks/phase: 90 (capped by rows), participating threads: 14
+strata generate: 13 pool workers on logical processors 2,4,6,8,10,12,13,14,15,16,17,18,19, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 2,4,6,8,10,12,13,14,15,16,17,18,19 (13 workers, your --pool-cores list, one per physical core; host on 0)
+strata aux cpus: not available on this system
+strata generate: expert cache auto: 15.52 GiB free, 100 MiB reserved (+175 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 7230 slots
+strata generate: expert cache 8193 slots, 15.00 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 8193 of 8193 slots from the profile in 2.6 s (6266 MB/s); slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 13 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.54)
+strata generate: token graph hit path: 8193 resident experts, decided on the device
+strata serve: Windows commit: 14.9 GiB left of a 111.7 GiB limit (RAM + page file)
+prefill: the CPU share is ON by default for prompt chunks up to 3072 tokens (the idle CPU takes some of the experts the GPU would stream; answers can differ slightly from 0.1.40.3, mean KL ~0.004 below 1024 tokens, ~0.011 at 1-3K). STRATA_PREFILL_CPU_SHARE=0 turns it off, STRATA_PREFILL_CPU_SHARE_MAX=1024 keeps the old limit.
+strata serve: prompt chunk auto: 8192 tokens, a 384-slot ring
+strata serve: the prompt path borrows 2338 CUDA0 cache slots (4.26 GiB)
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 5 tokens, 63.3 MiB of device buffers
+strata mtp: draft head over 65884 tokens (170.9 MiB)
+strata mtp: --mtp-q4: draft head over 65884 tokens as Q4_0 (90.5 MiB read per step, was 170.9)
+strata serve: STRATA_ROUTE_TAIL_SKIP=7 is ON: a missed expert that every token of a verify window routes at rank 7 or lower is skipped (+10..20% decode on 12-16 GB cards that miss experts, answers differ slightly from 0.1.41); STRATA_ROUTE_TAIL_SKIP=0 turns it off
+strata serve: adaptive overlap: off: not with --adapt-async
+strata serve: the adaptive tier's evictions reach the device's table before the next window (STRATA_ADAPT_EVICT_SYNC=0: when its copies land)
+strata serve: adaptive tier asynchronous (--adapt-async 1): up to 96 swaps per round, a round every 4 windows (arena: copy-in only)
+strata serve: 0 MiB of VRAM free with everything loaded - LOW: requests may stall; add --vram-reserve-mib 612 to the config's args (or lower --max-context)
+strata serve: WARNING: only 0 MiB of VRAM free at the start of this request (below 1024 MiB): when the card is this full the driver can page GPU memory to system RAM, decode falls to a few tok/s and a window may never finish (#2065). Add --vram-reserve-mib 1152 to the config's args, or lower --max-context / --batch
+strata verify: capturing the 4-token window (0 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error)
+strata verify: capturing the 1-token window (0 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error)
+strata decode timing: 1 windows, avg T 1.00, 1.00 tokens/window, 37.17 ms/window = adapt wait 0.01 + verify 36.91 (GPU-reach wait 9.58 + per-layer host 14.78 [plan 0.05 actq 0.32 jobs 0.05 CPU 14.35] + stage 0.02) + commit/emit 0.13 + draft 0.00 + adapt join 0.00 + other 0.13; per layer-window: CPU experts 2.42 (2.42 entries), VRAM hits 6.12, PCIe 0.02; 0.0 swaps/window
+strata serve: prompt 54391 tokens = 0 reused + 54391 read in 43669 ms (1245.5 tok/s), 1 generated in 37 ms (26.9 tok/s), drafts accepted 0 of 0, 4 checkpoints
+strata serve: decode expert cache hit rate: 71.7% (294 hits / 410 lookups); 1 more read by the GPU over PCIe or from another GPU (0.2% of all 411 routed)
+strata serve: route tail skip: 217 missed experts skipped (241 entries) since the start
+strata serve: asynchronous adaptive tier: 0 rounds, 0 experts swapped in, 0.0 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.00 ms/round)
+strata serve: KV streaming: 61.55% of 30804 block reads hit VRAM, 47.7 MiB read from RAM
+strata serve: conversation cache: parked 54391 tokens in 569.7 ms; parked=1 bytes=1421392148 evictions=0 snapshot_bytes=1421392148 reused_kv_bytes=0
+strata decode timing: 1 windows, avg T 1.00, 1.00 tokens/window, 27.49 ms/window = adapt wait 0.00 + verify 27.46 (GPU-reach wait 9.36 + per-layer host 17.21 [plan 0.05 actq 0.33 jobs 0.05 CPU 16.75] + stage 0.01) + commit/emit 0.02 + draft 0.00 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 2.46 (2.46 entries), VRAM hits 6.29, PCIe 0.02; 0.0 swaps/window
+strata serve: prompt 48854 tokens = 0 reused + 48854 read in 37595 ms (1299.5 tok/s), 1 generated in 27 ms (36.4 tok/s), drafts accepted 0 of 0, 3 checkpoints
+strata serve: decode expert cache hit rate: 71.9% (302 hits / 420 lookups); 1 more read by the GPU over PCIe or from another GPU (0.2% of all 421 routed)
+strata serve: route tail skip: 422 missed experts skipped (463 entries) since the start
+strata serve: asynchronous adaptive tier: 0 rounds, 0 experts swapped in, 0.0 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.00 ms/round)
+strata serve: KV streaming: 61.16% of 30816 block reads hit VRAM, 48.2 MiB read from RAM
+strata serve: conversation cache: evicted 1 parked conversation to admit this snapshot (1162 MiB plus 2560 MiB floor)
+strata serve: conversation cache: parked 48854 tokens in 545.4 ms; parked=1 bytes=1218585884 evictions=1 snapshot_bytes=1218585884 reused_kv_bytes=0
+strata verify: capturing the 3-token window (0 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error)
+strata verify: capturing the 2-token window (0 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error)
+strata verify: capturing the 5-token window (0 MiB of VRAM free)
+strata verify: captured the 5-token window (upload no error, sync no error)
+strata decode timing: 217 windows, avg T 2.11, 1.84 tokens/window, 25.32 ms/window = adapt wait 0.35 + verify 23.86 (GPU-reach wait 12.82 + per-layer host 9.79 [plan 0.10 actq 0.49 jobs 0.04 CPU 9.13] + stage 0.01) + commit/emit 0.04 + draft 1.07 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.36 (1.68 entries), VRAM hits 18.21, PCIe 0.03; 17.2 swaps/window
+strata serve: prompt 48886 tokens = 0 reused + 48886 read in 37784 ms (1293.8 tok/s), 400 generated in 5494 ms (72.8 tok/s), drafts accepted 183 of 240, 3 checkpoints
+strata serve: decode expert cache hit rate: 91.5% (189720 hits / 207261 lookups); 371 more read by the GPU over PCIe or from another GPU (0.2% of all 207632 routed)
+strata serve: route tail skip: 11821 missed experts skipped (12366 entries) since the start
+strata serve: asynchronous adaptive tier: 54 rounds, 3742 experts swapped in, 29.8 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.13 ms/round)
+strata serve: KV streaming: 97.60% of 2840676 block reads hit VRAM, 275.1 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 24 of 27 drafts accepted
+strata serve: conversation cache: parked 49285 tokens in 407.8 ms; parked=2 bytes=2443767668 evictions=1 snapshot_bytes=1225181784 reused_kv_bytes=0
+strata decode timing: 218 windows, avg T 2.12, 1.83 tokens/window, 22.19 ms/window = adapt wait 0.46 + verify 20.64 (GPU-reach wait 13.62 + per-layer host 5.96 [plan 0.09 actq 0.39 jobs 0.03 CPU 5.42] + stage 0.01) + commit/emit 0.04 + draft 1.04 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 0.83 (0.99 entries), VRAM hits 19.45, PCIe 0.01; 13.7 swaps/window
+strata serve: prompt 49002 tokens = 48881 reused + 121 read in 1188 ms (101.9 tok/s), 400 generated in 4837 ms (82.7 tok/s), drafts accepted 183 of 245, 4 checkpoints
+strata serve: decode expert cache hit rate: 95.2% (203501 hits / 213839 lookups); 81 more read by the GPU over PCIe or from another GPU (0.0% of all 213920 routed)
+strata serve: route tail skip: 19963 missed experts skipped (20800 entries) since the start
+strata serve: asynchronous adaptive tier: 109 rounds, 6736 experts swapped in, 27.5 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 98.54% of 5718348 block reads hit VRAM, 336.3 MiB read from RAM
+strata serve: suffix drafts: 12 windows, 26 of 31 drafts accepted
+strata decode timing: 195 windows, avg T 2.29, 2.05 tokens/window, 24.48 ms/window = adapt wait 0.33 + verify 23.02 (GPU-reach wait 13.44 + per-layer host 8.54 [plan 0.11 actq 0.51 jobs 0.04 CPU 7.86] + stage 0.01) + commit/emit 0.04 + draft 1.08 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.29 (1.50 entries), VRAM hits 20.31, PCIe 0.04; 16.3 swaps/window
+strata serve: prompt 49439 tokens = 48997 reused + 442 read in 1051 ms (420.5 tok/s), 400 generated in 4773 ms (83.8 tok/s), drafts accepted 205 of 252, 5 checkpoints
+strata serve: decode expert cache hit rate: 93.1% (190122 hits / 204180 lookups); 342 more read by the GPU over PCIe or from another GPU (0.2% of all 204522 routed)
+strata serve: route tail skip: 29890 missed experts skipped (30988 entries) since the start
+strata serve: asynchronous adaptive tier: 158 rounds, 9919 experts swapped in, 27.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 98.95% of 8497404 block reads hit VRAM, 358.1 MiB read from RAM
+strata serve: suffix drafts: 19 windows, 39 of 44 drafts accepted
+strata decode timing: 226 windows, avg T 2.06, 1.77 tokens/window, 23.62 ms/window = adapt wait 0.45 + verify 22.08 (GPU-reach wait 12.96 + per-layer host 8.06 [plan 0.10 actq 0.45 jobs 0.04 CPU 7.45] + stage 0.01) + commit/emit 0.04 + draft 1.04 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.15 (1.34 entries), VRAM hits 18.32, PCIe 0.02; 15.2 swaps/window
+strata serve: prompt 49855 tokens = 49434 reused + 421 read in 1194 ms (352.6 tok/s), 400 generated in 5339 ms (74.9 tok/s), drafts accepted 174 of 240, 6 checkpoints
+strata serve: decode expert cache hit rate: 93.2% (198744 hits / 213246 lookups); 232 more read by the GPU over PCIe or from another GPU (0.1% of all 213478 routed)
+strata serve: route tail skip: 39924 missed experts skipped (41356 entries) since the start
+strata serve: asynchronous adaptive tier: 214 rounds, 13391 experts swapped in, 27.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.17% of 11393544 block reads hit VRAM, 379.3 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 15 of 19 drafts accepted
+strata decode timing: 246 windows, avg T 1.89, 1.63 tokens/window, 21.83 ms/window = adapt wait 0.26 + verify 20.56 (GPU-reach wait 13.08 + per-layer host 6.43 [plan 0.08 actq 0.36 jobs 0.04 CPU 5.94] + stage 0.01) + commit/emit 0.03 + draft 0.96 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.00 (1.14 entries), VRAM hits 16.87, PCIe 0.02; 12.0 swaps/window
+strata serve: prompt 50235 tokens = 49850 reused + 385 read in 1179 ms (326.5 tok/s), 400 generated in 5370 ms (74.5 tok/s), drafts accepted 154 of 218, 6 checkpoints
+strata serve: decode expert cache hit rate: 93.7% (199196 hits / 212646 lookups); 305 more read by the GPU over PCIe or from another GPU (0.1% of all 212951 routed)
+strata serve: route tail skip: 49608 missed experts skipped (51302 entries) since the start
+strata serve: asynchronous adaptive tier: 276 rounds, 16345 experts swapped in, 26.8 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.30% of 14277252 block reads hit VRAM, 401.5 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 17 of 20 drafts accepted
+strata decode timing: 226 windows, avg T 2.07, 1.77 tokens/window, 22.87 ms/window = adapt wait 0.34 + verify 21.42 (GPU-reach wait 13.23 + per-layer host 7.14 [plan 0.09 actq 0.40 jobs 0.04 CPU 6.59] + stage 0.01) + commit/emit 0.04 + draft 1.07 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.03 (1.32 entries), VRAM hits 18.39, PCIe 0.02; 15.2 swaps/window
+strata serve: prompt 50644 tokens = 50230 reused + 414 read in 1343 ms (308.3 tok/s), 400 generated in 5169 ms (77.4 tok/s), drafts accepted 175 of 241, 6 checkpoints
+strata serve: decode expert cache hit rate: 93.3% (199546 hits / 213866 lookups); 271 more read by the GPU over PCIe or from another GPU (0.1% of all 214137 routed)
+strata serve: route tail skip: 59403 missed experts skipped (61538 entries) since the start
+strata serve: asynchronous adaptive tier: 332 rounds, 19800 experts swapped in, 26.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.39% of 17179572 block reads hit VRAM, 423.4 MiB read from RAM
+strata serve: suffix drafts: 11 windows, 15 of 19 drafts accepted
+strata serve: conversation cache: evicted 1 parked conversation to admit this snapshot (1532 MiB plus 2560 MiB floor)
+strata serve: conversation cache: parked 51044 tokens in 504.8 ms; parked=2 bytes=2832041904 evictions=2 snapshot_bytes=1606860120 reused_kv_bytes=0
+strata decode timing: 240 windows, avg T 1.88, 1.67 tokens/window, 22.98 ms/window = adapt wait 1.59 + verify 20.39 (GPU-reach wait 13.28 + per-layer host 6.06 [plan 0.08 actq 0.32 jobs 0.03 CPU 5.60] + stage 0.01) + commit/emit 0.03 + draft 0.96 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 0.94 (1.21 entries), VRAM hits 16.75, PCIe 0.04; 10.7 swaps/window
+strata serve: prompt 51081 tokens = 50639 reused + 442 read in 1591 ms (277.8 tok/s), 400 generated in 5514 ms (72.5 tok/s), drafts accepted 161 of 211, 6 checkpoints
+strata serve: decode expert cache hit rate: 93.3% (192960 hits / 206908 lookups); 527 more read by the GPU over PCIe or from another GPU (0.3% of all 207435 routed)
+strata serve: route tail skip: 68234 missed experts skipped (70767 entries) since the start
+strata serve: asynchronous adaptive tier: 392 rounds, 22368 experts swapped in, 27.1 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.40% of 19983360 block reads hit VRAM, 483.3 MiB read from RAM
+strata serve: suffix drafts: 8 windows, 12 of 15 drafts accepted
+strata decode timing: 220 windows, avg T 2.22, 1.82 tokens/window, 23.13 ms/window = adapt wait 0.44 + verify 21.55 (GPU-reach wait 13.66 + per-layer host 6.81 [plan 0.10 actq 0.43 jobs 0.04 CPU 6.23] + stage 0.01) + commit/emit 0.04 + draft 1.10 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 1.03 (1.25 entries), VRAM hits 19.99, PCIe 0.02; 15.4 swaps/window
+strata serve: prompt 51508 tokens = 51076 reused + 432 read in 1283 ms (336.7 tok/s), 400 generated in 5089 ms (78.6 tok/s), drafts accepted 180 of 268, 6 checkpoints
+strata serve: decode expert cache hit rate: 94.1% (211056 hits / 224296 lookups); 236 more read by the GPU over PCIe or from another GPU (0.1% of all 224532 routed)
+strata serve: route tail skip: 77706 missed experts skipped (80670 entries) since the start
+strata serve: asynchronous adaptive tier: 447 rounds, 25754 experts swapped in, 26.9 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.45% of 23015100 block reads hit VRAM, 505.9 MiB read from RAM
+strata serve: suffix drafts: 9 windows, 17 of 26 drafts accepted
+strata decode timing: 220 windows, avg T 2.15, 1.82 tokens/window, 22.32 ms/window = adapt wait 0.43 + verify 20.79 (GPU-reach wait 13.69 + per-layer host 6.02 [plan 0.09 actq 0.39 jobs 0.04 CPU 5.47] + stage 0.01) + commit/emit 0.04 + draft 1.04 + adapt join 0.00 + other 0.01; per layer-window: CPU experts 0.89 (1.06 entries), VRAM hits 19.56, PCIe 0.01; 13.8 swaps/window
+strata serve: prompt 51938 tokens = 51503 reused + 435 read in 1103 ms (394.5 tok/s), 400 generated in 4909 ms (81.5 tok/s), drafts accepted 180 of 253, 6 checkpoints
+strata serve: decode expert cache hit rate: 94.9% (206549 hits / 217761 lookups); 120 more read by the GPU over PCIe or from another GPU (0.1% of all 217881 routed)
+strata serve: route tail skip: 86754 missed experts skipped (90012 entries) since the start
+strata serve: asynchronous adaptive tier: 502 rounds, 28792 experts swapped in, 26.7 ms per round (start to flip, between windows) (arena, copy-in only, batch 0, wait 1, pick inline 0.12 ms/round)
+strata serve: KV streaming: 99.51% of 25954440 block reads hit VRAM, 511.3 MiB read from RAM
+strata serve: suffix drafts: 10 windows, 17 of 20 drafts accepted

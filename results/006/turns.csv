@@ -1,0 +1,106 @@
+run,setting,group,turn,prompt_tokens,read_tokens,reused_tokens,generated,prefill_ms,decode_tok_s,draft,total_s,finish
+w0,A: --pool-workers 9,"main, unpatched build",1,48886,48886,0,400,36906.6,63.0,"[172, 226]",43.3,length
+w0,A: --pool-workers 9,"main, unpatched build",2,49276,395,48881,400,1338.8,67.0,"[184, 245]",7.3,length
+w0,A: --pool-workers 9,"main, unpatched build",3,49691,420,49271,400,1281.8,73.5,"[178, 252]",6.8,length
+w0,A: --pool-workers 9,"main, unpatched build",4,50122,436,49686,400,1210.5,57.9,"[155, 228]",8.1,length
+w0,A: --pool-workers 9,"main, unpatched build",5,50486,369,50117,400,1215.6,64.3,"[155, 211]",7.5,length
+w0,A: --pool-workers 9,"main, unpatched build",6,50891,410,50481,400,1348.2,69.5,"[188, 251]",7.1,length
+w0,A: --pool-workers 9,"main, unpatched build",7,51328,442,50886,400,1272.6,66.2,"[141, 189]",7.3,length
+w0,A: --pool-workers 9,"main, unpatched build",8,51716,393,51323,400,1204.3,65.5,"[161, 222]",7.3,length
+w0,A: --pool-workers 9,"main, unpatched build",9,52120,409,51711,400,1342.1,62.1,"[166, 237]",7.8,length
+w1,B: three settings,"main, unpatched build",1,48886,48886,0,400,37784.3,72.8,"[183, 240]",43.3,length
+w1,B: three settings,"main, unpatched build",2,49002,121,48881,400,1187.8,82.7,"[183, 245]",6.1,length
+w1,B: three settings,"main, unpatched build",3,49439,442,48997,400,1051.2,83.8,"[205, 252]",5.9,length
+w1,B: three settings,"main, unpatched build",4,49855,421,49434,400,1194.0,74.9,"[174, 240]",6.6,length
+w1,B: three settings,"main, unpatched build",5,50235,385,49850,400,1179.1,74.5,"[154, 218]",6.6,length
+w1,B: three settings,"main, unpatched build",6,50644,414,50230,400,1343.0,77.4,"[175, 241]",6.6,length
+w1,B: three settings,"main, unpatched build",7,51081,442,50639,400,1591.4,72.5,"[161, 211]",7.1,length
+w1,B: three settings,"main, unpatched build",8,51508,432,51076,400,1283.1,78.6,"[180, 268]",6.4,length
+w1,B: three settings,"main, unpatched build",9,51938,435,51503,400,1102.6,81.5,"[180, 253]",6.0,length
+w0b,A: --pool-workers 9,"main, unpatched build",1,48885,48885,0,400,37310.7,66.2,"[205, 270]",43.4,length
+w0b,A: --pool-workers 9,"main, unpatched build",2,49327,447,48880,400,2166.6,63.5,"[164, 241]",8.5,length
+w0b,A: --pool-workers 9,"main, unpatched build",3,49728,406,49322,400,1410.6,73.3,"[195, 258]",6.9,length
+w0b,A: --pool-workers 9,"main, unpatched build",4,50159,436,49723,400,1293.9,64.1,"[172, 239]",7.6,length
+w0b,A: --pool-workers 9,"main, unpatched build",5,50559,405,50154,400,1253.8,63.8,"[160, 225]",7.6,length
+w0b,A: --pool-workers 9,"main, unpatched build",6,50965,411,50554,400,1656.8,64.5,"[190, 261]",7.9,length
+w0b,A: --pool-workers 9,"main, unpatched build",7,51402,442,50960,400,1807.2,69.5,"[203, 256]",7.6,length
+w0b,A: --pool-workers 9,"main, unpatched build",8,51840,443,51397,400,1456.6,60.6,"[173, 230]",8.2,length
+w0b,A: --pool-workers 9,"main, unpatched build",9,51975,140,51835,400,1929.3,65.7,"[173, 248]",8.1,length
+w1b,B: three settings,"main, unpatched build",1,48885,48885,0,400,37633.8,80.0,"[210, 264]",42.7,length
+w1b,B: three settings,"main, unpatched build",2,49327,447,48880,400,1622.6,92.5,"[202, 254]",6.0,length
+w1b,B: three settings,"main, unpatched build",3,49764,442,49322,400,1117.2,86.7,"[174, 251]",5.8,length
+w1b,B: three settings,"main, unpatched build",4,50195,436,49759,400,1321.3,83.6,"[180, 230]",6.1,length
+w1b,B: three settings,"main, unpatched build",5,50631,441,50190,400,1165.9,77.0,"[176, 260]",6.4,length
+w1b,B: three settings,"main, unpatched build",6,51073,447,50626,400,1215.5,85.6,"[189, 242]",5.9,length
+w1b,B: three settings,"main, unpatched build",7,51510,442,51068,400,1904.8,84.2,"[196, 235]",6.7,length
+w1b,B: three settings,"main, unpatched build",8,51948,443,51505,137,1234.5,80.5,"[78, 92]",3.0,stop
+w1b,B: three settings,"main, unpatched build",9,52114,171,51943,400,901.6,85.0,"[183, 258]",5.6,length
+L0,"255K, KV all in VRAM","long prompt, patched build (cpu2)",1,255374,255374,0,400,194943.8,72.7,"[167, 241]",200.6,length
+L0,"255K, KV all in VRAM","long prompt, patched build (cpu2)",2,255764,395,255369,400,1380.6,78.2,"[161, 211]",6.6,length
+L0,"255K, KV all in VRAM","long prompt, patched build (cpu2)",3,256154,395,255759,400,949.5,83.1,"[176, 245]",5.8,length
+L1,"255K, --kv-resident 65536","long prompt, patched build (cpu2)",1,255374,255374,0,400,209572.8,81.8,"[186, 261]",214.6,length
+L1,"255K, --kv-resident 65536","long prompt, patched build (cpu2)",2,255816,447,255369,400,1369.7,88.5,"[185, 258]",6.0,length
+L1,"255K, --kv-resident 65536","long prompt, patched build (cpu2)",3,256253,442,255811,400,1341.5,93.4,"[190, 254]",5.7,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",1,48886,48886,0,400,37196.1,78.7,"[177, 249]",42.3,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",2,49328,447,48881,400,1564.2,80.4,"[167, 237]",6.6,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",3,49724,401,49323,400,975.4,93.8,"[193, 250]",5.3,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",4,50155,436,49719,400,966.2,86.8,"[193, 272]",5.6,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",5,50591,441,50150,400,1031.3,77.1,"[167, 227]",6.2,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",6,51016,430,50586,400,1164.0,78.5,"[159, 222]",6.3,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",7,51410,399,51011,400,1587.4,82.5,"[154, 215]",6.5,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",8,51768,363,51405,400,923.9,78.4,"[166, 219]",6.1,length
+R0,"pool settings, KV in VRAM","kv-resident pair, patched build (gpu8)",9,51860,97,51763,400,547.7,82.2,"[174, 237]",5.4,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",1,48886,48886,0,400,37731.9,80.9,"[164, 220]",42.7,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",2,49328,447,48881,400,1442.3,92.8,"[193, 253]",5.8,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",3,49765,442,49323,400,1082.8,95.4,"[194, 259]",5.3,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",4,50196,436,49760,400,980.8,93.0,"[193, 244]",5.3,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",5,50632,441,50191,400,1100.1,84.9,"[185, 271]",5.8,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",6,51074,447,50627,400,1154.1,88.7,"[190, 272]",5.7,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",7,51512,443,51069,400,1567.1,92.4,"[188, 247]",5.9,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",8,51950,443,51507,400,1091.8,87.2,"[191, 278]",5.7,length
+R2,R0 + --kv-resident 65536,"kv-resident pair, patched build (gpu8)",9,52380,435,51945,400,1101.1,93.7,"[191, 248]",5.4,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",1,48886,48886,0,400,37343.4,82.4,"[173, 223]",42.2,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",2,49290,409,48881,400,1563.2,89.7,"[175, 245]",6.1,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",3,49727,442,49285,400,1017.6,96.5,"[186, 231]",5.2,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",4,50140,418,49722,400,979.9,85.4,"[160, 211]",5.7,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",5,50519,384,50135,400,1301.1,84.1,"[159, 213]",6.1,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",6,50918,404,50514,400,1155.9,86.4,"[173, 230]",5.8,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",7,51324,411,50913,400,1606.4,82.5,"[132, 203]",6.5,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",8,51691,372,51319,400,971.4,88.7,"[203, 283]",5.5,length
+R2b,R0 + --kv-resident 65536 (repeat),"kv-resident pair, patched build (gpu8)",9,51934,248,51686,400,877.4,87.9,"[187, 248]",5.5,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",1,48886,48886,0,400,37091.3,91.4,"[214, 280]",41.5,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",2,49328,447,48881,400,1887.8,92.9,"[188, 225]",6.2,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",3,49731,408,49323,400,994.4,95.3,"[189, 261]",5.2,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",4,50162,436,49726,400,1024.2,88.2,"[182, 256]",5.6,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",5,50573,416,50157,400,1111.2,81.7,"[146, 204]",6.0,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",6,50969,401,50568,400,1051.4,82.0,"[161, 235]",6.0,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",7,51368,404,50964,400,1784.4,93.1,"[164, 210]",6.1,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",8,51744,381,51363,400,932.7,90.6,"[203, 291]",5.4,length
+C2,R2 settings on the cpu2 build,"kernel check, patched build (cpu2)",9,52174,435,51739,400,1110.1,84.7,"[170, 249]",5.9,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",1,48886,48886,0,400,38201.1,55.8,"[195, 271]",45.4,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",2,49297,416,48881,400,1625.6,57.2,"[166, 224]",8.6,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",3,49707,415,49292,400,1077.7,64.3,"[188, 244]",7.3,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",4,50131,429,49702,400,1090.2,54.9,"[164, 233]",8.4,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",5,50540,414,50126,400,1181.6,49.1,"[138, 182]",9.4,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",6,50930,395,50535,400,1159.1,54.8,"[170, 242]",8.5,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",7,51339,414,50925,400,1145.8,51.6,"[140, 214]",8.9,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",8,51700,366,51334,400,1038.6,59.4,"[216, 295]",7.8,length
+P1,R2 settings + RTX 4060 tier,"two-GPU test, patched build (peer)",9,52127,432,51695,400,1195.5,55.1,"[182, 242]",8.5,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",1,48886,48886,0,400,37319.1,69.7,"[172, 226]",43.1,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",2,49260,379,48881,400,1823.1,74.1,"[177, 244]",7.2,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",3,49662,407,49255,400,1442.2,77.3,"[180, 259]",6.6,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",4,50092,435,49657,400,1129.9,68.2,"[154, 220]",7.0,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",5,50469,382,50087,400,1163.4,69.1,"[169, 235]",7.0,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",6,50887,423,50464,400,1330.7,71.2,"[159, 212]",7.0,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",7,51299,417,50882,400,1730.4,68.8,"[140, 201]",7.6,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",8,51671,377,51294,400,1039.6,69.2,"[157, 226]",6.8,length
+t0,"9 workers, 30 tasks, pool profiling","pool-tasks pair, patched build",9,52049,383,51666,400,1142.2,75.2,"[176, 239]",6.5,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",1,48885,48885,0,400,37215.6,79.4,"[216, 287]",42.3,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",2,49327,447,48880,400,2027.6,76.4,"[180, 248]",7.3,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",3,49730,408,49322,400,1057.8,83.3,"[188, 250]",5.9,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",4,50129,404,49725,400,1105.5,73.2,"[155, 221]",6.6,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",5,50174,50,50124,400,554.5,79.5,"[175, 225]",5.6,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",6,50570,401,50169,400,1116.2,68.4,"[165, 221]",7.0,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",7,50962,397,50565,400,1687.9,77.1,"[145, 208]",6.9,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",8,51322,365,50957,400,939.4,75.1,"[181, 243]",6.3,length
+t90,"9 workers, 90 tasks, pool profiling","pool-tasks pair, patched build",9,51474,157,51317,400,757.7,77.8,"[172, 256]",5.9,length
