@@ -1,0 +1,22 @@
+MoE bloklari  : [3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 17, 18, 19, 20, 22, 23, 24, 25, 27, 28, 29, 30, 32, 33, 34, 36, 37] 28
+Dense FFN     : [0, 1, 38, 39]
+FFN yok       : [2, 6, 11, 16, 21, 26, 31, 35]
+indexer       : [3, 7, 12, 17, 22, 27, 32, 36]
+ssm           : [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25, 26, 28, 29, 30, 31, 33, 34, 35, 37, 38, 39]
+attn_q var    : 40
+blok basina uzman GiB (ilk 3): [(3, 1.594), (4, 1.594), (5, 1.594)]
+ncmoe -> GPU'da kalan uzman katman sayisi ve GiB (blok >= N):
+  ncmoe=18: 16 MoE katmani GPU'da =  25.50 GiB
+  ncmoe=20: 14 MoE katmani GPU'da =  22.31 GiB
+  ncmoe=22: 13 MoE katmani GPU'da =  20.72 GiB
+  ncmoe=23: 12 MoE katmani GPU'da =  19.12 GiB
+  ncmoe=24: 11 MoE katmani GPU'da =  17.53 GiB
+  ncmoe=25: 10 MoE katmani GPU'da =  15.94 GiB
+  ncmoe=26:  9 MoE katmani GPU'da =  14.34 GiB
+  ncmoe=28:  8 MoE katmani GPU'da =  12.75 GiB
+  ncmoe=30:  6 MoE katmani GPU'da =   9.56 GiB
+  ncmoe=32:  5 MoE katmani GPU'da =   7.97 GiB
+  ncmoe=34:  3 MoE katmani GPU'da =   4.78 GiB
+  ncmoe=36:  2 MoE katmani GPU'da =   3.19 GiB
+  ncmoe=38:  0 MoE katmani GPU'da =   0.00 GiB
+  ncmoe=40:  0 MoE katmani GPU'da =   0.00 GiB

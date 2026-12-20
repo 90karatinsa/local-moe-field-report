@@ -1,0 +1,66 @@
+--- onemli metadata
+  general.architecture = nemochonk
+  nemochonk.block_count = 40
+  nemochonk.context_length = 1048576
+  nemochonk.embedding_length = 3072
+  nemochonk.feed_forward_length = <liste 40>
+  nemochonk.attention.head_count = 16
+  nemochonk.attention.head_count_kv = <liste 40>
+  nemochonk.attention.layer_norm_rms_epsilon = 9.999999747378752e-06
+  nemochonk.expert_count = 512
+  nemochonk.expert_used_count = 10
+  nemochonk.expert_shared_count = 1
+  nemochonk.expert_feed_forward_length = <liste 40>
+  nemochonk.expert_weights_scale = 3.1600000858306885
+  nemochonk.expert_weights_norm = True
+  nemochonk.expert_gating_func = 2
+  nemochonk.attention.indexer.head_count = 4
+  nemochonk.attention.indexer.key_length = 128
+  nemochonk.attention.indexer.top_k = 2048
+  nemochonk.attention.layer_norm_epsilon = 9.999999974752427e-07
+--- tensor kaliplari (bayt GiB)
+  12.750 GiB  x  16  MXFP4  blk.*.ffn_down_exps.weight
+  12.750 GiB  x  16  MXFP4  blk.*.ffn_up_exps.weight
+   0.797 GiB  x   1  Q8_0  output.weight
+   0.797 GiB  x   1  Q8_0  token_embd.weight
+   0.536 GiB  x  24  Q8_0  blk.*.attn_k.weight
+   0.270 GiB  x  24  Q8_0  blk.*.attn_v.weight
+   0.240 GiB  x  24  Q8_0  blk.*.attn_q.weight
+   0.199 GiB  x  16  Q8_0  blk.*.ffn_down_shexp.weight
+   0.199 GiB  x  16  Q8_0  blk.*.ffn_up_shexp.weight
+   0.151 GiB  x  24  Q8_0  blk.*.attn_output.weight
+   0.094 GiB  x  16  F32  blk.*.ffn_gate_inp.weight
+   0.089 GiB  x  19  Q8_0  blk.*.attn_gate.weight
+   0.075 GiB  x   2  Q8_0  blk.*.ffn_down.weight
+   0.075 GiB  x   2  Q8_0  blk.*.ffn_up.weight
+   0.037 GiB  x  16  Q8_0  blk.*.ffn_latent_down.weight
+   0.037 GiB  x  16  Q8_0  blk.*.ffn_latent_up.weight
+   0.008 GiB  x   5  Q8_0  blk.*.indexer.attn_q_b.weight
+   0.005 GiB  x  18  F32  blk.*.ssm_conv1d.weight
+   0.004 GiB  x  18  Q8_0  blk.*.ssm_beta.weight
+   0.002 GiB  x   5  Q8_0  blk.*.indexer.attn_k.weight
+   0.001 GiB  x  18  Q8_0  blk.*.ssm_alpha.weight
+   0.000 GiB  x  24  F32  blk.*.attn_norm.weight
+   0.000 GiB  x  18  F32  blk.*.ffn_norm.weight
+   0.000 GiB  x  16  F32  blk.*.ffn_pre_exp_norm.weight
+   0.000 GiB  x  18  F32  blk.*.ssm_norm.weight
+   0.000 GiB  x   5  Q8_0  blk.*.indexer.proj.weight
+   0.000 GiB  x   5  F32  blk.*.indexer.q_norm.bias
+   0.000 GiB  x   5  F32  blk.*.indexer.q_norm.weight
+   0.000 GiB  x  16  F32  blk.*.ffn_routed_norm.weight
+   0.000 GiB  x  17  F32  blk.*.exp_probs_b.bias
+   0.000 GiB  x   1  F32  output_norm.weight
+   0.000 GiB  x   5  F32  blk.*.indexer.k_norm.bias
+   0.000 GiB  x   5  F32  blk.*.indexer.k_norm.weight
+   0.000 GiB  x  18  F32  blk.*.ssm_a.weight
+   0.000 GiB  x  18  F32  blk.*.ssm_dt.bias
+   0.000 GiB  x  23  F16  blk.*.hc_attn_mix.weight
+   0.000 GiB  x  18  F16  blk.*.hc_ffn_mix.weight
+   0.000 GiB  x  23  F32  blk.*.hc_attn_read.weight
+   0.000 GiB  x  23  F32  blk.*.hc_attn_write.weight
+   0.000 GiB  x  18  F32  blk.*.hc_ffn_read.weight
+   0.000 GiB  x  18  F32  blk.*.hc_ffn_write.weight
+   0.000 GiB  x  16  F32  blk.*.hc_moe_read.weight
+   0.000 GiB  x   1  F32  hc_head_read.weight
+TOPLAM 29.12 GiB
+_exps toplam 25.50 GiB ; digerleri 3.62 GiB

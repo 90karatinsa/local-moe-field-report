@@ -1,0 +1,28 @@
+TUNE-BASLADI 18/12/2026 13:27:22.62
+1/6 4544 MiB, share 0: 26.8 t/s
+2/6 4544 MiB, share 0.5: 32.4 t/s
+3/6 4544 MiB, share 0.95: 42.0 t/s
+4/6 13632 MiB, share 0: 49.2 t/s
+5/6 13632 MiB, share 0.5: 40.7 t/s
+6/6 13632 MiB, share 0.95: 45.1 t/s
+NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE-00001-of-00002.gguf: 45696 MiB of experts, CUDA0 23336 MiB free, cache up to 13654 MiB
+
+  cache MiB  share   t/s  hits
+       4544      0  26.8   84%
+       4544    0.5  32.4   83%
+       4544   0.95  42.0   79%
+      13632      0  49.2   95%
+      13632    0.5  40.7   93%
+      13632   0.95  45.1   92%
+
+machine: uploads 6.0 GiB/s, CPU 58.1 GiB/s, CPU part 3.69 ms, overlap 0.0 ms/GiB, rest 13.54 ms per token, fit within 3.3%
+
+predicted t/s, warm cache:
+  cache MiB     0   0.5   0.8    0.9   0.95   0.98
+       2240  13.8  19.8  28.5   33.5   36.8  39.1*
+       4544  19.3  25.5  34.3   38.9  41.8*   43.7
+       9088  31.0  35.6  43.1   46.6  48.5*   49.8
+      13632  43.8  44.1  49.4  51.6*   52.8   53.5
+
+recommended: --moe-cache-mib 13632 --moe-cache-cpu-share 0.9 (51.6 t/s, 43.8 with share 0)
+TUNE-EXIT 0 18/12/2026 13:37:22.45

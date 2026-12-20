@@ -1,0 +1,52 @@
+[
+ {
+  "settings": "old flags: -ncmoe 28 -lm none -t 6 -ub 4096",
+  "model": "NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "min_p": 0.005,
+   "top_k": 0
+  },
+  "elapsed_s": 491.79,
+  "requests": 34,
+  "requests_200": 34,
+  "structured_tool_calls": 57,
+  "malformed_tool_call_responses": 0,
+  "tests_run": 29,
+  "tests_failed": 0,
+  "decode_median_tok_s": 39.581,
+  "decode_median_by_wall_clock_tok_s": 39.68,
+  "decode_quarter_min_tok_s": 35.993,
+  "decode_quarter_max_tok_s": 40.249,
+  "prompt_tokens_range": [
+   20663,
+   24148
+  ]
+ },
+ {
+  "settings": "tuned: -cmoe --moe-cache-mib 13632 --moe-cache-cpu-share 0.9 -lm dio -t 14 -ub 4096",
+  "model": "NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE",
+  "sampling": {
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "min_p": 0.005,
+   "top_k": 0
+  },
+  "elapsed_s": 398.632,
+  "requests": 38,
+  "requests_200": 38,
+  "structured_tool_calls": 50,
+  "malformed_tool_call_responses": 0,
+  "tests_run": 29,
+  "tests_failed": 0,
+  "decode_median_tok_s": 44.331,
+  "decode_median_by_wall_clock_tok_s": 44.47,
+  "decode_quarter_min_tok_s": 36.821,
+  "decode_quarter_max_tok_s": 50.364,
+  "prompt_tokens_range": [
+   20441,
+   23234
+  ]
+ }
+]

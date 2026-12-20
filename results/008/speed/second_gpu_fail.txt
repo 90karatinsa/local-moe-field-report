@@ -1,0 +1,28 @@
+--- ncmoe=20 23:13:29
+llama-bench.exe : ggml_cuda_init: found 2 CUDA devices (Total VRAM: 32763 MiB):
+Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24575 MiB
+Device 1: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 9745.25 MiB on device 1: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 10218630656
+llama_model_load: error loading model: unable to allocate CUDA1 buffer
+llama_bench: error: failed to load model
+
+--- ncmoe=22 23:13:37
+llama-bench.exe : ggml_cuda_init: found 2 CUDA devices (Total VRAM: 32763 MiB):
+Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24575 MiB
+Device 1: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 9745.25 MiB on device 1: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 10218630656
+llama_model_load: error loading model: unable to allocate CUDA1 buffer
+llama_bench: error: failed to load model
+
+--- ncmoe=24 23:13:44
+llama-bench.exe : ggml_cuda_init: found 2 CUDA devices (Total VRAM: 32763 MiB):
+Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24575 MiB
+Device 1: NVIDIA GeForce RTX 4060 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 8187 MiB
+ggml_backend_cuda_buffer_type_alloc_buffer: allocating 9745.25 MiB on device 1: cudaMalloc failed: out of memory
+ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 10218630656
+llama_model_load: error loading model: unable to allocate CUDA1 buffer
+llama_bench: error: failed to load model
+
+# llama-bench: error: failed to load model (same for every ncmoe value tried: 20, 22, 24)

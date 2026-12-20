@@ -1,0 +1,537 @@
+setup,task,check,group,kind,passed
+starting code,03,T01,direct,behaviour,0
+starting code,03,T02,direct,behaviour,0
+starting code,03,T09,follow-on,behaviour,0
+starting code,03,T03,direct,behaviour,0
+starting code,03,T04,follow-on,behaviour,0
+starting code,03,T05,follow-on,behaviour,0
+starting code,03,T06,direct,behaviour,0
+starting code,03,T07,follow-on,behaviour,1
+starting code,03,T08,follow-on,behaviour,0
+starting code,03,E01,direct,behaviour,0
+starting code,03,E02,follow-on,behaviour,0
+starting code,03,E03,direct,behaviour,0
+starting code,03,E04,direct,behaviour,0
+starting code,03,E05,direct,behaviour,0
+starting code,03,K01,direct,behaviour,0
+starting code,03,K02,direct,behaviour,0
+starting code,03,K03,follow-on,behaviour,0
+starting code,03,G01,direct,behaviour,0
+starting code,03,G02,direct,behaviour,0
+starting code,03,G03,direct,behaviour,0
+starting code,03,G04,direct,behaviour,0
+starting code,03,S01,direct,behaviour,0
+starting code,03,S02,direct,behaviour,0
+starting code,03,S03,direct,behaviour,0
+starting code,03,S04,direct,behaviour,0
+starting code,03,S05,direct,behaviour,1
+starting code,03,S06,direct,behaviour,0
+starting code,03,Y01,follow-on,behaviour,0
+starting code,03,Y02,follow-on,behaviour,0
+starting code,03,Y03,follow-on,behaviour,0
+starting code,03,Y04,follow-on,behaviour,0
+starting code,03,Y07,follow-on,behaviour,0
+starting code,03,Y05,follow-on,behaviour,0
+starting code,03,Y06,follow-on,behaviour,0
+starting code,03,B01,direct,behaviour,0
+starting code,03,B02,follow-on,behaviour,0
+starting code,03,B03,follow-on,source,0
+starting code,03,W01,direct,behaviour,1
+starting code,03,X01,direct,source,1
+starting code,03,X02,direct,source,1
+starting code,03,X03,direct,source,1
+starting code,03,X04,direct,source,0
+starting code,10,K01,direct,behaviour,0
+starting code,10,K02,follow-on,behaviour,0
+starting code,10,K03,follow-on,behaviour,0
+starting code,10,K04,follow-on,behaviour,0
+starting code,10,K05,direct,behaviour,1
+starting code,10,K06,follow-on,behaviour,1
+starting code,10,K07,direct,behaviour,0
+starting code,10,K08,direct,behaviour,0
+starting code,10,K09,direct,behaviour,0
+starting code,10,K10,direct,behaviour,1
+starting code,10,K11,follow-on,behaviour,1
+starting code,10,K12,follow-on,behaviour,1
+starting code,10,K13,follow-on,behaviour,1
+starting code,10,K14,follow-on,behaviour,1
+starting code,10,K15,follow-on,behaviour,1
+starting code,10,K16,direct,behaviour,1
+starting code,10,K17,direct,behaviour,1
+starting code,10,K18,direct,behaviour,1
+starting code,10,K19,direct,behaviour,1
+starting code,10,K20,direct,behaviour,1
+starting code,10,K21,follow-on,behaviour,1
+starting code,10,X01,direct,source,1
+starting code,10,X02,direct,source,1
+starting code,10,X03,direct,source,1
+starting code,10,X04,direct,source,0
+Flash-Next Gyro-L,03,T01,direct,behaviour,1
+Flash-Next Gyro-L,03,T02,direct,behaviour,1
+Flash-Next Gyro-L,03,T09,follow-on,behaviour,1
+Flash-Next Gyro-L,03,T03,direct,behaviour,1
+Flash-Next Gyro-L,03,T04,follow-on,behaviour,1
+Flash-Next Gyro-L,03,T05,follow-on,behaviour,1
+Flash-Next Gyro-L,03,T06,direct,behaviour,1
+Flash-Next Gyro-L,03,T07,follow-on,behaviour,1
+Flash-Next Gyro-L,03,T08,follow-on,behaviour,1
+Flash-Next Gyro-L,03,E01,direct,behaviour,1
+Flash-Next Gyro-L,03,E02,follow-on,behaviour,1
+Flash-Next Gyro-L,03,E03,direct,behaviour,1
+Flash-Next Gyro-L,03,E04,direct,behaviour,1
+Flash-Next Gyro-L,03,E05,direct,behaviour,1
+Flash-Next Gyro-L,03,K01,direct,behaviour,1
+Flash-Next Gyro-L,03,K02,direct,behaviour,0
+Flash-Next Gyro-L,03,K03,follow-on,behaviour,1
+Flash-Next Gyro-L,03,G01,direct,behaviour,1
+Flash-Next Gyro-L,03,G02,direct,behaviour,1
+Flash-Next Gyro-L,03,G03,direct,behaviour,1
+Flash-Next Gyro-L,03,G04,direct,behaviour,1
+Flash-Next Gyro-L,03,S01,direct,behaviour,1
+Flash-Next Gyro-L,03,S02,direct,behaviour,1
+Flash-Next Gyro-L,03,S03,direct,behaviour,1
+Flash-Next Gyro-L,03,S04,direct,behaviour,1
+Flash-Next Gyro-L,03,S05,direct,behaviour,1
+Flash-Next Gyro-L,03,S06,direct,behaviour,1
+Flash-Next Gyro-L,03,Y01,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y02,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y03,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y04,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y07,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y05,follow-on,behaviour,1
+Flash-Next Gyro-L,03,Y06,follow-on,behaviour,1
+Flash-Next Gyro-L,03,B01,direct,behaviour,1
+Flash-Next Gyro-L,03,B02,follow-on,behaviour,1
+Flash-Next Gyro-L,03,B03,follow-on,source,1
+Flash-Next Gyro-L,03,W01,direct,behaviour,1
+Flash-Next Gyro-L,03,X01,direct,source,1
+Flash-Next Gyro-L,03,X02,direct,source,1
+Flash-Next Gyro-L,03,X03,direct,source,1
+Flash-Next Gyro-L,03,X04,direct,source,1
+Flash-Next Gyro-L,10,K01,direct,behaviour,0
+Flash-Next Gyro-L,10,K02,follow-on,behaviour,0
+Flash-Next Gyro-L,10,K03,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K04,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K05,direct,behaviour,1
+Flash-Next Gyro-L,10,K06,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K07,direct,behaviour,0
+Flash-Next Gyro-L,10,K08,direct,behaviour,1
+Flash-Next Gyro-L,10,K09,direct,behaviour,0
+Flash-Next Gyro-L,10,K10,direct,behaviour,1
+Flash-Next Gyro-L,10,K11,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K12,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K13,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K14,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K15,follow-on,behaviour,1
+Flash-Next Gyro-L,10,K16,direct,behaviour,1
+Flash-Next Gyro-L,10,K17,direct,behaviour,1
+Flash-Next Gyro-L,10,K18,direct,behaviour,1
+Flash-Next Gyro-L,10,K19,direct,behaviour,1
+Flash-Next Gyro-L,10,K20,direct,behaviour,1
+Flash-Next Gyro-L,10,K21,follow-on,behaviour,1
+Flash-Next Gyro-L,10,X01,direct,source,1
+Flash-Next Gyro-L,10,X02,direct,source,1
+Flash-Next Gyro-L,10,X03,direct,source,1
+Flash-Next Gyro-L,10,X04,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T02,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T09,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T03,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T04,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T05,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T06,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T07,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,T08,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,E01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,E02,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,E03,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,E04,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,E05,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,K01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,K02,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,K03,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,G01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,G02,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,G03,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,G04,direct,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S02,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S03,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S04,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S05,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,S06,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y01,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y02,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y03,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y04,follow-on,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y07,follow-on,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y05,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,Y06,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,B01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,B02,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,B03,follow-on,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,W01,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,X01,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,X02,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,X03,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,X04,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K01,direct,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K02,follow-on,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K03,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K04,follow-on,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K05,direct,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K06,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K07,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K08,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K09,direct,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K10,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K11,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K12,follow-on,behaviour,0
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K13,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K14,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K15,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K16,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K17,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K18,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K19,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K20,direct,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,K21,follow-on,behaviour,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,X01,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,X02,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,X03,direct,source,1
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,X04,direct,source,1
+Qwen4 Gyro-L run 1,03,T01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,T02,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,T09,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,T03,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,T04,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,T05,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,T06,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,T07,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,T08,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,E01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,E02,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,E03,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,E04,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,E05,direct,behaviour,0
+Qwen4 Gyro-L run 1,03,K01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,K02,direct,behaviour,0
+Qwen4 Gyro-L run 1,03,K03,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,G01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,G02,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,G03,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,G04,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S02,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S03,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S04,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S05,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,S06,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,Y01,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,03,Y02,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,03,Y03,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,03,Y04,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,03,Y07,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,03,Y05,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,Y06,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,B01,direct,behaviour,0
+Qwen4 Gyro-L run 1,03,B02,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,03,B03,follow-on,source,1
+Qwen4 Gyro-L run 1,03,W01,direct,behaviour,1
+Qwen4 Gyro-L run 1,03,X01,direct,source,1
+Qwen4 Gyro-L run 1,03,X02,direct,source,1
+Qwen4 Gyro-L run 1,03,X03,direct,source,1
+Qwen4 Gyro-L run 1,03,X04,direct,source,1
+Qwen4 Gyro-L run 1,10,K01,direct,behaviour,0
+Qwen4 Gyro-L run 1,10,K02,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,10,K03,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,10,K04,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,10,K05,direct,behaviour,0
+Qwen4 Gyro-L run 1,10,K06,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,K07,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K08,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K09,direct,behaviour,0
+Qwen4 Gyro-L run 1,10,K10,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K11,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,K12,follow-on,behaviour,0
+Qwen4 Gyro-L run 1,10,K13,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,K14,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,K15,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,K16,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K17,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K18,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K19,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K20,direct,behaviour,1
+Qwen4 Gyro-L run 1,10,K21,follow-on,behaviour,1
+Qwen4 Gyro-L run 1,10,X01,direct,source,1
+Qwen4 Gyro-L run 1,10,X02,direct,source,1
+Qwen4 Gyro-L run 1,10,X03,direct,source,1
+Qwen4 Gyro-L run 1,10,X04,direct,source,1
+Qwen4 Gyro-L run 2,03,T01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,T02,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,T09,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,T03,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,T04,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,T05,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,T06,direct,behaviour,1
+Qwen4 Gyro-L run 2,03,T07,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,03,T08,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,E01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,E02,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,E03,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,E04,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,E05,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,K01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,K02,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,K03,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,G01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,G02,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,G03,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,G04,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,S01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,S02,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,S03,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,S04,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,S05,direct,behaviour,1
+Qwen4 Gyro-L run 2,03,S06,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,Y01,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y02,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y03,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y04,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y07,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y05,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,Y06,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,B01,direct,behaviour,0
+Qwen4 Gyro-L run 2,03,B02,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,03,B03,follow-on,source,0
+Qwen4 Gyro-L run 2,03,W01,direct,behaviour,1
+Qwen4 Gyro-L run 2,03,X01,direct,source,1
+Qwen4 Gyro-L run 2,03,X02,direct,source,1
+Qwen4 Gyro-L run 2,03,X03,direct,source,1
+Qwen4 Gyro-L run 2,03,X04,direct,source,1
+Qwen4 Gyro-L run 2,10,K01,direct,behaviour,0
+Qwen4 Gyro-L run 2,10,K02,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,10,K03,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K04,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K05,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K06,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,10,K07,direct,behaviour,0
+Qwen4 Gyro-L run 2,10,K08,direct,behaviour,0
+Qwen4 Gyro-L run 2,10,K09,direct,behaviour,0
+Qwen4 Gyro-L run 2,10,K10,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K11,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K12,follow-on,behaviour,0
+Qwen4 Gyro-L run 2,10,K13,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K14,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K15,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,K16,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K17,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K18,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K19,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K20,direct,behaviour,1
+Qwen4 Gyro-L run 2,10,K21,follow-on,behaviour,1
+Qwen4 Gyro-L run 2,10,X01,direct,source,1
+Qwen4 Gyro-L run 2,10,X02,direct,source,1
+Qwen4 Gyro-L run 2,10,X03,direct,source,1
+Qwen4 Gyro-L run 2,10,X04,direct,source,1
+Sonnet (cloud reference),03,T01,direct,behaviour,1
+Sonnet (cloud reference),03,T02,direct,behaviour,1
+Sonnet (cloud reference),03,T09,follow-on,behaviour,1
+Sonnet (cloud reference),03,T03,direct,behaviour,1
+Sonnet (cloud reference),03,T04,follow-on,behaviour,1
+Sonnet (cloud reference),03,T05,follow-on,behaviour,1
+Sonnet (cloud reference),03,T06,direct,behaviour,1
+Sonnet (cloud reference),03,T07,follow-on,behaviour,1
+Sonnet (cloud reference),03,T08,follow-on,behaviour,1
+Sonnet (cloud reference),03,E01,direct,behaviour,1
+Sonnet (cloud reference),03,E02,follow-on,behaviour,1
+Sonnet (cloud reference),03,E03,direct,behaviour,1
+Sonnet (cloud reference),03,E04,direct,behaviour,1
+Sonnet (cloud reference),03,E05,direct,behaviour,1
+Sonnet (cloud reference),03,K01,direct,behaviour,1
+Sonnet (cloud reference),03,K02,direct,behaviour,1
+Sonnet (cloud reference),03,K03,follow-on,behaviour,1
+Sonnet (cloud reference),03,G01,direct,behaviour,1
+Sonnet (cloud reference),03,G02,direct,behaviour,1
+Sonnet (cloud reference),03,G03,direct,behaviour,1
+Sonnet (cloud reference),03,G04,direct,behaviour,1
+Sonnet (cloud reference),03,S01,direct,behaviour,1
+Sonnet (cloud reference),03,S02,direct,behaviour,1
+Sonnet (cloud reference),03,S03,direct,behaviour,1
+Sonnet (cloud reference),03,S04,direct,behaviour,1
+Sonnet (cloud reference),03,S05,direct,behaviour,1
+Sonnet (cloud reference),03,S06,direct,behaviour,1
+Sonnet (cloud reference),03,Y01,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y02,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y03,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y04,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y07,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y05,follow-on,behaviour,1
+Sonnet (cloud reference),03,Y06,follow-on,behaviour,1
+Sonnet (cloud reference),03,B01,direct,behaviour,1
+Sonnet (cloud reference),03,B02,follow-on,behaviour,1
+Sonnet (cloud reference),03,B03,follow-on,source,1
+Sonnet (cloud reference),03,W01,direct,behaviour,1
+Sonnet (cloud reference),03,X01,direct,source,1
+Sonnet (cloud reference),03,X02,direct,source,1
+Sonnet (cloud reference),03,X03,direct,source,1
+Sonnet (cloud reference),03,X04,direct,source,1
+Sonnet (cloud reference),10,K01,direct,behaviour,1
+Sonnet (cloud reference),10,K02,follow-on,behaviour,1
+Sonnet (cloud reference),10,K03,follow-on,behaviour,1
+Sonnet (cloud reference),10,K04,follow-on,behaviour,1
+Sonnet (cloud reference),10,K05,direct,behaviour,1
+Sonnet (cloud reference),10,K06,follow-on,behaviour,1
+Sonnet (cloud reference),10,K07,direct,behaviour,1
+Sonnet (cloud reference),10,K08,direct,behaviour,1
+Sonnet (cloud reference),10,K09,direct,behaviour,1
+Sonnet (cloud reference),10,K10,direct,behaviour,1
+Sonnet (cloud reference),10,K11,follow-on,behaviour,1
+Sonnet (cloud reference),10,K12,follow-on,behaviour,1
+Sonnet (cloud reference),10,K13,follow-on,behaviour,1
+Sonnet (cloud reference),10,K14,follow-on,behaviour,1
+Sonnet (cloud reference),10,K15,follow-on,behaviour,1
+Sonnet (cloud reference),10,K16,direct,behaviour,1
+Sonnet (cloud reference),10,K17,direct,behaviour,1
+Sonnet (cloud reference),10,K18,direct,behaviour,1
+Sonnet (cloud reference),10,K19,direct,behaviour,1
+Sonnet (cloud reference),10,K20,direct,behaviour,1
+Sonnet (cloud reference),10,K21,follow-on,behaviour,1
+Sonnet (cloud reference),10,X01,direct,source,1
+Sonnet (cloud reference),10,X02,direct,source,1
+Sonnet (cloud reference),10,X03,direct,source,1
+Sonnet (cloud reference),10,X04,direct,source,1
+Mistral 5 Nano run 1,03,T01,direct,behaviour,1
+Mistral 5 Nano run 1,03,T02,direct,behaviour,1
+Mistral 5 Nano run 1,03,T09,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,T03,direct,behaviour,1
+Mistral 5 Nano run 1,03,T04,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,T05,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,T06,direct,behaviour,1
+Mistral 5 Nano run 1,03,T07,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,T08,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,E01,direct,behaviour,1
+Mistral 5 Nano run 1,03,E02,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,E03,direct,behaviour,1
+Mistral 5 Nano run 1,03,E04,direct,behaviour,1
+Mistral 5 Nano run 1,03,E05,direct,behaviour,1
+Mistral 5 Nano run 1,03,K01,direct,behaviour,1
+Mistral 5 Nano run 1,03,K02,direct,behaviour,1
+Mistral 5 Nano run 1,03,K03,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,G01,direct,behaviour,1
+Mistral 5 Nano run 1,03,G02,direct,behaviour,1
+Mistral 5 Nano run 1,03,G03,direct,behaviour,1
+Mistral 5 Nano run 1,03,G04,direct,behaviour,1
+Mistral 5 Nano run 1,03,S01,direct,behaviour,1
+Mistral 5 Nano run 1,03,S02,direct,behaviour,1
+Mistral 5 Nano run 1,03,S03,direct,behaviour,1
+Mistral 5 Nano run 1,03,S04,direct,behaviour,1
+Mistral 5 Nano run 1,03,S05,direct,behaviour,1
+Mistral 5 Nano run 1,03,S06,direct,behaviour,1
+Mistral 5 Nano run 1,03,Y01,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y02,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y03,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y04,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y07,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y05,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,Y06,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,B01,direct,behaviour,0
+Mistral 5 Nano run 1,03,B02,follow-on,behaviour,1
+Mistral 5 Nano run 1,03,B03,follow-on,source,1
+Mistral 5 Nano run 1,03,W01,direct,behaviour,1
+Mistral 5 Nano run 1,03,X01,direct,source,1
+Mistral 5 Nano run 1,03,X02,direct,source,1
+Mistral 5 Nano run 1,03,X03,direct,source,1
+Mistral 5 Nano run 1,03,X04,direct,source,1
+Mistral 5 Nano run 1,10,K01,direct,behaviour,1
+Mistral 5 Nano run 1,10,K02,follow-on,behaviour,0
+Mistral 5 Nano run 1,10,K03,follow-on,behaviour,0
+Mistral 5 Nano run 1,10,K04,follow-on,behaviour,0
+Mistral 5 Nano run 1,10,K05,direct,behaviour,1
+Mistral 5 Nano run 1,10,K06,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,K07,direct,behaviour,1
+Mistral 5 Nano run 1,10,K08,direct,behaviour,1
+Mistral 5 Nano run 1,10,K09,direct,behaviour,1
+Mistral 5 Nano run 1,10,K10,direct,behaviour,1
+Mistral 5 Nano run 1,10,K11,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,K12,follow-on,behaviour,0
+Mistral 5 Nano run 1,10,K13,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,K14,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,K15,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,K16,direct,behaviour,1
+Mistral 5 Nano run 1,10,K17,direct,behaviour,1
+Mistral 5 Nano run 1,10,K18,direct,behaviour,1
+Mistral 5 Nano run 1,10,K19,direct,behaviour,1
+Mistral 5 Nano run 1,10,K20,direct,behaviour,1
+Mistral 5 Nano run 1,10,K21,follow-on,behaviour,1
+Mistral 5 Nano run 1,10,X01,direct,source,1
+Mistral 5 Nano run 1,10,X02,direct,source,1
+Mistral 5 Nano run 1,10,X03,direct,source,1
+Mistral 5 Nano run 1,10,X04,direct,source,1
+Mistral 5 Nano run 2,03,T01,direct,behaviour,1
+Mistral 5 Nano run 2,03,T02,direct,behaviour,1
+Mistral 5 Nano run 2,03,T09,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,T03,direct,behaviour,1
+Mistral 5 Nano run 2,03,T04,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,T05,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,T06,direct,behaviour,1
+Mistral 5 Nano run 2,03,T07,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,T08,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,E01,direct,behaviour,1
+Mistral 5 Nano run 2,03,E02,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,E03,direct,behaviour,1
+Mistral 5 Nano run 2,03,E04,direct,behaviour,1
+Mistral 5 Nano run 2,03,E05,direct,behaviour,1
+Mistral 5 Nano run 2,03,K01,direct,behaviour,1
+Mistral 5 Nano run 2,03,K02,direct,behaviour,1
+Mistral 5 Nano run 2,03,K03,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,G01,direct,behaviour,1
+Mistral 5 Nano run 2,03,G02,direct,behaviour,1
+Mistral 5 Nano run 2,03,G03,direct,behaviour,1
+Mistral 5 Nano run 2,03,G04,direct,behaviour,1
+Mistral 5 Nano run 2,03,S01,direct,behaviour,1
+Mistral 5 Nano run 2,03,S02,direct,behaviour,1
+Mistral 5 Nano run 2,03,S03,direct,behaviour,1
+Mistral 5 Nano run 2,03,S04,direct,behaviour,1
+Mistral 5 Nano run 2,03,S05,direct,behaviour,1
+Mistral 5 Nano run 2,03,S06,direct,behaviour,1
+Mistral 5 Nano run 2,03,Y01,follow-on,behaviour,0
+Mistral 5 Nano run 2,03,Y02,follow-on,behaviour,0
+Mistral 5 Nano run 2,03,Y03,follow-on,behaviour,0
+Mistral 5 Nano run 2,03,Y04,follow-on,behaviour,0
+Mistral 5 Nano run 2,03,Y07,follow-on,behaviour,0
+Mistral 5 Nano run 2,03,Y05,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,Y06,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,B01,direct,behaviour,0
+Mistral 5 Nano run 2,03,B02,follow-on,behaviour,1
+Mistral 5 Nano run 2,03,B03,follow-on,source,1
+Mistral 5 Nano run 2,03,W01,direct,behaviour,1
+Mistral 5 Nano run 2,03,X01,direct,source,1
+Mistral 5 Nano run 2,03,X02,direct,source,1
+Mistral 5 Nano run 2,03,X03,direct,source,1
+Mistral 5 Nano run 2,03,X04,direct,source,1
+Mistral 5 Nano run 2,10,K01,direct,behaviour,0
+Mistral 5 Nano run 2,10,K02,follow-on,behaviour,0
+Mistral 5 Nano run 2,10,K03,follow-on,behaviour,0
+Mistral 5 Nano run 2,10,K04,follow-on,behaviour,0
+Mistral 5 Nano run 2,10,K05,direct,behaviour,0
+Mistral 5 Nano run 2,10,K06,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,K07,direct,behaviour,1
+Mistral 5 Nano run 2,10,K08,direct,behaviour,1
+Mistral 5 Nano run 2,10,K09,direct,behaviour,0
+Mistral 5 Nano run 2,10,K10,direct,behaviour,1
+Mistral 5 Nano run 2,10,K11,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,K12,follow-on,behaviour,0
+Mistral 5 Nano run 2,10,K13,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,K14,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,K15,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,K16,direct,behaviour,1
+Mistral 5 Nano run 2,10,K17,direct,behaviour,1
+Mistral 5 Nano run 2,10,K18,direct,behaviour,1
+Mistral 5 Nano run 2,10,K19,direct,behaviour,1
+Mistral 5 Nano run 2,10,K20,direct,behaviour,1
+Mistral 5 Nano run 2,10,K21,follow-on,behaviour,1
+Mistral 5 Nano run 2,10,X01,direct,source,1
+Mistral 5 Nano run 2,10,X02,direct,source,1
+Mistral 5 Nano run 2,10,X03,direct,source,1
+Mistral 5 Nano run 2,10,X04,direct,source,1
