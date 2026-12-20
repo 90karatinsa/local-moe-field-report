@@ -7,7 +7,7 @@
    "requests": 76,
    "http_200": 76,
    "tool_definitions_pruned": "12 -> 8",
-   "effort": "medium -> medium (engine: high)"
+   "effort": "medium -> high (proxy effort table; engine received high)"
   },
   {
    "run": "run 1",
@@ -15,7 +15,7 @@
    "requests": 52,
    "http_200": 52,
    "tool_definitions_pruned": "14 -> 10",
-   "effort": "medium -> medium (engine: high)"
+   "effort": "medium -> high (proxy effort table; engine received high)"
   },
   {
    "run": "run 2",
@@ -23,7 +23,7 @@
    "requests": 54,
    "http_200": 54,
    "tool_definitions_pruned": "12 -> 8",
-   "effort": "medium -> medium (engine: high)"
+   "effort": "medium -> high (proxy effort table; engine received high)"
   },
   {
    "run": "run 2",
@@ -31,7 +31,7 @@
    "requests": 52,
    "http_200": 52,
    "tool_definitions_pruned": "14 -> 10",
-   "effort": "medium -> medium (engine: high)"
+   "effort": "medium -> high (proxy effort table; engine received high)"
   }
  ]
 }
