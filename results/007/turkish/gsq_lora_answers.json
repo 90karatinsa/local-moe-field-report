@@ -1,0 +1,171 @@
+[
+ {
+  "no": 1,
+  "istem": "Bir kafede çalışan arkadaşıma, müşteriye kibarca 'siparişiniz gecikecek' demesi için üç farklı cümle öner.",
+  "cevap": "Kafede çalışan arkadaşınız için üç farklı cümle önerisi:\n\n1. \"Siparişiniz biraz gecikecek, özür dilerim. Hazır olduğunda haber vereceğim.\"\n   En kısa ve net seçenek. Gecikmeyi doğrudan belirtir, özür diler ve müşteriye bir sonraki adım söyler.\n\n2. \"Siparişiniz için biraz daha beklemeniz gerekiyor, kusura bakmayın. Birazdan getiriyorum.\"\n   Daha yumuşak bir ton. \"Beklemeniz gerekiyor\" ifadesi, müşterinin sabrını varsayarak nazikçe iletir.\n\n3. \"Siparişiniz biraz gecikecek, mutfakta yoğunluk var. Sizi beklettiğim için özür dilerim.\"\n   Gecikmenin nedenini de belirtir. Bu, müşterinin \"neden?\" sorusunu sormasını engeller ve özrü daha samimi gösterir.\n\nHangisini seçmesi, kafedeki yoğunluğa ve müşterinin ruh haline göre değişebilir. Yoğun bir saatte 3. cümle, sakin bir saatte 1. cümle daha uygun olur.",
+  "sure": 2.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 2,
+  "istem": "Bir dikdörtgenin kısa kenarı 7,5 cm, uzun kenarı kısa kenarın 2,4 katı. Alanı ve çevresi kaç? Adım adım çöz.",
+  "cevap": "**Verilenler:**\n- Kısa kenar: 7,5 cm\n- Uzun kenar: kısa kenarın 2,4 katı\n\n**1. Adım: Uzun kenarı bulalım**\n\nUzun kenar = 7,5 × 2,4 = 18 cm\n\n**2. Adım: Alanı bulalım**\n\nAlan = kısa kenar × uzun kenar\nAlan = 7,5 × 18 = 135 cm²\n\n**3. Adım: Çevreyi bulalım**\n\nÇevre = 2 × (kısa kenar + uzun kenar)\nÇevre = 2 × (7,5 + 18) = 2 × 25,5 = 51 cm\n\n**Sonuç:** Alan 135 cm², çevre 51 cm'dir.",
+  "sure": 1.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ç",
+   "ç",
+   "ı"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 3,
+  "istem": "Mekanik bir klavyede anahtarın nasıl çalıştığını kısaca Türkçe anlat.",
+  "cevap": "Mekanik bir klavyede her tuşun altında ayrı bir anahtar (switch) bulunur. Anahtarın temel parçaları şunlardır:\n\n- **Gövde (housing):** Anahtarı koruyan plastik kutu.\n- **Sürgü (stem):** Tuşun bastırdığı, yukarı-aşağı hareket eden parça.\n- **Yay:** Sürgüyü bastırdıktan sonra eski konumuna geri iten parça.\n- **İki metal kontak:** Elektrik devresini kapatan/açan temas noktaları.\n\n**Nasıl çalışır?**\n1. Tuşa bastırınca sürgü aşağı iner.\n2. Sürgünün üzerindeki plastik yüzey, yaylı metal kontakları birbirine bastırır ve devre kapanır.\n3. Klavyenin kontrolcüsü bu kapanmayı algılar ve hangi tuşun basıldığını anlar.\n4. Tuşu bırakınca yay sürgüyü yukarı iter, kontaklar ayrılır ve devre açılır.\n\n**Anahtar türleri:**\n- **Lineer:** Yolda hiçbir direnç ya da ses yok, düzgün hareket.\n- **Taktiksel:** Belirli bir noktada küçük bir \"tık\" hissi ve hafif ses.\n- **Clicky:** Taktiksel gibi ama daha belirgin sesli bir tık.\n\nHer anahtarın bir **tetikleme noktası** (actuation point) vardır: Sürgü bu derinliğe inince tuş algılanır. Bazı anahtarlar bu noktayı ayarlanabilir.\n\nKısacası: tuşa basmak, iki metal parçayı birbirine değdirerek bir elektrik devresi kapatmak demektir.",
+  "sure": 5.1,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 4,
+  "istem": "Osmanlı'da 'Lale Devri' neden bu adı aldı? Dört cümleyle anlat.",
+  "cevap": "Lale Devri, 1718 Passarowitz Antlaşması ile başlayıp 1730'daki Patrona Halil isyanıyla sona eren, Sultan Ahmed III ve Sadrazam Nevşehirli Damat İbrahim Paşa döneminde yaşanmıştır. Uzun süren savaşların ardından gelen barış ortamı, saray ve halk arasında lüks, eğlenceli ve sanata düşkün bir yaşam kültürünü doğurmuştur. Bu dönemde lale, hem bahçelerde hem de kumaş, çini, mimari ve el yazması kitaplarda en çok kullanılan motif haline geldiği için dönem bu adla anılmıştır. Lale bahçeleri, lale biçimli köşkler ve sarayda düzenlenen balolar, dönemin bu zengin ve gösterişli karakterini simgeler.",
+  "sure": 4.0,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 5,
+  "istem": "Yarın yazılım mühendisliği iş görüşmem var. Nasıl hazırlanmalıyım? Kısa maddeler.",
+  "cevap": "**Bugün**\n\n- **Özgeçmişini gözden geçir:** Yazdığın her projeyi savunabilmelisin. Hangi teknolojiyi neden seçtin, hangi zorlukla karşılaştın, neyi farklı yapardın?\n- **Kodlama pratiği:** Sık sorulan konular: diziler, hash map, iki pointer, BFS/DFS, string işlemleri. Birkaç soruyu zaman tutarak çöz.\n- **Şirketi araştır:** Ürünleri, kullandıkları teknoloji yığını, son haberleri.\n- **Sorular hazırla:** Takım yapısı, kod incelemesi kültürü, ilk 6 ayda ne yapacaksın, teknik borç nasıl yönetiliyor?\n\n**Görüşme sırasında**\n\n- Soruyu duyunca hemen kod yazma; önce netleştir: girdi aralığı, boş durumlar, beklenen karmaşıklık.\n- Düşündüğünü sesli anlat. Değerlendiriciler için süreç, sonuçtan daha önemlidir.\n- Bilmediğin bir şey sorulursa \"bilmiyorum ama şöyle düşünürüm\" demek, uydurmaktan iyidir.\n- Kodu bitirdikten sonra örnek girdilerle kendin test et.\n\n**Görüşmeden önce**\n\n- Formatı netleştir: online mı, yüz yüze mi? Online ise kamera, mikrofon, bağlantı ve kod editörünü önceden test et.\n- Erken çık, acele etme.\n- İyi uyu. Zinde bir kafa, iyi bir kafa.\n\nBaşarılar!",
+  "sure": 5.6,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ö",
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "Ş",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 6,
+  "istem": "Şu Python kodunda sorun var mı, açıkla: def bul(liste, hedef):\n    for i in range(len(liste)):\n        if liste[i] == hedef:\n            return i",
+  "cevap": "Kod doğru çalışıyor: `liste` içinde `hedef` elemanının ilk indeksini bulur, eleman yoksa `None` döner.\n\nAma aynı işi daha kısa ve daha hızlı yapabilirsin:\n\n```python\ndef bul(liste, hedef):\n    return liste.index(hedef)\n```\n\n`list.index()` C'de yazılmış olduğu için döngüden çok daha hızlıdır. Tek fark: eleman bulunamazsa `ValueError` fırlatır, `None` dönmez. Eleman yoksa `None` dönmek istiyorsan:\n\n```python\ndef bul(liste, hedef):\n    try:\n        return liste.index(hedef)\n    except ValueError:\n        return None\n```\n\nBir de küçük bir not: fonksiyonun adı `bul` yerine `bul_index` gibi bir isim daha açıklayıcı olur.",
+  "sure": 2.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 7,
+  "istem": "Bir arkadaşıma doğum günü mesajı yazmama yardım et, esprili olsun.",
+  "cevap": "Birkaç seçenek, arkadaşının kişiliğine göre birini seçebilirsin:\n\n**Yaşla dalga geçen:**\n\"Yaşlandığını kabul etmen için bir sebep arıyordum, sonunda buldum: doğum günün. Ama merak etme, hâlâ aynı delilikteyiz, sadece daha yavaş koşuyoruz. İyi ki doğdun!\"\n\n**Kısa ve keskin:**\n\"Tek dileğim: bu yıl daha az para, daha çok kahve, daha az pişmanlık. İyi ki doğdun, iyi ki varım.\"\n\n**Sıcak ama esprili:**\n\"Seni tanıdığıma [X] yıl oldu ve hâlâ aynı günahları işliyoruz, sadece daha iyi planlıyoruz. Bu bir dostluk değil, bir suç ortağılığı. İyi ki doğdun!\"\n\n**Kutlama odaklı:**\n\"Bugün senin günün. Pastayı sen seç, ben de faturayı. Adalet böyle işler. İyi ki doğdun!\"\n\nArkadaşının bir huyu ya da ortak bir anısı varsa, son cümleye onu eklersen mesaj çok daha kişisel olur.",
+  "sure": 3.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 8,
+  "istem": "Güneş paneli verimliliği neden sıcakta düşer? Teknik ama anlaşılır anlat.",
+  "cevap": "## Kısa cevap\n\nGüneş paneli aslında bir ısı üreticisidir. Sıcaklık arttıkça panelin ürettiği **gerilim (voltaj)** düşer; akım çok az artar. Gerilim düşüşü akım artışını fazlasıyla geçtiği için toplam güç azalır.\n\n## Neden gerilim düşer?\n\nPanelin içindeki silikon hücre, ışığı elektrik enerjisine çeviren bir yarı iletken eşiği (p-n eklemi) kullanır. Bu eşiğin ürettiği voltaj, malzemenin **bant aralığına** ve **iç akımına** bağlıdır.\n\nSıcaklık artınca:\n\n1. **Bant aralığı hafifçe daralır.** Silikonun bant aralığı yaklaşık 1.12 eV'dan 1.10 eV'a iner. Bu, üretebileceği maksimum voltajı doğrudan düşürür.\n2. **Kendiliğinden oluşan elektronlar artar.** Sıcaklık artınca malzeme içinde serbest elektron-yarık çiftlerinin sayısı üstel olarak artar. Bu, hücrenin \"kaçak akımı\"nı (karanlık akımı) artırır.\n\nGerilim şu bağıntıyla belirlenir:\n\n$$V_{oc} \\approx \\frac{nkT}{q}\\ln\\left(\\frac{I_{ışık}}{I_{kaçak}} + 1\\right)$$\n\nSıcaklık artınca $I_{kaçak}$ üstel olarak büyür, logaritmanın içi küçülür. Sonuç: **her hücre için yaklaşık 2 mV voltaj kaybı, her °C'de.**\n\nAkım ise çok az artar (yaklaşık %0,05/°C), çünkü daralan bant aralığı daha uzun dalga boylu ışığı da yakalayabilir. Ama bu kazanç, voltaj kaybını telafi etmeye yetmez.\n\n## Sayısal örnek\n\n- Tipik bir monokristal panelin sıcaklık katsayısı: **−0,35 %/°C**\n- Panelin \"standart\" ölçüm sıcaklığı: **25 °C hücre sıcaklığı**\n- 35 °C hava sıcaklığında, güneş altında panelin arka yüzeyi 55–65 °C'ye ulaşabilir.\n- 60 °C'de: 35 °C'lik kayıp × 0,35 % ≈ **%12 güç kaybı**\n\nYani 400 W'lık bir panel, yazın öğle vaktinde 350 W civarı üretebilir.\n\n## Neden bu kadar ısınır?\n\nPanelin üzerine gelen ışığın yalnızca %20–22'si elektriğe dönüşür. Kalan %80'e yakını ısıya çevrilir. Bu yüzden:\n\n- **Havalandırma çok önemlidir.** Çatıya yapışık, altı havasız monte edilen paneller daha çok ısınır. Birkaç santimetre boşluk bırakmak ya da çatıya yükselterek monte etmek verimi artırır.\n- **Karanlık arka yüzey** daha çok ısı absorbe eder.\n\n## Pratik sonuçlar\n\n- **Soğuk ve güneşli günler en verimli günlerdir.** Kışın 0 °C'de panel 25 °C'nin altında çalışır ve güç artar.\n- **Panel seçimi:** Düşük sıcaklık katsayılı paneller (−0,29 %/°C gibi) sıcak iklimlerde daha iyi performans verir.\n- **Montaj:** Panelleri çatıya yakın değil, havalandırmalı şekilde monte edin.\n- **MPPT yükleyiciler** voltaj-sıcaklık ilişkisini hesaba katarak çalışma noktasını ayarlar.\n\nÖzetle: Panelin düşmanı sıcaklık değil, ışık yokluğu değil; **ışıkla birlikte gelen ısı**.",
+  "sure": 12.6,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ç",
+   "Ö",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 9,
+  "istem": "Kısa bir e-posta yaz: müşteriye projenin iki gün gecikeceğini bildir, özür dile.",
+  "cevap": "**Konu:** Proje Teslim Tarihi Hakkında Bilgilendirme\n\nSayın [Müşteri Adı],\n\nProjenizin teslim tarihiyle ilgili önemli bir güncelleme paylaşmak istiyoruz. Beklenmedik bir durum nedeniyle teslim tarihini iki gün ertelemek zorunda kaldık. Bu durumun sizin planlamanızı etkilediğinin farkındayız ve bunun için özür diliyoruz.\n\nYeni teslim tarihi [yeni tarih] olacaktır. Bu tarihte tüm çıktılar eksiksiz ve istediğiniz kalitede sunulacak. Süreç boyunca ilerlemeyi düzenli olarak sizinle paylaşacağız.\n\nHerhangi bir sorunuz olursa ya da bu gecikme sizin için önemli bir sorun oluşturuyorsa, lütfen bize ulaşın; birlikte çözüm yollarını konuşalım.\n\nAnlayışınız için teşekkür ederiz.\n\nSaygılarımızla,\n[Adınız]\n[Ünvanınız / Şirketiniz]\n[İletişim bilgileri]",
+  "sure": 3.0,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "Ş",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 10,
+  "istem": "Web sunucusu yazmak için Rust mı Go mu seçerdin, neden? Kısa tut.",
+  "cevap": "Go'yu seçerdim. Web sunucusu için Go'nun avantajları:\n\n- **Ekipman:** `net/http` ile tek dosyada çalışan bir sunucu yazabilirsiniz; framework gerekmez. Ekosistemde de olgun HTTP kütüphaneleri var.\n- **Eşzamanlılık:** Goroutine'ler ve kanal modeli, çok sayıda bağlantıyı yönetmeyi basit ve okunabilir kılar.\n- **Dağıtım:** Tek bir statik ikili. Docker imajı bile çok küçüktür.\n- **Hızlı geliştirme:** Derleme hızlı, kod okunabilir, yeni bir geliştirici hemen katkıda bulunabilir.\n\nRust'ı seçmek için şu durumlar var:\n\n- P99 gecikmesi kritikse (örneğin çok düşük gecikmeli bir API).\n- Bellek kullanımını ve donanım kaynaklarını çok sıkı kontrol etmeniz gerekiyorsa.\n- Ekip zaten Rust biliyorsa ve kod tabanı Rust ise.\n\nRust'ta `axum` veya `actix-web` ile de iyi sonuçlar alınır, ama öğrenme eğrisi ve derleme süresi, Go'nun sunduğu hız avantajını çoğu web projesinde geri alır.\n\nKısacası: standart bir web servisi için Go; gecikme veya kaynak kontrolü çok kritikse Rust.",
+  "sure": 4.4,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ }
+]

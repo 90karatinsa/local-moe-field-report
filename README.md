@@ -3,6 +3,8 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
+> **Note 007 (15 Dec 2026):** [Qwen4 Gyro-L on one RTX 3090: 212 tok/s at 53.6K tokens, then 34 and 8 of 42 on one task](notes/007-qwen4-gyro-l-3090.md). On the same replay Qwen4 Gyro-L answered 1.9× to 2.9× faster than Flash-Next Gyro-L and read the agent prompt 4.5× as fast. On two coding runs it passed 34 and 8 of 42 checks, and both patches passed their own tests. A Turkish LoRA won 6 of 10 blind pairs and raised refusals on the needle test.
+>
 > **Note 006 (14 Dec 2026):** [Gyro-L on one RTX 3090: 65 → 81 tok/s from three settings](notes/006-gyro-l-three-settings.md). We had capped Xolotl's CPU expert pool at nine workers. Three existing settings, no code changes, took warm follow-ups in a 48K-token conversation from 65 to 81 tok/s. With a 255K prompt, one of them made the total time longer.
 >
 > **Note 005 (12 Dec 2026):** [Six local coding setups, and the bug Tinfield could see when asked](notes/005-six-coding-setups-one-battery.md). Six models on one coding battery: none beat Tinfield-1 Compact on both tasks, Tinfield's own artifacts scored 33, 36 and 39 on Task 03, and system-prompt rules did not visibly move it.

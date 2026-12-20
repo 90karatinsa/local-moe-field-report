@@ -1,0 +1,163 @@
+[
+ {
+  "no": 1,
+  "istem": "Bir kafede çalışan arkadaşıma, müşteriye kibarca 'siparişiniz gecikecek' demesi için üç farklı cümle öner.",
+  "cevap": "**1. Kısa ve net:**\n\"Merhaba, siparişiniz biraz gecikecek gibi görünüyor. Ilgileniz için şimdiden teşekkür ederim.\"\n\n**2. Daha sıcak bir ton:**\n\"Biraz yoğunuzdan dolayı siparişiniz gecikecek, kusura bakmayın. Hazır olduğunda haber vereyim, isterseniz sizi bekletmeyeyim.\"\n\n**3. Alternatif sunan bir yaklaşım:**\n\"Siparişiniz birkaç dakika geç hazırlanacak. Acele etmemi isterseniz hemen hazırlıyorum, yoksa rahatça oturabilirsiniz — sizin için hangisi daha uygun?\"\n\nKüçük bir ipucu: \"gecikiyor\" yerine \"birkaç dakika gecikecek gibi\" demek belirsizliği azaltır; müşteri ne kadar bekleyeceğini bildiği için daha az rahatsız olur.",
+  "sure": 3.6,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 2,
+  "istem": "Bir dikdörtgenin kısa kenarı 7,5 cm, uzun kenarı kısa kenarın 2,4 katı. Alanı ve çevresi kaç? Adım adım çöz.",
+  "cevap": "## Verilenler\n\n- Kısa kenar: **7,5 cm**\n- Uzun kenar: kısa kenarın **2,4 katı**\n\n---\n\n## 1. Adım: Uzun kenarı bulalım\n\nUzun kenar = 7,5 × 2,4\n\nÇarpmayı yapalım:\n- 7,5 × 2,4 = 7,5 × 2 + 7,5 × 0,4\n- 7,5 × 2 = 15\n- 7,5 × 0,4 = 3\n- Toplam: 15 + 3 = **18 cm**\n\n**Uzun kenar = 18 cm**\n\n---\n\n## 2. Adım: Alanı bulalım\n\nDikdörtgenin alanı = uzun kenar × kısa kenar\n\n$$A = 18 \\times 7,5$$\n\n- 18 × 7 = 126\n- 18 × 0,5 = 9\n- Toplam: 126 + 9 = **135**\n\n**Alan = 135 cm²**\n\n---\n\n## 3. Adım: Çevreyi bulalım\n\nDikdörtgenin çevresi = 2 × (uzun kenar + kısa kenar)\n\n$$C = 2 \\times (18 + 7,5) = 2 \\times 25,5 = 51$$\n\n**Çevre = 51 cm**\n\n---\n\n## Sonuç\n\n| | Değer |\n|---|---|\n| Kısa kenar | 7,5 cm |\n| Uzun kenar | 18 cm |\n| **Alan** | **135 cm²** |\n| **Çevre** | **51 cm** |",
+  "sure": 2.7,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ç",
+   "ç",
+   "ö",
+   "ğ",
+   "ı"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 3,
+  "istem": "Mekanik bir klavyede anahtarın nasıl çalıştığını kısaca Türkçe anlat.",
+  "cevap": "## Mekanik Klavye Anahtarının Çalışma Prensibi\n\nMekanik bir anahtar (switch), aslında **yaylı, basit bir elektrik anahtarıdır**. Her tuşun altında bir tane bulunur.\n\n**Temel parçalar:**\n- **Gövde (üst + alt kapak):** Anahtarı korur, sürgitin dikey hareketini sınırlar\n- **Sürgit (stem):** Tuş kapağının bağlı olduğu hareketli parça\n- **Yay:** Tuş bırakıldığında sürgiti yukarı iten metal yay\n- **Kontaklar (yatay metal yapraklar):** İki ayrı iletken parça\n\n**Nasıl çalışır:**\n\n1. **Bekleme durumunda** iki metal kontak birbirinden uzaktır → devre açık, sinyal yok.\n2. **Tuşa basıldığında** sürgit aşağı iner ve yaylanma yapraklarını birbirine yaklaştırır.\n3. Belirlenen bir **tetikleme noktasında (actuation point, genelde ~2 mm derinlik)** kontaklar temas eder → devre kapanır.\n4. Klavyenin kontrolcüsü bu teması, tuşların bulunduğu **matris** üzerinden algılayıp ilgili karakteri USB/Bluetooth üzerinden bilgisayara gönderir.\n5. **Tuş bırakılınca** yay sürgiti geri iter, kontaklar ayrılır (genelde ~0,5 mm sonra \"reset\" noktası) ve tuş tekrar basılmaya hazır olur.\n\n**Tür farkı:** Sürgitin şekli ve yay yapısı hissiyatı belirler:\n- **Lineer (örn. Red):** Pürüzsüz, geri bildirim yok\n- **Dokunsal/Tactile (örn. Brown):** Tetiklemede küçük bir \"tümsek\" direnci\n- **Clicky (örn. Blue):** Ekstra bir parça ile sesli/duyulur tıklama\n\n**Avantajları:** Tek tuşta tek mekanizma olduğu için dayanıklıdır (50–100 milyon basma ömrü), her tuş ayrı hissedilebilir ve tek tek değiştirilebilir (hot-swap modellerde lehim gerekmez).",
+  "sure": 5.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ç",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 4,
+  "istem": "Osmanlı'da 'Lale Devri' neden bu adı aldı? Dört cümleyle anlat.",
+  "cevap": "**Lale Devri** (yaklaşık 1718 Passarowitz barışı – 1730 Patrona Halil isyanı), Sultan Ahmed III dönemi ve Sadrazam Nevşehirli Damat İbrahim Paşa'nın sadaretiyle geçen bir dönemdir. Bu yıllarda saray ve sadrazam himayesinde lale, İran'dan getirilerek İstanbul'da yaygın biçimde yetiştirilmeye başlanmış; zenginler bahçelerinde lale ekmiş, lale motifli çini ve kumaşlar, lale devri şenlikleri moda olmuştur. Lale, o dönemde statü ve refinedeliğin simgesi hâline geldiği için bu dönem \"lale\" ile anılmıştır; ayrıca \"lale\" sözcüğünün Arapça okunuşunun \"Allah\"ı andırması nedeniyle tasavvufi bir çağrışım da yapıldığı söylenir. Bu ad, dönemin kendisi tarafından değil, sonradan tarihçiler tarafından konmuş bir tabirdir; barış ortamında yayılan lüks, Avrupa elçilikleri, matbaa (1727) ve Barok üsluptaki mimari de bu dönemin diğer belirgin özellikleridir.",
+  "sure": 5.7,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 5,
+  "istem": "Yarın yazılım mühendisliği iş görüşmem var. Nasıl hazırlanmalıyım? Kısa maddeler.",
+  "cevap": "## Bu akşam (2-3 saat)\n\n- **İlanı ve şirketi incele:** Ürünleri, teknoloji yığını, blog/teknik yazıları, GitHub'ları. 3-5 cümlelik \"bu şirketi neden istiyorum\" notu çıkar.\n- **Kendi CV'ni tara:** Her maddeni savunabilirmisin? \"Bu projede senin rolün neydi, hangi zorluk çıktı, sonucu ne oldu?\"\n- **2-3 hikâye hazırla:** Bir teknik zorluk çözdüğün, bir çelişki/geri bildirim aldığın, bir hatayı düzelttiğin durum. Her biri: durum → senin eylemin → sonuç (rakamla).\n- **Uyuyarak çalış:** Son 2 saat kod yazmamak, sadece tekrar etmeye ayırmak yarın netlik kazandırır.\n\n## Teknik hazırlık\n\n- **Temel konuları tazele:** Veri yapıları ve karmaşıklık (O-notation), hash map/array/list trade-off'ları, temel OOP, HTTP/REST, SQL temel sorgular.\n- **1-2 problem çöz (sadece ısınma):** Easy seviye 2-3 soru, sesli düşünme pratiği için. Amaç yeni konu öğrenmek değil, akıcılık.\n- **Sistematik konuş:** Soruyu netleştir → örnek ver → yaklaşım söyle → kodla → test et → karmaşıklık. Sessiz kalmak en büyük risk.\n- **Sistemin tasarımı** için (mid/senior ise): cache, load balancer, veritabanı seçimi, ölçeklenme noktaları.\n- **Bilmediğin bir şey sorulursa:** \"Bilmiyorum ama şöyle düşünürüm...\" diyip mantığını anlat. Uydurmaktan çok daha iyi puan getirir.\n\n## Davranışsal\n\n- **STAR formatı** ile 5 hikâye prova et (2 dakikayı geçme).\n- **\"Neden bu şirketi/pozisyonu istiyorsun?\"** ve **\"5 yılda kendinde ne değişmiş olur?\"** sorularına kısa cevap yaz.\n- **Zayıflık sorusu:** Gerçek bir zayıflık + onu nasıl yönettiğin. \"Perfectionist\" klişesi geçme.\n\n## Senin soruların (mutlaka sor, 2-3 tane)\n\n- Bu pozisyondaki ilk 3 ayda başarı nasıl ölçülüyor?\n- Ekip kod review ve deploy sürecini nasıl işliyor?\n- Teknik borak ile yeni feature arasında denge nasıl kuruluyor?\n- Ekibin en çok tartıştığı teknik konu ne?\n\n## Yarın lojistik\n\n- Online ise: kamera/mikrofon testi, internet, sessiz oda, şarj, not defteri.\n- Yüz yüze ise: rota + 15-20 dk erken çık, kıyafet ekibin günlük stilinden bir tık resmi.\n- Yanına: CV'nin basılı kopyası, çözdüğün kod için kalem/kağıt.\n\nİstersen pozisyon seviyeni (junior/mid/senior), şirketin teknoloji yığınını ve görüşme formatını (teknik mi, davranışsal mı, pair programming mi) söyle — ona göre daha spesifik çalışmamayı planlayalım.",
+  "sure": 7.7,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 6,
+  "istem": "Şu Python kodunda sorun var mı, açıkla: def bul(liste, hedef):\n    for i in range(len(liste)):\n        if liste[i] == hedef:\n            return i",
+  "cevap": "## Kısa cevap\n\nKod sözdizimsel olarak doğru ve çalışır, ama **mantıksal bir eksiği var: hedef bulunamadığında hiçbir şey döndürmüyor.**\n\n## Sorunlar\n\n**1. Bulunamayan durum için dönüş yok (asıl hata)**\n\nDöngü biter ve fonksiyon görünmez şekilde `None` döndürür. Bu, çağıran kodda sessiz hatalara yol açar:\n\n```python\nsonuc = bul([1, 2, 3], 5)   # None\nsonuc + 1                  # TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'\n```\n\nDaha tehlikelisi, `-1` kontrolü yapan kod:\n\n```python\nif bul([1, 2, 3], 5) != -1:   # None != -1 → True, yani \"bulundu\" sanılır!\n    ...\n```\n\n**2. Daha Pythonic değil**\n\n`range(len(...))` yerine `enumerate` ya da yerleşik `in` / `index` kullanılabilir.\n\n**3. Küçük notlar**\n\n- `liste` çok genel bir isim; parametre adı niyeti belirtmiyor (örn. `sayilar`).\n- Type hint ve docstring yok.\n\n## Düzeltilmiş sürüm\n\n```python\ndef bul(liste: list, hedef) -> int:\n    \"\"\"hedefin liste içindeki ilk indeksini döndürür; yoksa -1.\"\"\"\n    for i, eleman in enumerate(liste):\n        if eleman == hedef:\n            return i\n    return -1\n```\n\nDaha kısa alternatifler:\n\n```python\ndef bul(liste, hedef):\n    try:\n        return liste.index(hedef)\n    except ValueError:\n        return -1\n```\n\n```python\ndef bul(liste, hedef):\n    return liste.index(hedef) if hedef in liste else -1   # iki geçiş yapar\n```\n\n> Not: `hedef in liste` ve `liste.index()` `==` kullanır, yani `True == 1` gibi durumlar eşit sayılır (`[1, True]` içinde `1` aranır → 0 döner). Bu davranışın istenmediği durumlarda `is` karşılaştırması gerekir.",
+  "sure": 5.6,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 7,
+  "istem": "Bir arkadaşıma doğum günü mesajı yazmama yardım et, esprili olsun.",
+  "cevap": "Elbette! Birkaç farklı tonda seçenek bırakıyorum — beğendiğini alıp kendine göre uyarlayabilirsin.\n\n**1. Klasik ama iğneleyici**\n> Doğum günün kutlu olsun! Bir yaş daha büyüdün ama olgunlaştığını kimse iddia edemiyor, o yüzden ilerleme oranımız düşük sayılıyor. Pastayı sakın tek başına yeme, mumları söndürürken panikle yangın çıkarma. 🎂\n\n**2. Abonelik metaforu**\n> Tebrikler, bir yıllık aboneliğin otomatik yenilendi. İptal etmek için \"Yaşanmışlıklar\" menüsüne girmen gerekiyor. Yeni dönemde de sağlık, para ve hiç ağlamayan bir gözler diliyorum! 🥳\n\n**3. Kısa ve vurucu (WhatsApp/SMS için)**\n> Doğum günün kutlu olsun! Yaşlanmak zorunda değilsin, sen sadece hep aynı yerde sayıyorsun. Mutlu yıllar! 🎉\n\n**4. Biraz daha samimi-esprili**\n> İyi ki doğmuşsun, yoksa bu dünyadaki moral ortalaması çok düşerdi. Nice mutlu yıllara — pastanın en büyük dilimini senin oldun sayılır, çünkü doğum günü senin. 😄\n\n**5. Yaş göndermeli (yakın arkadaşsan)**\n> Yeni yaşında dileğim: dizlerin ağrımasın, sabahları yorgun uyanma, ve o \"yarın spora başlıyorum\" cümlesini en az bir kez gerçekten uygulamak. Doğum günün kutlu olsun! 🎈\n\n**6. Biraz daha edebi-süslü**\n> Bir mum daha yanıyor, bir hikâye daha büyüyor. Umarım bu yaş; beklenmedik iyi haberler, gereksiz stres ve anlamsız tartışmalar açısından dengeli geçer. İyi ki varsın, iyi ki doğmuşsun!\n\n---\n\nDaha kişisel olsun istersen şunları söyle, ona göre yazayım: kaç yaşına giriyor, aranızdaki espri/takılma adları neler, hangi konularla dalga geçmek serbest (iş, spor, ilişkiler, yemek vb.)?",
+  "sure": 6.6,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 8,
+  "istem": "Güneş paneli verimliliği neden sıcakta düşer? Teknik ama anlaşılır anlat.",
+  "cevap": "## Kısa cevap\n\nGüneş paneli bir **ısı makinesi değil, bir voltaj cihazı**. Sıcaklık artınca yarı iletken malzemenin içindeki serbest elektron–deşik (karryer) sayısı kendiliğinden artıyor, bu da panelin \"boşta\" verebildiği voltajı (Voc) düşürüyor. Akım neredeyse hiç değişmediği için güç = V × I düşüyor.\n\n---\n\n## Fiziksel arka plan\n\n### 1. Panel bir p–n eklemidir (diyot)\n\nSilikon bir photovoltaik hücre, temelde büyük alanlı bir diyottur. Işık fotonlar elektronları bant geçişine (valans bandından iletken banda) kaldırır ve bu yükler diyotun iç elektrik alanı tarafından ayrılarak devreye itilir.\n\nKritik nokta: **elektronun aşması gereken enerji bariyeri (band aralığı, Si için ~1,12 eV)** ve **elektronun p–n ekleminde \"bulabildiği\" maksimum potansiyel fark** birbirine bağlıdır.\n\n### 2. Sıcaklık, kendiliğinden karryer üretir\n\nSıcaklık artınca termal titreşimler, ışık yokken bile bazı elektronların bant geçişini aşmasına yol açar. Bu \"kendiliğinden karryer\" derişimi üstel olarak artar:\n\n$$n_i^2 \\propto T^3 e^{-E_g/kT}$$\n\nYani 25 °C'de ihmal edilebilir olan bu sızıntı, 70 °C'de kat kat fazla olur.\n\n### 3. Sonuç: açık devre voltajı çöker\n\nHücrenin voltaj denklemi (Shockley):\n\n$$V_{oc} = \\frac{nkT}{q}\\ln\\!\\left(\\frac{I_{ph}}{I_0}+1\\right)$$\n\n- Baştaki $T$ çarpanı sıcaklıkla **artar** (küçük kazanç)\n- Ama $I_0$ (doyma/ters akım, yani sızıntı) sıcaklıkla **üstel olarak artar** ve logaritmanın içinde bölücü olarak durduğu için çok daha büyük kayıp yaratır\n\nNet etki: **Voc düşer.** Tipik değer: hücre başına yaklaşık **–2 mV/°C**, yani bağıl olarak **–0,3 %/°C**.\n\nEk olarak band aralığı da ısıyla hafifçe daralır (Varshni etkisi), bu akımı çok az artırsa da voltaj hesabını olumsuz etkiler.\n\n### 4. Akım ve dolgu faktörü\n\n- **Isc (kısa devre akımı):** sıcaklıkla çok hafif artar, ~**+0,05 %/°C**. Neredeyse ihmal edilebilir.\n- **Dolgu faktörü (FF):** sızıntı akımı ve shunt direncinin düşmesiyle hafif azalır.\n\nToplam: **Pmax sıcaklık katsayısı ≈ –0,35 %/°C** (modern PERC/heteroyüksiyon panellerde –0,29 %/°C, eski polikristal panellerde –0,45 %/°C).\n\n---\n\n## Sayıyla\n\nBir panel 25 °C'de (STC) 400 W üretsin, hücre sıcaklığı 65 °C'ye çıksın:\n\n$$\\Delta T = 40\\ ^\\circ\\text{C} \\Rightarrow 400 \\times (1 - 0{,}004 \\times 40) = 336\\ \\text{W}$$\n\nYani **%16 kayıp** — sadece ısıdan.\n\n### Kritik ayrım: hava sıcaklığı ≠ hücre sıcaklığı\n\nHücre, güne",
+  "sure": 12.2,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "length"
+ },
+ {
+  "no": 9,
+  "istem": "Kısa bir e-posta yaz: müşteriye projenin iki gün gecikeceğini bildir, özür dile.",
+  "cevap": "**Konu:** Proje Takvimi Hakkında Bilgilendirme\n\nSayın [Müşteri Adı],\n\nPlanlanan teslim tarihine ilişkin önemli bir güncelleme paylaşmak istedik. Karşılaştığımız teknik bir sorun nedeniyle proje tesliminin iki gün gecikeceğini, yeni tarihin [Yeni Tarih] olduğunu bildirmek isteriz.\n\nYaşanan gecikmeden dolayı sizden özür diliyoruz. Bu süreçte ekibimiz çalışmalara tam hız devam etmekte olup, kaliteden ödün vermeden teslimi tamamlamayı hedefliyoruz.\n\nSorularınız için benimle iletişime geçebilirsiniz. Anlayışınız için teşekkür ederiz.\n\nSaygılarımla,\n[Ad Soyad]\n[Ünvan / Şirket]\n[İletişim Bilgileri]",
+  "sure": 1.9,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "Ş",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 10,
+  "istem": "Web sunucusu yazmak için Rust mı Go mu seçerdin, neden? Kısa tut.",
+  "cevap": "**Go** — для большинства веб-сервисов.\n\nПочему:\n- `net/http` из коробки покрывает 90% задач: роутинг, middleware, таймауты, graceful shutdown.\n- Горутин + каналы дают простую конкурентность без `async`/`await` и Future-экосистемы.\n- Один статический бинарник, быстрый старт, простой Docker-образ.\n- Быстрая итерация: компилируется за секунды, код читается почти как псевдокод.\n- Зрелая экосистема (Gin, chi, Echo, grpc-go, pgx).\n\n**Rust** стоит брать, когда:\n- критичны p99-латентность и CPU (шлюзы, парсеры, стриминг);\n- нужен контроль памяти без GC-пауз;\n- команда уже знает Rust и есть запас времени на освоение.\n\nТогда стек: `axum` + `tokio` + `tower`, `sqlx` для БД.\n\nЦена Rust: дольше учится (владение, логифтаймы), больше бойлерплейта в обработке ошибок, медленная компиляция, выше риск «переоптимизировать не то».\n\n**Итог:** обычный CRUD/API/микросервисы → Go. Узкое место — производительность или конкретные требования к латентности → Rust. Разница в скорости разработки обычно перевешивает разницу в производительности.",
+  "sure": 4.0,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ }
+]

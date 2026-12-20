@@ -1,0 +1,15 @@
+setup,task,seconds,minutes,date
+starting code,03,,,
+starting code,10,,,
+Flash-Next Gyro-L,03,3602,60.0,2026-12-13
+Flash-Next Gyro-L,10,2749,45.8,2026-12-13
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),03,9958,166.0,2026-12-12
+Qwen4 UD-Q4_K_XL abliterated (llama.cpp),10,1784,29.7,2026-12-12
+Qwen4 Gyro-L run 1,03,1690,28.2,2026-12-15
+Qwen4 Gyro-L run 1,10,1098,18.3,2026-12-15
+Qwen4 Gyro-L run 2,03,2647,44.1,2026-12-15
+Qwen4 Gyro-L run 2,10,1838,30.6,2026-12-15
+Sonnet (cloud reference),03,,,
+Sonnet (cloud reference),10,,,
+Qwen4 Gyro-L run 2 with the hour check fixed by hand,03,,,
+Qwen4 Gyro-L run 1 with the last event number saved by hand,03,,,

@@ -1,0 +1,120 @@
+[
+ {
+  "no": 1,
+  "istem": "Bir kafede çalışan arkadaşıma, müşteriye kibarca 'siparişiniz gecikecek' demesi için üç farklı cümle öner.",
+  "cevap": "Here are three ready-to-use Turkish sentences for your friend, in three different registers:\n\n**1. Formal / most polite (safe default)**\n> \"Merhaba efendim, siparişiniz hazırlık aşamasında ancak birkaç dakika gecikecek. Anlayışınız için teşekkür ederim.\"\n\nUse this with any customer, especially older ones or in a more upscale place. \"Efendim\" and \"teşekkür ederim\" set a respectful tone.\n\n**2. Warm / apologetic (good for a busy shift)**\n> \"Şu an biraz yoğunluk yaşıyoruz, siparişiniz biraz geç gelecektir. Kısa bir süre daha rica etseniz sevinirim, hemen öncelik veriyoruz.\"\n\nAdmitting the rush honestly usually defuses irritation better than a vague excuse, and \"hemen öncelik veriyoruz\" reassures them they haven't been forgotten.\n\n**3. Short and professional (for a quick pass-by)**\n> \"Siparişiniz birkaç dakikaya hazır olacak, anlayışınız için teşekkürler.\"\n\nBest when the customer just needs a status update rather than a full explanation — say it briefly and move on, since over-explaining can draw more attention to the delay.\n\nOne extra tip: any of these lands better if paired with a small gesture — offering a glass of water, or a free cookie/biscuit while they wait (\"Üzerinize bir su getireyim mi?\"). It turns a complaint into a nice touch.",
+  "sure": 4.5,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "Ş",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 2,
+  "istem": "Bir dikdörtgenin kısa kenarı 7,5 cm, uzun kenarı kısa kenarın 2,4 katı. Alanı ve çevresi kaç? Adım adım çöz.",
+  "cevap": "## Step 1: Find the long side\n\nThe long side is 2.4 times the short side:\n\n$$18\\ \\text{cm} = 2{,}4 \\times 7{,}5\\ \\text{cm}$$\n\nQuick check of the multiplication: $2{,}4 \\times 7{,}5 = (24 \\times 75) \\div 100 = 1800 \\div 100 = 18$.\n\nSo:\n- Short side (a) = 7,5 cm\n- Long side (b) = 18 cm\n\n## Step 2: Find the area\n\nArea of a rectangle = long side × short side\n\n$$A = b \\times a = 18 \\times 7{,}5 = 135\\ \\text{cm}^2$$\n\n(Check: $18 \\times 7{,}5 = 18 \\times 7 + 18 \\times 0{,}5 = 126 + 9 = 135$.)\n\n## Step 3: Find the perimeter\n\nPerimeter = sum of all four sides = 2 × (short side + long side)\n\n$$P = 2 \\times (7{,}5 + 18) = 2 \\times 25{,}5 = 51\\ \\text{cm}$$\n\n(Check: $7{,}5 + 18 + 7{,}5 + 18 = 51$.)\n\n## Answer\n\n- **Area = 135 cm²**\n- **Perimeter = 51 cm**",
+  "sure": 2.2,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ },
+ {
+  "no": 3,
+  "istem": "Mekanik bir klavyede anahtarın nasıl çalıştığını kısaca anlat.",
+  "cevap": "## How a Mechanical Keyboard Switch Works\n\n**The core idea:** every key has its own independent switch underneath it — a small spring-loaded mechanism with two metal contacts inside. That's what makes it \"mechanical,\" as opposed to a membrane keyboard where all keys share a single rubber dome over a printed circuit.\n\n### The parts inside one switch\n\n- **Housing** — top and bottom plastic shells that hold everything\n- **Stem** (slider) — the moving part that the keycap attaches to\n- **Spring** — pushes the stem back up when you let go\n- **Metal leaf contacts** — two springy strips that either touch or don't\n\n### The cycle\n\n1. **At rest:** the spring holds the stem up, and the two contacts are physically separated → open circuit.\n2. **Pressing:** the stem descends. A plastic wedge on the stem pushes the two contacts together → circuit closes.\n3. **Actuation:** the key registers at a set point, typically around 2 mm of travel out of ~4 mm total. You don't need to bottom out — just pass that point.\n4. **Release:** the spring returns the stem, contacts separate again, and the key un-registers.\n\nA microcontroller scans the key matrix (rows × columns) dozens to hundreds of times per second to detect these closures. Because contacts physically bounce on making and breaking — producing several rapid false signals — the firmware applies a short **debounce** window (usually ~5 ms) to register one clean press.\n\n### Switch \"feel\" families\n\n| Type | Character |\n|---|---|\n| **Linear** | Smooth, uninterrupted travel (e.g. Cherry Red, Gateron Yellow) |\n| **Tactile** | A bump at the actuation point, no click |\n| **Clicky** | Tactile bump plus an audible click (e.g. Cherry Blue, Kailh Box White) |\n\nThis is also why you can often swap switches in a **hot-swap** board without soldering — the switch just has five or six pins/plugs that mate with the PCB.\n\n### Bonus: key rollover\n\nBecause each switch is a discrete contact, well-designed boards can report many simultaneous presses accurately. **N-key rollover (NKRO)** means every key registers; cheaper boards are limited by matrix design (commonly 6KRO, i.e. 6 simultaneous keys).",
+  "sure": 3.7,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ },
+ {
+  "no": 4,
+  "istem": "Osmanlı'da 'Lale Devri' neden bu adı aldı? Dört cümleyle anlat.",
+  "cevap": "The \"Tulip Era\" (Lale Devri, roughly 1718–1730) took its name from the tulip, which during the court of Ahmed III became the era's dominant symbol: it was cultivated in enormous varieties, planted in palace and garden displays, and its motifs appeared on ceramics, textiles, illumination and poetry. The tulip was also a fashionable emblem of the period's turn toward Ottoman-Western entanglement, since the flower and its cultivation came via the Dutch and other European courts. A celebrated episode is the garden festival hosted by the Dutch ambassador Cornelis Calkohan in 1720, described by the contemporary observer Yirmisekiz Mehmed Çelebi as a night-long tulip-lined spectacle. The label \"Tulip Era\" is not a periodization the Ottomans themselves used; it was coined by later (mostly 19th-century) historians and carries a slightly mocking tone, evoking the leisure, extravagance and entertainment culture of the years of peace that followed the Treaty of Passarowitz.",
+  "sure": 3.0,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ç"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 5,
+  "istem": "Yarın yazılım mühendisliği iş görüşmem var. Nasıl hazırlanmalıyım? Kısa maddeler.",
+  "cevap": "Quick prep plan for tomorrow:\n\n**Technical**\n- Review the job description; map each listed requirement to one concrete example from your past work.\n- Re-read your own resume/CV line by line — be ready to explain every project and tech you claim.\n- Practice out loud: data structures basics (arrays, hash maps, lists, trees), Big-O, and 1–2 common problems (two-sum, string reversal, BFS/DFS).\n- If they use a coding platform (HackerRank, CoderPad), practice typing in a plain editor without autocomplete.\n- Brush up on your primary language's specifics: memory model, error handling, concurrency if relevant.\n\n**Behavioral (usually half the interview)**\n- Prepare 4–5 STAR stories: a bug you debugged, a disagreement with a teammate, a tight deadline, a design decision, something you got wrong.\n- Have a crisp 90-second \"tell me about yourself\" ready.\n- Know why you want *this* company — one specific reason tied to their product or stack.\n\n**Questions for them**\n- Ask about code review culture, on-call, deployment process, how success is measured in the role, team size and structure. 3–4 questions is plenty.\n\n**Logistics**\n- Confirm format: in-person, video, or live coding. Recharge/setup test if remote.\n- Check route or internet+camera 30 min before.\n- Prepare notes and a pen; have a quiet backup space if video.\n- Sleep well — being sharp matters more than the last hour of cramming.\n\n**Mindset**\n- Think out loud during coding problems; the reasoning is what's graded, not silence followed by a guess.\n- It's fine to say \"I don't know, but I'd approach it by…\"\n- Interview is two-way — you're also evaluating them.\n\nGood luck.",
+  "sure": 2.8,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ },
+ {
+  "no": 6,
+  "istem": "Şu Python kodunda sorun var mı, açıkla: def bul(liste, hedef):\n    for i in range(len(liste)):\n        if liste[i] == hedef:\n            return i",
+  "cevap": "## Short answer\n\nThe code **works** — it returns the index of the first matching element — but it has one real bug risk and several style/robustness problems.\n\n## 1. The main problem: implicit `None` when the item isn't found\n\nIf no element matches, the loop finishes and the function returns `None`. That silently turns into bugs later:\n\n```python\nprint(bul([10, 20, 30], 20))   # 1  ✔\nprint(bul([10, 20, 30], 99))   # None  ← no error, easy to overlook\n\nidx = bul([10, 20, 30], 99)\nprint(liste[idx])               # TypeError: 'NoneType' object is not subscriptable\n\n# Even worse: using the result as a truth value\nif bul([0, 5, 9], 0):           # False, because index 0 is falsy!\n    print(\"found\")              # never runs\n```\n\nFix it by returning a sentinel explicitly (usually `-1`) or raising `ValueError`, and document which one you chose.\n\n## 2. Style issues\n\n**Index-based iteration is not Pythonic.** `for i in range(len(liste))` with `liste[i]` is C-style. Use `enumerate()`:\n\n```python\ndef bul(liste, hedef):\n    for i, deger in enumerate(liste):\n        if deger == hedef:\n            return i\n    return -1\n```\n\n**It only works for sized, indexable sequences.** `len()` raises `TypeError` on generators, file objects, or other iterables, and indexing fails on sets. If you want to accept any iterable, iterate directly and use `count`/an accumulator.\n\n**Don't reimplement the standard library.** For lists, `list.index()` already does this and raises a clear exception:\n\n```python\ntry:\n    i = liste.index(hedef)\nexcept ValueError:\n    i = -1\n```\n\n## 3. Minor / subtle points\n\n- **No type checking or docstring**: nothing tells the caller what happens when the value is missing, or what types are accepted.\n- **`==` semantics**: Python's `==` is loose across numeric types and booleans, so `bul([0, 1], False)` returns `0` and `bul([1, 2], 1.0)` returns `0`. Usually fine, but worth knowing.\n- **Name**: `bul` is vague (\"find\"); consider `find_index` / `bul_index` if the codebase is shared.\n- **Performance**: `O(n)` is fine, but each `liste[i]` access does a bounds/index lookup; `enumerate` is measurably faster on large lists.\n\n## Suggested rewrite\n\n```python\ndef bul(liste, hedef):\n    \"\"\"Return the index of the first occurrence of `hedef` in `liste`,\n    or -1 if it is not present.\"\"\"\n    for i, deger in enumerate(liste):\n        if deger == hedef:\n            return i\n    return -1\n```\n\nOr, if you'd prefer an exception over a sentinel:\n\n```python\ndef bul(liste, hedef):\n    \"\"\"Return the index of the first occurrence of `hedef` in `liste`.\n    Raises ValueError if it is not present.\"\"\"\n    return liste.index(hedef)\n```",
+  "sure": 5.8,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ },
+ {
+  "no": 7,
+  "istem": "Bir arkadaşıma doğum günü mesajı yazmama yardım et, esprili olsun.",
+  "cevap": "Happy to help! Here are a few drafts in Turkish (since your friend reads Turkish), each with a slightly different vibe — pick one or mix and match:\n\n**1. Light roast, safe for group chats**\n> Doğum günün kutlu olsun! Bir yıl daha yaşlandın, bir yıl daha akıllandın — yaşlanma kısmı kesinleşti, akıllanma kısmı hâlâ soruşturma altında. Bu arada pastadaki mumları fazladan yakma, sigortayı ben yazdırmıyorum.\n\n**2. Warm with a joke at the end**\n> Seninle geçen yıllar hayatımın en güzel bölümü, geri kalanı sadece arada kalınan süre. İyi ki doğdun, iyi ki varsın — lütfen değişme, bu hâlin yeni sürümlerde bozuluyor.\n\n**3. Short and punchy (WhatsApp style)**\n> Doğum günün kutlu olsun! Hediye almadım ama bunu bir sürpriz sayıyorsan hiç fark yok. Sürprizlerin en iyisi zaten bu.\n\n**4. Age teasing (only if they can take it)**\n> Yaşlanınca nelerin değiştiğini saydım: pastadaki mum sayısı, sabahları kalkma süresi ve \"bugün erken yatalım mı\" cümlesinin ses tonu. Gerisi aynı — bu iyi bir şey, diye düşünüyorum.\n\n**5. Slightly more heartfelt**\n> Bir yıl daha geçti, sen bir yıl daha iyisin (bilimsel olarak doğrulanmadı ama ben görüyorum). Yeni yaşında istediğin şeyi al, alamadıkların için de bana sızlayacaksın. Mutlu yıllar!\n\nIf you tell me a bit about your friend — age, hobbies, a running joke or something they're hopeless at — I can make one of these much more personal, which is usually where the laughs actually come from.",
+  "sure": 8.0,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "İ",
+   "ı",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 8,
+  "istem": "Güneş paneli verimliliği neden sıcakta düşer? Teknik ama anlaşılır anlat.",
+  "cevap": "## Short answer\n\nA silicon solar cell is a diode, and a diode's output voltage collapses as it gets hotter. Heat barely changes how much current the cell makes — it destroys the voltage — and since power = V × I, you lose power. Typical crystalline silicon panels lose about **0.3–0.5 % of their power for every °C the cell rises above 25 °C**.\n\nNote the key word: **cell temperature**, not air temperature. That distinction explains most of the confusion.\n\n---\n\n## The mechanism\n\n### The voltage equation\n\nFor a p-n junction, the open-circuit voltage is:\n\n$$V_{oc} = \\frac{nkT}{q}\\ln\\left(\\frac{I_{ph}}{I_0} + 1\\right)$$\n\nTwo terms fight each other as temperature rises:\n\n1. **The prefactor $kT/q$ grows linearly** with temperature. This *helps*.\n2. **The reverse saturation current $I_0$ grows exponentially**, because it is proportional to the intrinsic carrier concentration:\n\n$$n_i^2 \\propto T^3 \\exp\\!\\left(\\frac{-E_g}{kT}\\right)$$\n\nThermal energy keeps creating electron-hole pairs on its own, so the \"dark\" leakage current explodes. At roughly 60 °C, $I_0$ can be several times its 25 °C value.\n\nThe exponential term wins by a landslide. Net result: $V_{oc}$ falls by about **2 mV per °C per cell** — roughly **−0.3 to −0.45 %/°C** relative.\n\n### Current barely helps\n\nThe bandgap $E_g$ narrows slightly as the lattice expands and phonons increase (Varshni relation), so the cell absorbs a few more long-wavelength photons. $I_{sc}$ rises a bit: about **+0.04 to +0.06 %/°C**. Utterly negligible against the voltage loss.\n\n### Fill factor drops too\n\n- Carrier mobility falls with lattice vibration (phonon scattering) → **series resistance $R_s$ creeps up** → more resistive loss at the maximum power point.\n- This is a second-order effect but it's why the *power* coefficient is slightly worse than the pure $V_{oc}$ trend in some cell designs.\n\nNet power coefficient ≈ −0.35 %/°C is the sum of \"voltage down hard, current up a hair, fill factor down a hair.\"\n\n---\n\n## Numbers by technology\n\n| Technology | Pmax temp. coeff. |\n|---|---|\n| Older polycrystalline Al-BSF | −0.40 to −0.45 %/°C |\n| Mono PERC | −0.34 to −0.",
+  "sure": 7.9,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "length"
+ },
+ {
+  "no": 9,
+  "istem": "Kısa bir e-posta yaz: müşteriye projenin iki gün gecikeceğini bildir, özür dile.",
+  "cevap": "Here's a short draft — I've kept the email itself in Turkish since it's going to a Turkish-speaking client, with placeholders you can fill in.\n\n**Konu:** Proje Takvimi Hakkında – [Proje Adı]\n\nMerhaba [Müşteri Adı],\n\n[Proje Adı] kapsamında planlanan teslim tarihine ilişkin önemli bir güncelleme paylaşmak istiyorum. [Kalite testleri / ek revizyon talepleri] nedeniyle teslim tarihimize iki gün eklenmiş olacaktır.\n\nYeni tahmini teslim tarihi: **[Yeni Tarih]**\n\nYaşanan gecikme için özür diliyorum. Bu süreci en aza indirmek için ekibimizle yoğun bir şekilde çalışıyoruz ve gelişmeleri size derhal ileteceğiz.\n\nHerhangi bir sorunuz olursa çekinmeden ulaşabilirsiniz.\n\nSaygılarımla,\n[Adınız]\n[Ünvan / Şirket]\n\nA couple of notes: I'd suggest naming the specific cause if you can (the bracketed example above is a placeholder) — clients usually respond better to a concrete reason than a generic apology. Also worth offering a small goodwill gesture, like a free extra round of revisions, if the delay is your side's fault.",
+  "sure": 3.0,
+  "yabanci_harf": [],
+  "tr_harf": [
+   "Ü",
+   "ç",
+   "ö",
+   "ü",
+   "ğ",
+   "ı",
+   "Ş",
+   "ş"
+  ],
+  "bitis": "stop"
+ },
+ {
+  "no": 10,
+  "istem": "Web sunucusu yazmak için Rust mı Go mu seçerdin, neden? Kısa tut.",
+  "cevap": "**Go**, for most web servers.\n\nWhy:\n- `net/http` in the standard library is genuinely production-grade — routing, middleware, timeouts, TLS out of the box. Little dependency risk.\n- Goroutines make the \"connection per request\" model trivial; you get concurrency without reasoning about async runtimes.\n- Fast iteration: ~1s compile times, tiny language surface, easy onboarding for teammates.\n- Single static binary, cross-compiles easily. Deployment is boring, which is a virtue.\n\n**Pick Rust instead if** any of these are true:\n- You need hard p99 latency or tight memory budgets (no GC, predictable).\n- The service is CPU-heavy or you're mixing it into an existing Rust codebase.\n- You're targeting WASM or embedded.\n\nThe tax in Rust is real: `tokio` + `axum` is good, but you pay in compile times, lifetime/async friction, and slower feature velocity. For a typical API that mostly does I/O and database calls, that buys you very little.",
+  "sure": 2.6,
+  "yabanci_harf": [],
+  "tr_harf": [],
+  "bitis": "stop"
+ }
+]
