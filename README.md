@@ -3,9 +3,9 @@
 # Tasks per hour, not tokens per second
 ### A single-GPU field report on four open-weight MoE builds used as daily coding agents
 
-> **Note 008 (20 Dec 2026):** [Mistral 5 Nano Preview on one RTX 3090: 704 tok/s raw prefill, then 41 and 36 of 42 on one task](notes/008-mistral5-nano-3090.md). A 95B-A7B MXFP4 model (49.72 GiB on disk) runs on one 24 GB card with most of its experts in CPU RAM: at 131K context (the model card lists 1M) it read a 34.7K-token prompt at 704 tok/s and answered at 38 tok/s. The chat template inside the GGUF returns no tool calls; llama.cpp PR #35028's own template does. Two runs of the stock weights scored 41 and 36 of 42 on Task 03 and 21 and 18 of 25 on Task 10; run 2 repeated the save bug Qwen4 Gyro-L made in Note 007.
+> **Note 008 (20 Dec 2026):** [Mistral 5 Nano Preview on one RTX 3090: 704 tok/s raw prefill without the MoE cache, then 41 and 36 of 42 on one task](notes/008-mistral5-nano-3090.md). A 95B-A7B MXFP4 model (49.72 GiB on disk) runs on one 24 GB card with most of its experts in CPU RAM: at 131K context (the model card lists 1M), with `-ncmoe 28 -lm none` and no MoE cache, it read a 34.7K-token prompt at 704 tok/s and answered at 38 tok/s. In our single-tool tests the chat template inside the GGUF returned no structured tool calls; llama.cpp PR #35028's own template did. Two runs of the stock weights scored 41 and 36 of 42 on Task 03 and 21 and 18 of 25 on Task 10; run 2 repeated the save bug Qwen4 Gyro-L made in Note 007.
 >
-> **Note 007 (15 Dec 2026):** [Qwen4 Gyro-L on one RTX 3090: 212 tok/s at 53.6K tokens, then 34 and 8 of 42 on one task](notes/007-qwen4-gyro-l-3090.md). On the same replay Qwen4 Gyro-L answered 1.9× to 2.9× faster than Flash-Next Gyro-L and read the agent prompt 4.5× as fast. On two coding runs it passed 34 and 8 of 42 checks, and both patches passed their own tests. A Turkish LoRA won 6 of 10 blind pairs and raised refusals on the needle test.
+> **Note 007 (15 Dec 2026):** [Qwen4 Gyro-L on one RTX 3090: 212 tok/s at 53.6K tokens, then 34 and 8 of 42 on one task](notes/007-qwen4-gyro-l-3090.md). On the same replay Qwen4 Gyro-L answered 1.9× to 2.9× faster than Flash-Next Gyro-L and read the agent prompt 4.5× as fast. On two coding runs it passed 34 and 8 of 42 checks, and both patches passed their own tests. A Turkish LoRA won 6 of 10 blind pairs. On the 20K needle test, the planted line appeared in both base answers and in none of three LoRA answers.
 >
 > **Note 006 (14 Dec 2026):** [Gyro-L on one RTX 3090: 65 → 81 tok/s from three settings](notes/006-gyro-l-three-settings.md). We had capped Xolotl's CPU expert pool at nine workers. Three existing settings, no code changes, took warm follow-ups in a 48K-token conversation from 65 to 81 tok/s. With a 255K prompt, one of them made the total time longer.
 >
@@ -149,7 +149,7 @@ Scores are not enough to improve a model, so the raw material is in the repo:
 3. **A thinking budget can eat the answer.** Qwen4 at "high" effort spent all 32K tokens thinking on three of five questions and returned nothing. Same model, lower effort, might have scored better. Budget defaults deserve to be task-aware.
 4. **Turkish is a separate skill, and it is not measured by the usual benchmarks.** Two of four models failed a plain Turkish accounting question or produced misspelled Turkish. If you serve Turkish users, test Turkish.
 5. **A timed-out run is not a failed run.** The large model hit the 1800 s cap twice but had already written complete artifacts; both scored 1.0. Throughput, timeouts and quality are three different columns and all three matter.
-6. **Small variants are the right daily driver here.** We moved our default to the small one and kept the big one for the hardest one-shot problems. It is not a downgrade; it is the same score in 2.3× less wall clock.
+6. **Small variants are the right daily driver here.** We moved our default to the small one and kept the big one for the hardest one-shot problems. On these seven tasks it scored 6.91 against 7.00 in 62 minutes against 145.
 
 ---
 
@@ -157,7 +157,7 @@ Scores are not enough to improve a model, so the raw material is in the repo:
 
 Four notes — two for model builders, two for engine builders — that came out of this run. Take the ones that are yours and ignore the rest:
 
-1. **Small-sibling quality.** The small build kept ~99% of the large build's agentic score (6.91/7.00) at 2.3× the speed. If your roadmap has a "small variant" line, this is evidence it is not a toy — it is the model most people will actually run.
+1. **Small-sibling quality.** The small build kept ~99% of the large build's agentic score (6.91/7.00) in 2.3× less wall-clock time. If your roadmap has a "small variant" line, this is evidence it is not a toy — it is the model most people will actually run.
 2. **Thinking-budget defaults.** A high-effort default that returns an empty answer after 32K tokens is a bad default. A per-task or per-prompt budget heuristic would have changed Qwen4's score here.
 3. **Turkish.** Two models lost points on Turkish output that no English benchmark would catch. A small Turkish eval set (accounting, office text, everyday Q&A) would make this visible earlier.
 4. **MTP draft vocabulary on Windows.** The configured `mtp/rt/draft_vocab.bin` is the general vocabulary (SHA256 B1E1D3…, 425 KB); the Latin draft file (`data/draft_vocab_latin.bin`, 248 KB) is not wired in by the setup step we followed. The engine has a `--mtp-draft-vocab FILE` override, which this run did not use — we have not measured the delta. Expected ceiling: a few percent on mixed agent work — small, but free if you are going to test it. Reported upstream: [Strata #8169](https://github.com/Niko1221/Strata/issues/8169).
@@ -187,7 +187,7 @@ Everything above ran on work that other people gave away. If this report saved y
 | **Unsloth** | The Qwen4-35B-A3B UD-IQ4_XS quant | Use their quants and credit them: [unsloth on Hugging Face](https://huggingface.co/unsloth) |
 | **Qwen team** | The base models under all four builds | Cite them when you publish results |
 
-**If you publish open weights and need evidence for a sponsor or a grant:** every number here is CC BY 4.0. Quote it, link it, keep the n=1 caveat. The small-variant result (6.91 of 7.00 at 2.3× the speed) is yours to use.
+**If you publish open weights and need evidence for a sponsor or a grant:** every number here is CC BY 4.0. Quote it, link it, keep the n=1 caveat. The small-variant result (6.91 of 7.00 in 2.3× less wall-clock time) is yours to use.
 
 **If you want your build run through the same tasks:** open an issue. We run what fits on one 24 GB card plus 64 GB of RAM, when the machine is free, and publish the result whether it is good or bad.
 

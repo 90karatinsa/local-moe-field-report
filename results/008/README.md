@@ -42,3 +42,7 @@ Task 10 (units getting stuck, 25 checks): `K` behaviour: the task's scenario and
 - The `tune.log` fit and prediction table: the script prints the six measured runs and the recommendation line only.
 
 The tool-test script and the measuring script are not published; the records they produced are in `speed/`.
+
+## Field names
+
+Raw files keep our original Turkish field names and log markers. `etiket` run label, `sure_s` elapsed seconds, `durum` status, `hata` error, `ornek` samples, `cevap` answer, `arac_sonucu_ikinci_tur` second turn with a tool result, `hava_durumu` weather (the test tool's name); in `tune.log`, `TUNE-BASLADI` tuning started.

@@ -30,7 +30,7 @@ Task 10 (units getting stuck, 25 checks): `K` behaviour: the task's scenario and
 ## Config
 
 - `config/q4g_build.bat`: the Xolotl build for Qwen4's geometry.
-- `config/strata-qwen4-gyrol.json`, `config/run-qwen4-gyrol.bat`: the Gyro-L server config and launcher.
+- `config/strata-qwen4-gyrol.json`, `config/run-qwen4-gyrol.bat`: the Gyro-L server config and launcher. The draft-vocabulary folder name in the config was renamed on 21 December 2026; the file name and settings are unchanged.
 - `config/tok_fix.py`: sets the pack's pre-tokenizer to `qwen35`. It edits the file in place.
 - `config/qwen4-gsq-llamacpp.json`: the llama.cpp settings for GSQ-RCO.
 - Our MTP draft vocabulary from Note 002, `draft_vocab_latin_tr.bin`, is not published: 65,884 little-endian uint32 token IDs, SHA-256 `f8ead2f8deac4ae2fd93eac6dd388c4dbe36f9478982d3d8e9b2f4a98d07b0f4`. Its first 62,102 IDs are Strata's `draft_vocab_latin.bin` in the same order. The other 3,782 are the tokens that appeared at least twice in Turkish lines of our own notes and were not in Strata's list, sorted by ID: 3,710 Latin-script (804 with Turkish letters), 62 with no letters, 9 parts of a multi-byte character and 1 Greek. Because they come from private text, we keep the file private. To build a similar list, append tokens counted on your own Turkish text to Strata's file and pass it with `--mtp-draft-vocab`.
@@ -45,3 +45,7 @@ Task 10 (units getting stuck, 25 checks): `K` behaviour: the task's scenario and
 - The draft vocabulary counts: our list is not published, so its counts cannot be checked from this folder; `config/draft_vocab_stats.py` counts the default list and Strata's.
 
 The measuring script is not published either: its agent prompt is a captured Claude Code request from a session on the private game codebase.
+
+## Field names
+
+Raw files keep our original Turkish field names and log markers. `etiket` run label, `sonuc` result, `cevap` answer, `sure` time, `kisa` short prompt, `igne` needle prompt, `ajan` agent prompt, `istem` prompt, `soguk` cold (first read), `devam` follow-up (warm cache), `okuma_sn` read seconds, `dogru` correct, `bitis` finish reason, `tok_s` tokens per second.

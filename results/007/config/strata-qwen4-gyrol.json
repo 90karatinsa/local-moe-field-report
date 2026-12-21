@@ -42,7 +42,7 @@
   "--pool-cores",
   "2,4,6,8,10,12,13,14,15,16,17,18,19",
   "--mtp-draft-vocab",
-  "C:\\llm\\Strata-data\\tinfield-motor\\draft_vocab_latin_tr.bin"
+  "C:\\llm\\Strata-data\\draft-vocab\\draft_vocab_latin_tr.bin"
  ],
  "cwd": "C:\\llm\\Strata\\terminal",
  "tokenizer": "C:\\llm\\Strata-data\\packs\\qwen4-gyrol\\tokenizer",
