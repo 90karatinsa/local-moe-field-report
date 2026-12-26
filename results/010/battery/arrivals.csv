@@ -1,0 +1,46 @@
+code,check,scenario,arrived,units,last_arrival_s
+starting code,K01,reported scenario,5,10,140.2
+starting code,K02,player elsewhere in the building,2,10,105.1
+starting code,K03,no other units in the world,5,10,138.5
+starting code,K04,seed 1,10,10,53.3
+starting code,K04,seed 7,4,10,130.7
+starting code,K04,seed 42,10,10,105.3
+starting code,K05,"ordinary group, day 4",6,6,107.9
+starting code,K05,"ordinary group, day 6",9,9,97.8
+starting code,K05,"ordinary group, day 8",9,9,121.9
+Hy4.1-flash's fix,K01,reported scenario,7,10,135.2
+Hy4.1-flash's fix,K02,player elsewhere in the building,2,10,105.9
+Hy4.1-flash's fix,K03,no other units in the world,6,10,110.8
+Hy4.1-flash's fix,K04,seed 1,10,10,53.3
+Hy4.1-flash's fix,K04,seed 7,2,10,125.2
+Hy4.1-flash's fix,K04,seed 42,10,10,105.3
+Hy4.1-flash's fix,K05,"ordinary group, day 4",6,6,107.9
+Hy4.1-flash's fix,K05,"ordinary group, day 6",9,9,97.8
+Hy4.1-flash's fix,K05,"ordinary group, day 8",8,9,147.2
+fix + larger path-search limit,K01,reported scenario,10,10,114.6
+fix + larger path-search limit,K02,player elsewhere in the building,7,10,97.2
+fix + larger path-search limit,K03,no other units in the world,10,10,101.7
+fix + larger path-search limit,K04,seed 1,8,10,49.7
+fix + larger path-search limit,K04,seed 7,7,10,111.8
+fix + larger path-search limit,K04,seed 42,10,10,104.6
+fix + larger path-search limit,K05,"ordinary group, day 4",6,6,112.9
+fix + larger path-search limit,K05,"ordinary group, day 6",9,9,98.1
+fix + larger path-search limit,K05,"ordinary group, day 8",9,9,90.6
+fix + wider push radius,K01,reported scenario,10,10,169.9
+fix + wider push radius,K02,player elsewhere in the building,8,10,202.7
+fix + wider push radius,K03,no other units in the world,10,10,172.1
+fix + wider push radius,K04,seed 1,10,10,54.5
+fix + wider push radius,K04,seed 7,10,10,182.4
+fix + wider push radius,K04,seed 42,10,10,103.6
+fix + wider push radius,K05,"ordinary group, day 4",6,6,110.9
+fix + wider push radius,K05,"ordinary group, day 6",9,9,99.5
+fix + wider push radius,K05,"ordinary group, day 8",9,9,151.6
+fix + both changes,K01,reported scenario,10,10,102.5
+fix + both changes,K02,player elsewhere in the building,10,10,97.3
+fix + both changes,K03,no other units in the world,10,10,101.7
+fix + both changes,K04,seed 1,10,10,55.4
+fix + both changes,K04,seed 7,10,10,118.1
+fix + both changes,K04,seed 42,10,10,104.8
+fix + both changes,K05,"ordinary group, day 4",6,6,113.5
+fix + both changes,K05,"ordinary group, day 6",9,9,98.1
+fix + both changes,K05,"ordinary group, day 8",9,9,91.4

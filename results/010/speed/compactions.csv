@@ -1,0 +1,6 @@
+task,summary_request,client_tokens_before,client_tokens_after,client_seconds,summary_tokens,next_request,next_prompt_tokens_evaluated,next_prompt_s
+03,16,67402,11685,352.1,7172,17,19784,65.6
+03,40,67967,12460,326.2,6872,41,20391,65.9
+03,74,70470,13254,324.9,7483,75,22016,67.9
+10,95,66963,11731,290.7,5583,96,19977,60.0
+10,117,66044,11520,289.6,6479,118,19890,66.4

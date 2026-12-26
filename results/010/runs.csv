@@ -1,0 +1,13 @@
+setup,task,seconds,minutes,date
+starting code,03,,,
+starting code,10,,,
+Hy4.1-flash IQ3_XXS,03,4539,75.7,2026-12-25
+Hy4.1-flash IQ3_XXS,10,2852,47.5,2026-12-25
+Mistral 5 Nano run 1,03,3101,51.7,2026-12-18
+Mistral 5 Nano run 1,10,2579,43.0,2026-12-18
+Mistral 5 Nano run 2,03,3628,60.5,2026-12-19
+Mistral 5 Nano run 2,10,1982,33.0,2026-12-19
+Flash-Next Gyro-L,03,3602,60.0,2026-12-13
+Flash-Next Gyro-L,10,2749,45.8,2026-12-13
+Sonnet (cloud reference),03,,,
+Sonnet (cloud reference),10,,,

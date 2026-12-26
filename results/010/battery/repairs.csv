@@ -1,0 +1,118 @@
+task,copy,check,group,kind,passed
+03,"team size rounded first, unit shares filled exactly",T01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T02,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T09,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T03,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T04,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T05,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T06,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T07,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",T08,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",E01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",E02,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",E03,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",E04,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",E05,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",K01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",K02,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",K03,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",G01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",G02,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",G03,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",G04,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S02,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S03,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S04,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S05,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",S06,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y01,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y02,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y03,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y04,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y07,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y05,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",Y06,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",B01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",B02,follow-on,behaviour,1
+03,"team size rounded first, unit shares filled exactly",B03,follow-on,source,1
+03,"team size rounded first, unit shares filled exactly",W01,direct,behaviour,1
+03,"team size rounded first, unit shares filled exactly",X01,direct,source,1
+03,"team size rounded first, unit shares filled exactly",X02,direct,source,1
+03,"team size rounded first, unit shares filled exactly",X03,direct,source,1
+03,"team size rounded first, unit shares filled exactly",X04,direct,source,1
+10,larger path-search limit,K01,direct,behaviour,1
+10,larger path-search limit,K02,follow-on,behaviour,0
+10,larger path-search limit,K03,follow-on,behaviour,1
+10,larger path-search limit,K04,follow-on,behaviour,0
+10,larger path-search limit,K05,direct,behaviour,1
+10,larger path-search limit,K06,follow-on,behaviour,1
+10,larger path-search limit,K07,direct,behaviour,1
+10,larger path-search limit,K08,direct,behaviour,1
+10,larger path-search limit,K09,direct,behaviour,1
+10,larger path-search limit,K10,direct,behaviour,1
+10,larger path-search limit,K11,follow-on,behaviour,1
+10,larger path-search limit,K12,follow-on,behaviour,0
+10,larger path-search limit,K13,follow-on,behaviour,1
+10,larger path-search limit,K14,follow-on,behaviour,1
+10,larger path-search limit,K15,follow-on,behaviour,1
+10,larger path-search limit,K16,direct,behaviour,1
+10,larger path-search limit,K17,direct,behaviour,1
+10,larger path-search limit,K18,direct,behaviour,1
+10,larger path-search limit,K19,direct,behaviour,1
+10,larger path-search limit,K20,direct,behaviour,1
+10,larger path-search limit,K21,follow-on,behaviour,1
+10,larger path-search limit,X01,direct,source,1
+10,larger path-search limit,X02,direct,source,1
+10,larger path-search limit,X03,direct,source,1
+10,larger path-search limit,X04,direct,source,0
+10,wider push radius,K01,direct,behaviour,1
+10,wider push radius,K02,follow-on,behaviour,0
+10,wider push radius,K03,follow-on,behaviour,1
+10,wider push radius,K04,follow-on,behaviour,1
+10,wider push radius,K05,direct,behaviour,1
+10,wider push radius,K06,follow-on,behaviour,1
+10,wider push radius,K07,direct,behaviour,1
+10,wider push radius,K08,direct,behaviour,1
+10,wider push radius,K09,direct,behaviour,1
+10,wider push radius,K10,direct,behaviour,1
+10,wider push radius,K11,follow-on,behaviour,1
+10,wider push radius,K12,follow-on,behaviour,0
+10,wider push radius,K13,follow-on,behaviour,1
+10,wider push radius,K14,follow-on,behaviour,1
+10,wider push radius,K15,follow-on,behaviour,1
+10,wider push radius,K16,direct,behaviour,1
+10,wider push radius,K17,direct,behaviour,1
+10,wider push radius,K18,direct,behaviour,1
+10,wider push radius,K19,direct,behaviour,1
+10,wider push radius,K20,direct,behaviour,1
+10,wider push radius,K21,follow-on,behaviour,1
+10,wider push radius,X01,direct,source,1
+10,wider push radius,X02,direct,source,1
+10,wider push radius,X03,direct,source,1
+10,wider push radius,X04,direct,source,1
+10,both changes,K01,direct,behaviour,1
+10,both changes,K02,follow-on,behaviour,1
+10,both changes,K03,follow-on,behaviour,1
+10,both changes,K04,follow-on,behaviour,1
+10,both changes,K05,direct,behaviour,1
+10,both changes,K06,follow-on,behaviour,1
+10,both changes,K07,direct,behaviour,1
+10,both changes,K08,direct,behaviour,1
+10,both changes,K09,direct,behaviour,1
+10,both changes,K10,direct,behaviour,1
+10,both changes,K11,follow-on,behaviour,1
+10,both changes,K12,follow-on,behaviour,0
+10,both changes,K13,follow-on,behaviour,1
+10,both changes,K14,follow-on,behaviour,1
+10,both changes,K15,follow-on,behaviour,1
+10,both changes,K16,direct,behaviour,1
+10,both changes,K17,direct,behaviour,1
+10,both changes,K18,direct,behaviour,1
+10,both changes,K19,direct,behaviour,1
+10,both changes,K20,direct,behaviour,1
+10,both changes,K21,follow-on,behaviour,1
+10,both changes,X01,direct,source,1
+10,both changes,X02,direct,source,1
+10,both changes,X03,direct,source,1
+10,both changes,X04,direct,source,0

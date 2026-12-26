@@ -1,0 +1,16 @@
+simulation_step_s,random_stream,passed
+0.1,original,1
+0.1,other 1,1
+0.1,other 2,1
+0.1,other 3,1
+0.1,other 4,1
+0.1,other 5,1
+0.1,other 6,1
+0.1,other 7,0
+0.1,other 8,1
+1/30,original,0
+1/30,other 1,0
+1/30,other 2,0
+1/30,other 3,0
+1/30,other 4,0
+1/30,other 5,0
